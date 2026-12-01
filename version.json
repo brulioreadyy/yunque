@@ -1,9 +1,9 @@
 {
- "web": 202612025,
+ "web": 202612026,
  "apk": {
   "code": 8,
   "name": "1.7",
   "url": "https://yunquefit.github.io/yunque.apk",
-  "notas": "Contenido 1.12: 86 modelos 3D revisados en 91 ejercicios; nuevas variantes de sentadilla, peso muerto, press banca, mancuernas, kettlebell, pantorrillas y prensa."
+  "notas": "Ya funciona la foto del plato con IA y los códigos cortos para compartir."
  }
 }

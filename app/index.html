@@ -15052,9 +15052,9 @@ function vGuia(){return `<h1 class="hi">Cómo funciona YUNQUE</h1><p class="lead
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gjump]');if(!a)return;e.preventDefault();const t=document.getElementById('g-'+a.dataset.gjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 /* ===== ACTUALIZACIÓN AUTOMÁTICA Y IA GRATUITA PARA LA FOTO DEL PLATO ===== */
 const SITE='https://yunquefit.github.io/';
-const WEBV=202612025; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
-if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: dibujos corregidos, 126 ejercicios de kine y programas por lesión'),1200);st.webV=WEBV;
-const IA_URL=''; /* URL del servidor de Google Apps Script con Gemini (ver yunque-ia.gs). Vacío = foto con IA desactivada fuera de Claude */
+const WEBV=202612026; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
+if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: ya funciona la foto del plato con IA y los códigos cortos para compartir'),1200);st.webV=WEBV;
+const IA_URL='https://script.google.com/macros/s/AKfycbzAuqArSFC8rwAzfBYA1PSwSeh6h8VXj1a2-eCw19k2nQ2lKEE-W8pJn3qTDG5obt2R/exec'; /* URL del servidor de Google Apps Script con Gemini (ver yunque-ia.gs). Vacío = foto con IA desactivada fuera de Claude */
 const apkCode=()=>{const m=navigator.userAgent.match(/YunqueApp\/(\d+)/);return m?+m[1]:0};
 async function checkUpdate(){const cur=apkCode();if(!cur||!navigator.onLine)return;
   try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000),r=await fetch(SITE+'version.json?_='+Date.now(),{signal:ctl.signal,cache:'no-store'});clearTimeout(t);if(!r.ok)return;
