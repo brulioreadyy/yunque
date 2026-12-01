@@ -1,9 +1,9 @@
 {
- "web": 202612026,
+ "web": 202612027,
  "apk": {
   "code": 8,
   "name": "1.7",
   "url": "https://yunquefit.github.io/yunque.apk",
-  "notas": "Ya funciona la foto del plato con IA y los códigos cortos para compartir."
+  "notas": "Plan de entrenamiento por pasos, recetas con video dentro de la app, minuta semanal con recomendaciones y logo naranjo."
  }
 }
