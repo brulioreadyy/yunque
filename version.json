@@ -1,9 +1,9 @@
 {
- "web": 202612024,
+ "web": 202612025,
  "apk": {
   "code": 8,
   "name": "1.7",
   "url": "https://yunquefit.github.io/yunque.apk",
-  "notas": "Contenido 1.11: 65 modelos 3D revisados, ahora con prensa, extensión y curl femoral, press de pecho y hombro, pec deck, remo, jalón al pecho, abductores y aductores."
+  "notas": "Contenido 1.12: 86 modelos 3D revisados en 91 ejercicios; nuevas variantes de sentadilla, peso muerto, press banca, mancuernas, kettlebell, pantorrillas y prensa."
  }
 }
