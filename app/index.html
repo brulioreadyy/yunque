@@ -15052,7 +15052,7 @@ function vGuia(){return `<h1 class="hi">Cómo funciona YUNQUE</h1><p class="lead
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gjump]');if(!a)return;e.preventDefault();const t=document.getElementById('g-'+a.dataset.gjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 /* ===== ACTUALIZACIÓN AUTOMÁTICA Y IA GRATUITA PARA LA FOTO DEL PLATO ===== */
 const SITE='https://yunquefit.github.io/';
-const WEBV=202612023; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
+const WEBV=202612024; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
 if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: dibujos corregidos, 126 ejercicios de kine y programas por lesión'),1200);st.webV=WEBV;
 const IA_URL=''; /* URL del servidor de Google Apps Script con Gemini (ver yunque-ia.gs). Vacío = foto con IA desactivada fuera de Claude */
 const apkCode=()=>{const m=navigator.userAgent.match(/YunqueApp\/(\d+)/);return m?+m[1]:0};
@@ -15510,7 +15510,7 @@ function linkHowTo(t){const fig=`<svg viewBox="0 0 340 128" class="lkfig" role="
   <ol class="lksteps">${t==='pro'?`<li>Tu alumno toca <b>Enviar mi informe</b> en su YUNQUE y te manda el enlace por WhatsApp.</li><li>Tú tocas ese enlace: se abre aquí, en <b>Soy kine o coach</b>, y queda guardado en «Mis alumnos».</li><li>Armas su rutina abajo y la envías: a él le llega un enlace y la rutina aparece en su app.</li>`:`<li>Anota abajo a tu kinesiólogo o coach (opcional).</li><li>Toca <b>Enviar por WhatsApp</b> en «Enviar mi informe»: le llega un enlace con tu avance.</li><li>Cuando él te mande tu rutina, toca el enlace que te llega o pégalo en «Recibir mi rutina».</li>`}</ol>
   <p class="meta">¿Tu ${t==='pro'?'alumno':'profesional'} no tiene YUNQUE? Igual puede abrir el enlace desde el navegador: yunquefit.github.io</p></div>`}
 /* ===== MENÚS LATERALES: logo = entrenar (izquierda) · Más = cuenta y ajustes (derecha) ===== */
-const APPV='1.10';
+const APPV='1.11';
 const ICO={
  crear:'M12 5v14M5 12h14',maq:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z',wod:'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
  tec:'M4 20l6-6M14 4l6 6-8 8-6-6zM14 4l2-2 6 6-2 2',anat:'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 9h12M12 9v6M9 21l3-6 3 6',skills:'M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z',
@@ -16498,6 +16498,95 @@ ft({id:'pullthrough',n:'Pull-through con cuerda',sub:'Polea baja detrás · cuer
 ];
 EXS.push(...FT);
 
+/* ================= MÁQUINAS GUIADAS: asiento, respaldo y palancas fijas ================= */
+const PDc=PAD,FRc=PAINT;
+/* asiento y respaldo de una máquina sentada (persona mirando a +z) */
+function seatSet(o={}){const sy=o.sy??.425,bz=o.bz??-.27,P=[box([0,sy-.04,.0],[.2,.04,.22],'el asiento',{sup:['pelvis','thigh'],col:PDc}),cap([0,0,-.05],[0,sy-.08,-.05],.04,'el poste del asiento',{col:FRc})];
+  if(!o.noBack)P.push(box([0,sy+.42,bz-.04],[.19,.36,.04],'el respaldo',{sup:['pelvis','lumbar','thorax','head'],col:PDc}),cap([0,sy+.1,bz-.1],[0,sy+.75,bz-.1],.03,'el soporte del respaldo',{col:FRc}));
+  P.push(box([0,1.1,-.62],[.26,1.1,.1],'la torre de pesas',{col:FRc}),box([0,.4+(o.rise||0),-.62],[.1,.26,.06],'la pila de pesas',{col:PLATE}),box([0,.03,-.45],[.32,.03,.3],'la base',{sup:['foot'],col:FRc}));return P}
+const SEATQ={pel:[0,.525,-.12],rp:-4};
+const seatLegs=(kn=92,hf=88,af=0)=>both(s=>({fk:{hf,kn,ha:4,af}}));
+const footRest=()=>({k:'box',c:[0,-5,0],h:[.01,.01,.01],name:'nada',hide:1});
+const GM=[];
+/* ---------- PIERNAS ---------- */
+GM.push({id:'extCuadM',grp:'g',n:'Extensión de cuádriceps',sub:'Máquina · rodillo sobre los tobillos',P:['cuad'],Sx:[],cam:[0,.75,.15],dist:3.2,yaw:-1.05,
+ base:SEATQ,keys:[{q:{u:0,c:.1},h:.3,lab:'Rodillas a 90°, espalda apoyada'},{q:{u:1,c:1},d:1.1,h:.6,lab:'Estira y aprieta 1 segundo arriba'},{q:{u:0,c:.1},d:2.2,lab:'Baja en 3 segundos'}],
+ legs:q=>both(s=>({fk:{hf:88,kn:lerp(90,10,q.u),ha:4,af:6}})),
+ arms:(q,c)=>both(s=>grip([s*.27,.47,.02],[0,0,1],[0,1,0],[s,-.2,-.6])),
+ eq:(q,c,x)=>{const r=mid(L2W(x.legs[0].sh,[0,-.37,.07]),L2W(x.legs[1].sh,[0,-.37,.07])),K=mid(x.legs[0].K,x.legs[1].K);x.roll=r;
+   return [...seatSet({rise:.12*q.u}),cap(add(r,[-.25,0,0]),add(r,[.25,0,0]),.045,'el rodillo',{sup:['shin','foot'],col:PDc}),cap([.3,K[1],K[2]],[.3,r[1],r[2]],.02,'la palanca',{col:FRc}),disc([.3,K[1],K[2]],[1,0,0],.05,.02,'el eje',{col:STEEL,metal:1}),
+     cap([.27,.47,-.06],[.27,.47,.1],.015,'la manilla',{grip:1,col:STEEL,metal:1}),cap([-.27,.47,-.06],[-.27,.47,.1],.015,'la manilla',{grip:1,col:STEEL,metal:1}),FLOOR()]},
+ rules:[R_.info('Rodilla alineada con el eje de la máquina'),{t:'Arriba sin bloquear de golpe',f:a=>Math.min(a.kneeL,a.kneeR)>=6},R_.info('Espalda apoyada en el respaldo')],mob:['rodilla']});
+GM.push({id:'femoralSent',grp:'g',n:'Curl femoral sentado',sub:'Máquina · rodillo detrás de los tobillos',P:['isquios'],Sx:['gemelos'],cam:[0,.75,.15],dist:3.2,yaw:-1.05,
+ base:SEATQ,keys:[{q:{u:0,c:.1},h:.3,lab:'Piernas estiradas, muslos sujetos'},{q:{u:1,c:1},d:1.1,h:.5,lab:'Lleva los talones abajo y atrás'},{q:{u:0,c:.1},d:2,lab:'Vuelve lento'}],
+ legs:q=>both(s=>({fk:{hf:88,kn:lerp(12,96,q.u),ha:4,af:6}})),
+ arms:()=>both(s=>grip([s*.27,.47,.02],[0,0,1],[0,1,0],[s,-.2,-.6])),
+ eq:(q,c,x)=>{const r=mid(L2W(x.legs[0].sh,[0,-.37,-.075]),L2W(x.legs[1].sh,[0,-.37,-.075])),K=mid(x.legs[0].K,x.legs[1].K),th=mid(L2W(x.legs[0].th,[0,-.36,.12]),L2W(x.legs[1].th,[0,-.36,.12]));
+   return [...seatSet({rise:.12*q.u}),cap(add(r,[-.25,0,0]),add(r,[.25,0,0]),.045,'el rodillo',{sup:['shin','foot'],col:PDc}),cap(add(th,[-.25,0,0]),add(th,[.25,0,0]),.045,'el cojín de los muslos',{sup:['thigh'],col:PDc}),
+     cap([.3,K[1],K[2]],[.3,r[1],r[2]],.02,'la palanca',{col:FRc}),cap([.3,th[1],th[2]],[.3,.43,th[2]],.02,'el soporte del cojín',{col:FRc}),disc([.3,K[1],K[2]],[1,0,0],.05,.02,'el eje',{col:STEEL,metal:1}),
+     cap([.27,.47,-.06],[.27,.47,.1],.015,'la manilla',{grip:1,col:STEEL,metal:1}),cap([-.27,.47,-.06],[-.27,.47,.1],.015,'la manilla',{grip:1,col:STEEL,metal:1}),FLOOR()]},
+ rules:[R_.info('Rodilla alineada con el eje'),{t:'Rango completo',f:(a,x)=>x.q.u<.97?null:Math.max(a.kneeL,a.kneeR)>=90},R_.info('Muslos firmes bajo el cojín')],mob:['rodilla']});
+{const d=nrm([0,.707,.707]);GM.push({id:'prensaM',grp:'g',n:'Prensa de piernas 45°',sub:'Máquina · plataforma sobre rieles fijos',P:['cuad','gluteo'],Sx:['isquios','aductores'],cam:[0,.85,.35],dist:3.6,yaw:-1.15,
+ base:{pel:[0,.43,-.25],rp:-55,nf:20},keys:[{q:{L:.845,c:.15},h:.3,lab:'Piernas casi estiradas, sin bloquear'},{q:{L:.6,c:.5},d:1.8,h:.2,lab:'Baja hasta 90° de rodilla'},{q:{L:.845,c:1},d:1.2,h:.3,lab:'Empuja con todo el pie'}],
+ legs:(q,c,x)=>{const H=mid(c.H(1),c.H(-1));return both(s=>{const f=nrm(perp([0,1,0],d)),A=add(add(add(H,mS(d,q.L)),[s*.14,0,0]),mS(f,.09)),u=mS(d,-1);return {ik:{A,f,u,pole:[s*.35,.6,-.2]}}})},
+ arms:(q,c)=>both(s=>grip(L2W(c.pelvis,[s*.3,.02,.06]),c.pelvis.z,[0,1,0],[s,-.3,-.4])),
+ eq:(q,c,x)=>{const H=mid(c.H(1),c.H(-1)),pc=add(add(add(H,mS(d,q.L)),mS(d,.075+.022)),mS(nrm(perp([0,1,0],d)),.09)),B0=add(H,mS(d,.35)),B1=add(H,mS(d,1.25));x.plate=pc;const P=[];
+   for(const s of[1,-1]){P.push(cap(add(B0,[s*.38,-.1,0]),add(B1,[s*.38,-.1,0]),.03,'el riel',{col:STEEL,metal:1}),cap(add(B0,[s*.38,-.1,0]),[s*.38,0,B0[2]],.035,'la pata del riel',{col:FRc}),cap(add(B1,[s*.38,-.1,0]),[s*.38,0,B1[2]],.035,'la pata del riel',{col:FRc}));
+     P.push(cap(L2W(c.pelvis,[s*.3,0,.06]),L2W(c.pelvis,[s*.3,0,-.12]),.015,'la manilla',{grip:1,col:STEEL,metal:1}))}
+   P.push(disc(pc,d,.3,.022,'la plataforma',{sup:['foot'],col:STEEL,metal:1}),cap(add(pc,[-.38,-.1,0]),add(pc,[.38,-.1,0]),.025,'el carro',{col:FRc}),cap(L2W(c.pelvis,[0,-.15,-.26]),[0,0,-.75],.04,'el soporte del asiento',{col:FRc}));
+   for(const s of[1,-1])P.push(cap(L2W(c.pelvis,[s*.09,-.18,-.2]),L2W(c.pelvis,[s*.09,.78,-.2]),.055,'el respaldo',{sup:['pelvis','lumbar','thorax','head'],col:PDc}));
+   return [...P,FLOOR()]},
+ rules:[{t:'Baja hasta 90° de rodilla',f:(a,x)=>x.q.L>.62?null:Math.min(a.kneeL,a.kneeR)>=85},{t:'Arriba sin bloquear las rodillas',f:a=>Math.min(a.kneeL,a.kneeR)>=6},R_.rodillas,R_.info('La espalda baja no se despega del respaldo')],mob:['rodilla','cadera']})}
+/* ---------- TREN SUPERIOR ---------- */
+function handleBar(G,ax=[1,0,0],name='la manilla'){return cap(sub(G,mS(ax,.07)),add(G,mS(ax,.07)),.016,name,{grip:1,col:STEEL,metal:1})}
+GM.push({id:'pechoM',grp:'g',n:'Press de pecho en máquina',sub:'Máquina sentada · manillas a la altura del pecho',P:['pec_med'],Sx:['triceps','delt_ant'],cam:[0,1.0,.1],dist:3.4,yaw:-.8,
+ base:SEATQ,keys:[{q:{u:0,c:.1},h:.3,lab:'Manillas al lado del pecho'},{q:{u:1,c:1},d:1.1,h:.3,lab:'Empuja sin bloquear los codos'},{q:{u:0,c:.1},d:2,lab:'Vuelve en 3 segundos'}],
+ legs:()=>seatLegs(),
+ arms:(q,c,x)=>both(s=>{const G=[s*lerp(.29,.21,q.u),.98,lerp(.06,.46,q.u)];x['G'+L(s)]=G;return grip(G,[0,1,0],[-s,0,0],[s,-.6,-.4])}),
+ eq:(q,c,x)=>{const P=[...seatSet({rise:.1*q.u}),footRest()];for(const s of[1,-1]){const G=x['G'+L(s)],o=add(G,[s*.09,0,0]);P.push(handleBar(G,[0,1,0]),cap(o,add(o,[s*.16,0,0]),.02,'la palanca',{col:FRc}),cap(add(o,[s*.16,0,0]),[s*.45,1.45,-.45],.025,'la palanca',{col:FRc}))}return [...P,FLOOR()]},
+ sup:['foot'],rules:[R_.muneca,{t:'Manillas a la altura del pecho',f:(a,x)=>Math.abs(x.GL[1]-L2W(x.c.thorax,[0,.12,0])[1])<=.09},{t:'Sin bloquear los codos',f:a=>Math.min(a.elbL,a.elbR)>=5},R_.info('Espalda pegada al respaldo')],mob:['hombro','codo']});
+GM.push({id:'hombroM',grp:'g',n:'Press de hombro en máquina',sub:'Máquina sentada · manillas a la altura de las orejas',P:['delt_ant','delt_lat'],Sx:['triceps','trapecio'],cam:[0,1.15,.1],dist:3.5,yaw:-.7,
+ base:SEATQ,keys:[{q:{u:0,c:.1},h:.3,lab:'Manillas a la altura de las orejas'},{q:{u:1,c:1},d:1.1,h:.3,lab:'Empuja arriba sin bloquear'},{q:{u:0,c:.1},d:2,lab:'Baja controlado'}],
+ legs:()=>seatLegs(),
+ arms:(q,c,x)=>both(s=>{const G=[s*lerp(.3,.17,q.u),lerp(1.16,1.6,q.u),lerp(.0,-.04,q.u)];x['G'+L(s)]=G;return grip(G,[0,0,1],[-s,0,0],[s,-1,.2])}),
+ eq:(q,c,x)=>{const P=[...seatSet({rise:.1*q.u}),footRest()];for(const s of[1,-1]){const G=x['G'+L(s)],o=add(G,[s*.09,0,0]);P.push(handleBar(G,[0,0,1]),cap(o,add(o,[s*.12,0,0]),.02,'la palanca',{col:FRc}),cap(add(o,[s*.12,0,0]),[s*.48,.95,-.45],.025,'la palanca',{col:FRc}))}return [...P,FLOOR()]},
+ sup:['foot'],rules:[R_.muneca,{t:'Sin bloquear los codos arriba',f:a=>Math.min(a.elbL,a.elbR)>=5},{t:'Espalda apoyada, sin arquear',f:a=>a.lf>=-6}],mob:['hombro','codo']});
+GM.push({id:'pecDeckM',grp:'g',n:'Pec deck (mariposa)',sub:'Máquina sentada · brazos que giran en un eje',P:['pec_med'],Sx:['delt_ant'],cam:[0,1.05,.1],dist:3.6,yaw:-.45,
+ base:SEATQ,keys:[{q:{u:0,c:.1},h:.3,lab:'Brazos abiertos, codos suaves'},{q:{u:1,c:1},d:1.2,h:.5,lab:'Junta las manos apretando el pecho'},{q:{u:0,c:.1},d:2,lab:'Abre lento hasta sentir estiramiento'}],
+ legs:()=>seatLegs(),
+ arms:(q,c,x)=>both(s=>{const dir=nrm(mixv(nrm([s*1,-.05,-.12]),nrm([s*.13,-.05,.95]),q.u)),G=add(c.S(s),mS(dir,.635));x['G'+L(s)]=G;return handle(G,nrm(mixv([0,0,1],[-s,0,0],q.u)),[s*.2,-.4,-1])}),
+ eq:(q,c,x)=>{const P=[...seatSet({rise:.1*q.u}),footRest()];for(const s of[1,-1]){const G=x['G'+L(s)],top=[G[0],1.5,G[2]],pv=[s*.19,1.5,-.2];P.push(cap(add(G,[0,-.07,0]),add(G,[0,.07,0]),.016,'la manilla',{grip:1,col:STEEL,metal:1}),cap(add(G,[0,.07,0]),top,.018,'el brazo de la máquina',{col:FRc}),cap(top,pv,.022,'el brazo de la máquina',{col:FRc}),disc(pv,[0,1,0],.05,.03,'el eje',{col:STEEL,metal:1}))}
+   P.push(cap([.19,1.5,-.2],[.19,1.5,-.45],.03,'el soporte',{col:FRc}),cap([-.19,1.5,-.2],[-.19,1.5,-.45],.03,'el soporte',{col:FRc}));return [...P,FLOOR()]},
+ sup:['foot'],rules:[{t:'Codos algo doblados y fijos',f:a=>Math.max(a.elbL,a.elbR)<=40},R_.muneca,R_.info('Espalda pegada al respaldo')],mob:['hombro']});
+GM.push({id:'remoM',grp:'g',n:'Remo en máquina',sub:'Máquina sentada · pecho apoyado en el cojín',P:['dorsal','esp_alta'],Sx:['biceps','delt_post'],cam:[0,1.0,.1],dist:3.5,yaw:-.95,
+ base:{pel:[0,.525,-.02],rp:-2},keys:[{q:{u:0,c:.1},h:.3,lab:'Brazos estirados, pecho en el cojín'},{q:{u:1,c:1},d:1.1,h:.5,lab:'Codos atrás, junta los omóplatos'},{q:{u:0,c:.1},d:1.8,lab:'Vuelve estirando'}],
+ legs:()=>seatLegs(),
+ arms:(q,c,x)=>both(s=>{const G=[s*.2,.93,lerp(.6,.17,q.u)];x['G'+L(s)]=G;return handle(G,[-s,0,0],mixv([s*.3,-1,0],[s*.04,-.25,-1],q.u))}),
+ eq:(q,c,x)=>{const ch=L2W(c.thorax,[0,.12,.125]),P=[...seatSet({noBack:1,rise:.1*q.u}),footRest(),box([0,ch[1],ch[2]+.045],[.14,.13,.045],'el cojín del pecho',{sup:['thorax','lumbar'],col:PDc}),cap([0,ch[1]-.13,ch[2]+.08],[0,.05,ch[2]+.08],.03,'el soporte del cojín',{col:FRc})];
+   for(const s of[1,-1]){const G=x['G'+L(s)];P.push(cap(add(G,[0,-.07,0]),add(G,[0,.07,0]),.016,'la manilla',{grip:1,col:STEEL,metal:1}),cap(add(G,[0,-.07,0]),[s*.22,.35,.75],.022,'la palanca',{col:FRc}))}return [...P,FLOOR()]},
+ sup:['foot'],rules:[{t:'Codos atrás al final',f:(a,x)=>x.q.u<.97?null:x.arms.every(r=>r.E[2]<r.S[2]-.03)},R_.muneca,R_.info('Pecho siempre en el cojín')],mob:['hombro','codo']});
+GM.push({id:'jalonM',grp:'g',n:'Jalón al pecho',sub:'Máquina con polea alta · barra ancha',P:['dorsal'],Sx:['esp_alta','biceps'],cam:[0,1.25,.1],dist:3.9,yaw:-.7,
+ base:{pel:[0,.525,-.05],rp:-12},keys:[{q:{u:0,c:.1},h:.3,lab:'Brazos arriba estirados'},{q:{u:1,c:1},d:1.1,h:.4,lab:'Barra a la clavícula, pecho arriba'},{q:{u:0,c:.1},d:2,lab:'Sube controlado'}],
+ legs:()=>seatLegs(95,92),
+ arms:(q,c,x)=>{const Sm=c.Sm(),C=mixv(add(Sm,[0,.6,.1]),add(L2W(c.thorax,[0,.26,.2]),[0,0,.04]),q.u);x.C=C;return both(s=>grip(add(C,[s*.38,0,0]),[1,0,0],[0,0,1],[s,-.3,-.1]))},
+ eq:(q,c,x)=>{const top=[0,2.3,x.C[2]],at=add(x.C,[0,.05,0]),thp=L2W(x.legs[0].th,[-.095,-.25,.13]),P=[...seatSet({noBack:1,rise:.12*q.u}),footRest()];x.cab=[[top,at]];
+   P.push(cap(add(x.C,[-.6,0,0]),add(x.C,[.6,0,0]),.015,'la barra',{grip:1,col:STEEL,metal:1}),cap(x.C,at,.006,'el gancho',{grip:1,soft:1,col:STEEL,metal:1}),cap(top,at,.004,'el cable',{cable:1,col:CABLE}),
+     cap([-.25,thp[1]+.1,thp[2]],[.25,thp[1]+.1,thp[2]],.045,'el cojín de los muslos',{sup:['thigh'],col:PDc}),cap([0,2.3,x.C[2]],[0,2.3,-.62],.03,'el brazo de la polea',{col:FRc}),disc(top,[1,0,0],.05,.015,'la polea',{col:STEEL,metal:1}),
+     box([0,1.25,-.62],[.12,1.1,.1],'la torre',{col:FRc}));return [...P,FLOOR()]},
+ sup:['foot'],rules:[{t:'Barra a la altura de la clavícula',f:(a,x)=>x.q.u<.97?null:Math.abs(x.C[1]-L2W(x.c.thorax,[0,.26,0])[1])<=.08},R_.muneca,{t:'Pecho arriba, sin balancear',f:a=>a.lf<=8}],mob:['hombro','codo']});
+/* ---------- CADERA (sentado) ---------- */
+function hipMach(id,n,abd){return {id,grp:'g',n,sub:'Máquina sentada · cojines en las rodillas',P:[abd?'gluteo':'aductores'],Sx:[],cam:[0,.75,.25],dist:3.2,yaw:-.35,
+ base:SEATQ,keys:[{q:{u:0,c:.1},h:.3,lab:abd?'Rodillas juntas':'Piernas abiertas, solo hasta donde controles'},{q:{u:1,c:1},d:1.1,h:.6,lab:abd?'Abre las rodillas y aprieta 1 segundo':'Cierra apretando el interior del muslo'},{q:{u:0,c:.1},d:1.8,lab:'Vuelve lento'}],
+ legs:(q,c)=>both(s=>{const H=c.H(s),A=[s*.17,.075,H[2]+.42],ang=(abd?lerp(4,34,q.u):lerp(34,4,q.u))*D,pole=[s*Math.sin(ang),Math.cos(ang),.3];return {ik:{A,f:[s*.15,0,1],u:[0,1,0],pole}}}),
+ arms:()=>both(s=>grip([s*.31,.5,-.13],[0,0,1],[0,1,0],[s,-.2,-.6])),
+ eq:(q,c,x)=>{const P=[...seatSet({rise:.1*q.u}),cap([-.31,.5,-.2],[-.31,.5,-.06],.015,'la manilla',{grip:1,col:STEEL,metal:1}),cap([.31,.5,-.2],[.31,.5,-.06],.015,'la manilla',{grip:1,col:STEEL,metal:1})];
+   for(const l of x.legs){const s=l.s,K=l.K,o=nrm([s*1,0,0]),side=abd?1:-1,pc=add(K,mS(o,side*(.085+.03)));P.push(cap(add(pc,[0,-.09,-.03]),add(pc,[0,.09,-.03]),.03,'el cojín',{sup:['thigh','shin'],col:PDc}),cap(add(pc,[0,-.09,-.03]),[s*.1,.36,.12],.02,'el brazo del cojín',{col:FRc}))}
+   return [...P,FLOOR()]},
+ sup:['foot'],rules:[R_.info('Espalda apoyada en el respaldo'),{t:abd?'Abre sin inclinarte':'Rango controlado',f:a=>Math.abs(a.lf)<=8}],mob:['cadera']}}
+GM.push(hipMach('abductorM','Abductores en máquina',1),hipMach('aductorM','Aductores en máquina',0));
+const NEWG={extCuad:'extCuadM',curlFemoralSentado:'femoralSent',prensa:'prensaM',pecho:'pechoM',pressMaqHombro:'hombroM',pecDeck:'pecDeckM',remoMaquina:'remoM',jalon:'jalonM',abductor:'abductorM',aductorMaq:'aductorM'};
+EXS.push(...GM);
+
 /* ================= cuerpo sólido: cápsulas continuas + músculos encima ================= */
 const BASE={thigh:[.074,.052],shin:[.05,.034],arm:[.047,.037],fore:[.037,.027]};
 const DIRS=(()=>{const d=[];for(let i=0;i<=6;i++){const th=i/6*Math.PI;const n=i===0||i===6?1:10;for(let j=0;j<n;j++){const ph=j/n*2*Math.PI;d.push([Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)])}}return d})();
@@ -16641,11 +16730,12 @@ void main(){vec3 N=normalize(vn),V=normalize(eye-vw);if(dot(N,V)<0.)N=-N;
     /* dibuja un ejercicio en este lienzo (para las tarjetas) y devuelve la fase */
     renderAt(V,w,h,pw,ph){prep(V.cur);return scene({pit:.18,back:false,xray:false,joints:false,...V},performance.now(),w,h,pw,ph).lab},canvas:cv}}
 
-return {EXS,MN,MOB,ROM,rcol,viewer,verify,prep,qAt,solve,bodyShapes,collide,chain,keysOf,esc3,rulesHtml,mobHtml,verHtml,legHtml}})();
+return {NEWG,EXS,MN,MOB,ROM,rcol,viewer,verify,prep,qAt,solve,bodyShapes,collide,chain,keysOf,esc3,rulesHtml,mobHtml,verHtml,legHtml}})();
 
 /* ===== 3D EN LA APP: el botón 3D aparece solo en ejercicios revisados al 100% ===== */
 const MAP3D={pullThrough:'pullthrough',rfAbduccion:'abduccion',rfCruceUno:'cruceuno',cruceBajo:'crucebajo',rfPressPie:'presspie',rfPressInc:'pressinc',rfPullover:'pullover',jalonUnaMano:'jalonuno',rfJalonRodilla:'jalonrodilla',remoPoleaUno:'remouno',rfRemoPie:'remopie',elevLatPolea:'elevlat',rfFrontal:'frontal',rfCruceInv:'cruceinv',rfPressHombro:'presshombro',rfYraise:'yraise',rfRotExt:'rotext',curlCuerda:'curlcuerda',rfCurlW:'curlw',curlBayesiano:'bayes',rfCurlAlto:'curlalto',tricepsV:'tricepsv',extPoleaCabeza:'overhead',rfTriCruz:'tricruz',rfPatadaTri:'patadatri',rfSentadilla:'sentpolea',rfRDL:'rdlpolea',rfZancada:'zancadapolea',rfPatadaGluteo:'patadaglut',rfAduccion:'aduccion',rfFemoral:'femoral',woodchop:'lenador',rfLenadorInv:'lenadorinv',pallof:'pallof',rfRotacion:'rotacion',cableCrunch:'crunch',rfCrunchRodilla:'crunch',rfDominadaSup:'dominadaft',pressBanca:'banca',sentadillaBarra:'sentadilla',pesoMuerto:'muerto',pullup:'dominada',pressMilitar:'militar',curl:'curl',cableCross:'cruce',triceps:'triceps',rfTriCuerda:'triceps',facePull:'facepull',kineFacePull:'facepull',curlPolea:'curlpolea',rCueRotSuave:'cuello',brazos:'hombros',munecas:'munecas',rMunCirculos:'munecas',gato:'gato',cuadE:'cuadriceps',flexorE:'zancada',rCadFlexorEst:'zancada',sentadillaPausaMov:'profunda'};
-const OK3D=new Set(["banca", "sentadilla", "muerto", "dominada", "militar", "curl", "cruce", "triceps", "facepull", "curlpolea", "cuello", "hombros", "munecas", "gato", "isquios", "cuadriceps", "zancada", "profunda", "cruceuno", "crucebajo", "presspie", "pressinc", "pullover", "jalonuno", "jalonrodilla", "remouno", "remopie", "elevlat", "frontal", "cruceinv", "presshombro", "yraise", "rotext", "curlcuerda", "curlw", "bayes", "curlalto", "tricepsv", "overhead", "tricruz", "patadatri", "sentpolea", "rdlpolea", "zancadapolea", "patadaglut", "aduccion", "femoral", "lenador", "lenadorinv", "pallof", "rotacion", "crunch", "dominadaft", "abduccion", "pullthrough"]);
+Object.assign(MAP3D,Y3D.NEWG);
+const OK3D=new Set(["banca", "sentadilla", "muerto", "dominada", "militar", "curl", "cruce", "triceps", "facepull", "curlpolea", "cuello", "hombros", "munecas", "gato", "isquios", "cuadriceps", "zancada", "profunda", "cruceuno", "crucebajo", "presspie", "pressinc", "pullover", "jalonuno", "jalonrodilla", "remouno", "remopie", "elevlat", "frontal", "cruceinv", "presshombro", "yraise", "rotext", "curlcuerda", "curlw", "bayes", "curlalto", "tricepsv", "overhead", "tricruz", "patadatri", "sentpolea", "rdlpolea", "zancadapolea", "patadaglut", "aduccion", "femoral", "lenador", "lenadorinv", "pallof", "rotacion", "crunch", "dominadaft", "abduccion", "pullthrough", "extCuadM", "femoralSent", "prensaM", "pechoM", "hombroM", "pecDeckM", "remoM", "jalonM", "abductorM", "aductorM"]);
 let HAS3D;const has3D=()=>{if(HAS3D===undefined){try{HAS3D=!!document.createElement('canvas').getContext('webgl2')}catch(x){HAS3D=false}}return HAS3D};
 function y3dBtn(id){const k=MAP3D[id];return k&&OK3D.has(k)&&has3D()?`<button class="fig3d" data-f3back="${id}" aria-label="Ver en 3D">3D</button>`:''}
 let Y3V=null;

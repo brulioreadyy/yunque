@@ -1,9 +1,9 @@
 {
- "web": 202612023,
+ "web": 202612024,
  "apk": {
   "code": 8,
   "name": "1.7",
   "url": "https://yunquefit.github.io/yunque.apk",
-  "notas": "Contenido 1.10: los ejercicios con modelo 3D lo muestran primero en la tarjeta; el dibujo 2D queda a un toque."
+  "notas": "Contenido 1.11: 65 modelos 3D revisados, ahora con prensa, extensión y curl femoral, press de pecho y hombro, pec deck, remo, jalón al pecho, abductores y aductores."
  }
 }
