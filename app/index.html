@@ -557,6 +557,11 @@ button.rdyc{font:inherit;cursor:pointer}
 .y3-leg{display:flex;flex-direction:column;gap:6px}.y3-leg .mu{display:flex;align-items:center;gap:10px;font-size:14.5px}.y3-leg .mu i{width:12px;height:12px;border-radius:50%}
 .y3-leg .p i{background:#ff3b1f;box-shadow:0 0 10px #ff3b1f}.y3-leg .s i{background:#ffb020}.y3-leg .t i{background:#27c0ff;box-shadow:0 0 10px #27c0ff}.y3-leg small{color:#9aa4b5;margin-left:auto;font-size:12.5px}
 .y3-ver{font-size:14px;line-height:1.55}.y3-ver b{color:#2bd48a}.y3-ver .bad{color:#ff5a5a}
+.fig3 .f3c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.fig3{background:radial-gradient(ellipse at 50% 40%,#1a2130 0%,#0d1016 75%)}
+.fig3sw{pointer-events:auto;margin-left:auto;background:rgba(0,0,0,.7);color:#fff;border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:800;padding:0 10px;border-radius:8px;min-height:32px}
+.f3-ph{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:13px;font-weight:700;color:#fff;pointer-events:none}
+.f3-ph i{width:8px;height:8px;border-radius:50%;background:#ff3b1f;flex:none}.f3-ph b{margin-left:auto;color:#2bd48a;font-size:11.5px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -13845,7 +13850,8 @@ const app=document.getElementById('app'),nav=document.getElementById('nav');
 let view='hoy',sel=0,selLight=false,selPre=false,focusI=-1;
 const DEFP={mode:'hyp',sportOn:false,sport:'karate',sd:[1,3],name:'',goal:'musculo',lvl:'pri',eq:'gym',reg:'7x7',start:iso(new Date(Date.now()+3*864e5)),rest1:true,light:true,wd:[0,2,4],days:3,len:60,sex:'h',bw:''};
 
-function figure(id,badge,glow=true){const e=EX[id];
+function figure(id,badge,glow=true){return fig3On(id)?fig3Html(id,badge):figure2d(id,badge,glow)}
+function figure2d(id,badge,glow=true){const e=EX[id];
   if(e.noAnim)return `<div class="fig noanim"><div class="fig-top"><span class="fig-badge">${esc(badge||e.eq)}</span></div><div class="na"><b>${esc(e.n)}</b><span>Movimiento difícil de dibujar de perfil.</span><a class="go sm" href="${yt(e.q)}" target="_blank" rel="noopener">Ver la técnica en video ↗</a></div></div>`;
   const tag=e.k==='iso'?'Isométrico':e.k==='mov'?'Movilidad':'';
   return `<div class="fig" data-fig><div class="fig-top"><span class="fig-badge">${esc(badge||e.eq)}</span>${y3dBtn(id)}<button class="fig-ctrl" data-slow>${st.slow?'0,5x lento':'1x normal'}</button></div>
@@ -15046,7 +15052,7 @@ function vGuia(){return `<h1 class="hi">Cómo funciona YUNQUE</h1><p class="lead
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gjump]');if(!a)return;e.preventDefault();const t=document.getElementById('g-'+a.dataset.gjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 /* ===== ACTUALIZACIÓN AUTOMÁTICA Y IA GRATUITA PARA LA FOTO DEL PLATO ===== */
 const SITE='https://yunquefit.github.io/';
-const WEBV=202612022; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
+const WEBV=202612023; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
 if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: dibujos corregidos, 126 ejercicios de kine y programas por lesión'),1200);st.webV=WEBV;
 const IA_URL=''; /* URL del servidor de Google Apps Script con Gemini (ver yunque-ia.gs). Vacío = foto con IA desactivada fuera de Claude */
 const apkCode=()=>{const m=navigator.userAgent.match(/YunqueApp\/(\d+)/);return m?+m[1]:0};
@@ -15504,7 +15510,7 @@ function linkHowTo(t){const fig=`<svg viewBox="0 0 340 128" class="lkfig" role="
   <ol class="lksteps">${t==='pro'?`<li>Tu alumno toca <b>Enviar mi informe</b> en su YUNQUE y te manda el enlace por WhatsApp.</li><li>Tú tocas ese enlace: se abre aquí, en <b>Soy kine o coach</b>, y queda guardado en «Mis alumnos».</li><li>Armas su rutina abajo y la envías: a él le llega un enlace y la rutina aparece en su app.</li>`:`<li>Anota abajo a tu kinesiólogo o coach (opcional).</li><li>Toca <b>Enviar por WhatsApp</b> en «Enviar mi informe»: le llega un enlace con tu avance.</li><li>Cuando él te mande tu rutina, toca el enlace que te llega o pégalo en «Recibir mi rutina».</li>`}</ol>
   <p class="meta">¿Tu ${t==='pro'?'alumno':'profesional'} no tiene YUNQUE? Igual puede abrir el enlace desde el navegador: yunquefit.github.io</p></div>`}
 /* ===== MENÚS LATERALES: logo = entrenar (izquierda) · Más = cuenta y ajustes (derecha) ===== */
-const APPV='1.9';
+const APPV='1.10';
 const ICO={
  crear:'M12 5v14M5 12h14',maq:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z',wod:'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
  tec:'M4 20l6-6M14 4l6 6-8 8-6-6zM14 4l2-2 6 6-2 2',anat:'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 9h12M12 9v6M9 21l3-6 3 6',skills:'M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z',
@@ -16603,33 +16609,37 @@ void main(){vec3 N=normalize(vn),V=normalize(eye-vw);if(dot(N,V)<0.)N=-N;
   function rot(a,b){const d=sub(b,a),l=len(d)||1e-6,x=mS(d,1/l);let y=Math.abs(x[1])<.9?[0,1,0]:[1,0,0];const z=nrm(cross(x,y));y=cross(z,x);const c=mid(a,b);return [toM({o:c,x,y,z}),l/2]}
   const segM=(a,b,r)=>{const [m,h]=rot(a,b);return mul(m,S(h,r,r))};
   const S_={cur:null,time:0,play:true,speed:1,yaw:-.75,pit:.18,back:false,xray:false,joints:true,drag:null,last:performance.now(),idle:0,uiT:0,X:null,on:false};
-  function frame(now){if(!S_.on)return;const dt=Math.min(.05,(now-S_.last)/1000);S_.last=now;if(S_.play)S_.time+=dt*S_.speed;const cur=S_.cur;
-    const {q,lab}=qAt(cur,S_.time),X=S_.X=solve(cur,q);
-    const w=cv.clientWidth||1,h=cv.clientHeight||1,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  function scene(V,now,w,h,pw,ph){const cur=V.cur,{q,lab}=qAt(cur,V.time),X=solve(cur,q);
+    if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
     gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-    if(!S_.drag){S_.idle+=dt;if(S_.idle>3)S_.yaw+=dt*.15}
-    const Y=S_.yaw+(S_.back?Math.PI:0),tg=cur.cam,dist=(cur.dist||3.4)*(hooks.zoom||1),pit=S_.pit,eye=[tg[0]+Math.sin(Y)*Math.cos(pit)*dist,tg[1]+Math.sin(pit)*dist,tg[2]+Math.cos(Y)*Math.cos(pit)*dist];
+    const Y=V.yaw+(V.back?Math.PI:0),tg=cur.cam,dist=(cur.dist||3.4)*(V.zoom||hooks.zoom||1),pit=V.pit,eye=[tg[0]+Math.sin(Y)*Math.cos(pit)*dist,tg[1]+Math.sin(pit)*dist,tg[2]+Math.cos(Y)*Math.cos(pit)*dist];
     gl.uniformMatrix4fv(uVP,false,mul(persp(.62,w/h,.05,40),look(eye,tg)));gl.uniform3fv(uE,eye);
     draw(C(T(0,-.01,0),S(2.4,.01,2.4)),SPH,[.07,.085,.11]);
     const pv=X.c.pelvis.o;draw(C(T(pv[0],.003,pv[2]),S(.4,.004,.32)),SPH,[.03,.035,.045]);
     for(const P of X.prims){if(P.hide)continue;const col=P.col||STEEL,mt=P.metal?1:0;if(P.k==='box')draw(C(T(...P.c),S(...P.h)),BOX,col,0,[0,0,0],1,mt);else if(P.k==='disc')draw(segM(sub(P.c,mS(P.ax,P.t)),add(P.c,mS(P.ax,P.t)),P.R),CYL,col,0,[0,0,0],1,mt);else draw(segM(P.a,P.b,P.r),CYL,col,0,[0,0,0],1,mt)}
     const pulse=.82+.18*Math.sin(now/140),shapes=bodyShapes(X,cur),c=X.q.c;
     const skinDraw=(e,col,al)=>{if(e.k==='t'){const [m,hl]=rot(e.a,e.b);draw(m,CYL,col,0,[0,0,0],al,0,[e.r0,e.r1,hl]);draw(C(T(...e.a),S(e.r0,e.r0,e.r0)),SPH,col,0,[0,0,0],al);draw(C(T(...e.b),S(e.r1,e.r1,e.r1)),SPH,col,0,[0,0,0],al)}else draw(mul(toM(e),S(...e.s)),SPH,col,0,[0,0,0],al)};
-    for(const e of shapes){if(e.mu){const t=e.tag,glow=t==='P'?(.35+.65*c)*pulse:t==='S'?(.18+.32*c):t==='T'?(.25+.75*c)*pulse:0;draw(mul(toM(e),S(...e.s)),SPH,t?[.3,.2,.2]:MUS,glow,t?HOT[t]:[0,0,0])}else if(!S_.xray)skinDraw(e,SKIN,1)}
-    if(S_.xray){gl.depthMask(false);for(const e of shapes)if(!e.mu)skinDraw(e,[.3,.4,.55],.16);gl.depthMask(true)}
-    if(S_.joints){const a=X.a,jr=(n,s)=>{const m=MOB[n];if(n==='cuello'||!s)return m.r(m.v(a));const sd=s>0?'L':'R';return m.r({rodilla:a['knee'+sd],codo:a['elb'+sd],hombro:a['sh'+sd],cadera:a['hipF'+sd],tobillo:a['ank'+sd],muneca:a['wf'+sd]}[n])};
+    for(const e of shapes){if(e.mu){const t=e.tag,glow=t==='P'?(.35+.65*c)*pulse:t==='S'?(.18+.32*c):t==='T'?(.25+.75*c)*pulse:0;draw(mul(toM(e),S(...e.s)),SPH,t?[.3,.2,.2]:MUS,glow,t?HOT[t]:[0,0,0])}else if(!V.xray)skinDraw(e,SKIN,1)}
+    if(V.xray){gl.depthMask(false);for(const e of shapes)if(!e.mu)skinDraw(e,[.3,.4,.55],.16);gl.depthMask(true)}
+    if(V.joints){const a=X.a,jr=(n,s)=>{const m=MOB[n];if(n==='cuello'||!s)return m.r(m.v(a));const sd=s>0?'L':'R';return m.r({rodilla:a['knee'+sd],codo:a['elb'+sd],hombro:a['sh'+sd],cadera:a['hipF'+sd],tobillo:a['ank'+sd],muneca:a['wf'+sd]}[n])};
       gl.disable(gl.DEPTH_TEST);const dt2=(p,r)=>draw(C(T(...p),S(.021,.021,.021)),SPH,rcol(r),.5,rcol(r),.95);
       dt2(L2W(X.c.thorax,[0,.31,0]),jr('cuello'));dt2(X.c.lumbar.o,jr('columna'));dt2(X.c.thorax.o,jr('columna'));
       for(const r of X.arms){dt2(r.S,jr('hombro',r.s));dt2(r.E,jr('codo',r.s));dt2(r.W,jr('muneca',r.s))}
       for(const l of X.legs){dt2(l.H,jr('cadera',l.s));dt2(l.K,jr('rodilla',l.s));dt2(l.A,jr('tobillo',l.s))}gl.enable(gl.DEPTH_TEST)}
-    if(now-S_.uiT>120){S_.uiT=now;hooks.frame&&hooks.frame(lab,X,cur)}
+    return {lab,X}}
+  function frame(now){if(!S_.on)return;const dt=Math.min(.05,(now-S_.last)/1000);S_.last=now;if(S_.play)S_.time+=dt*S_.speed;
+    if(!S_.drag){S_.idle+=dt;if(S_.idle>3)S_.yaw+=dt*.15}
+    const w=cv.clientWidth||1,h=cv.clientHeight||1,dpr=Math.min(2,devicePixelRatio||1),r=scene(S_,now,w,h,Math.round(w*dpr),Math.round(h*dpr));S_.X=r.X;
+    if(now-S_.uiT>120){S_.uiT=now;hooks.frame&&hooks.frame(r.lab,r.X,S_.cur)}
     requestAnimationFrame(frame)}
   cv.addEventListener('pointerdown',e=>{S_.drag=[e.clientX,e.clientY,S_.yaw,S_.pit];S_.idle=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
   cv.addEventListener('pointermove',e=>{const d=S_.drag;if(!d)return;S_.yaw=d[2]-(e.clientX-d[0])*.01;S_.pit=clamp(d[3]+(e.clientY-d[1])*.006,-.2,1.1)});
   const up=()=>{S_.drag=null;S_.idle=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   return {S:S_,pick(ex){prep(ex);if(!ex._V)verify(ex);S_.cur=ex;S_.time=0;S_.yaw=ex.yaw??-.75;S_.pit=.18;S_.idle=0},
     start(){if(S_.on)return;S_.on=true;S_.last=performance.now();requestAnimationFrame(frame)},stop(){S_.on=false},
-    seek(t){prep(S_.cur);S_.time=t*S_.cur._dur;S_.play=false;S_.idle=-1e9}}}
+    seek(t){prep(S_.cur);S_.time=t*S_.cur._dur;S_.play=false;S_.idle=-1e9},
+    /* dibuja un ejercicio en este lienzo (para las tarjetas) y devuelve la fase */
+    renderAt(V,w,h,pw,ph){prep(V.cur);return scene({pit:.18,back:false,xray:false,joints:false,...V},performance.now(),w,h,pw,ph).lab},canvas:cv}}
 
 return {EXS,MN,MOB,ROM,rcol,viewer,verify,prep,qAt,solve,bodyShapes,collide,chain,keysOf,esc3,rulesHtml,mobHtml,verHtml,legHtml}})();
 
@@ -16637,7 +16647,7 @@ return {EXS,MN,MOB,ROM,rcol,viewer,verify,prep,qAt,solve,bodyShapes,collide,chai
 const MAP3D={pullThrough:'pullthrough',rfAbduccion:'abduccion',rfCruceUno:'cruceuno',cruceBajo:'crucebajo',rfPressPie:'presspie',rfPressInc:'pressinc',rfPullover:'pullover',jalonUnaMano:'jalonuno',rfJalonRodilla:'jalonrodilla',remoPoleaUno:'remouno',rfRemoPie:'remopie',elevLatPolea:'elevlat',rfFrontal:'frontal',rfCruceInv:'cruceinv',rfPressHombro:'presshombro',rfYraise:'yraise',rfRotExt:'rotext',curlCuerda:'curlcuerda',rfCurlW:'curlw',curlBayesiano:'bayes',rfCurlAlto:'curlalto',tricepsV:'tricepsv',extPoleaCabeza:'overhead',rfTriCruz:'tricruz',rfPatadaTri:'patadatri',rfSentadilla:'sentpolea',rfRDL:'rdlpolea',rfZancada:'zancadapolea',rfPatadaGluteo:'patadaglut',rfAduccion:'aduccion',rfFemoral:'femoral',woodchop:'lenador',rfLenadorInv:'lenadorinv',pallof:'pallof',rfRotacion:'rotacion',cableCrunch:'crunch',rfCrunchRodilla:'crunch',rfDominadaSup:'dominadaft',pressBanca:'banca',sentadillaBarra:'sentadilla',pesoMuerto:'muerto',pullup:'dominada',pressMilitar:'militar',curl:'curl',cableCross:'cruce',triceps:'triceps',rfTriCuerda:'triceps',facePull:'facepull',kineFacePull:'facepull',curlPolea:'curlpolea',rCueRotSuave:'cuello',brazos:'hombros',munecas:'munecas',rMunCirculos:'munecas',gato:'gato',cuadE:'cuadriceps',flexorE:'zancada',rCadFlexorEst:'zancada',sentadillaPausaMov:'profunda'};
 const OK3D=new Set(["banca", "sentadilla", "muerto", "dominada", "militar", "curl", "cruce", "triceps", "facepull", "curlpolea", "cuello", "hombros", "munecas", "gato", "isquios", "cuadriceps", "zancada", "profunda", "cruceuno", "crucebajo", "presspie", "pressinc", "pullover", "jalonuno", "jalonrodilla", "remouno", "remopie", "elevlat", "frontal", "cruceinv", "presshombro", "yraise", "rotext", "curlcuerda", "curlw", "bayes", "curlalto", "tricepsv", "overhead", "tricruz", "patadatri", "sentpolea", "rdlpolea", "zancadapolea", "patadaglut", "aduccion", "femoral", "lenador", "lenadorinv", "pallof", "rotacion", "crunch", "dominadaft", "abduccion", "pullthrough"]);
 let HAS3D;const has3D=()=>{if(HAS3D===undefined){try{HAS3D=!!document.createElement('canvas').getContext('webgl2')}catch(x){HAS3D=false}}return HAS3D};
-function y3dBtn(id){const k=MAP3D[id];return k&&OK3D.has(k)&&has3D()?`<button class="fig3d" data-y3d="${id}" aria-label="Ver en 3D">3D</button>`:''}
+function y3dBtn(id){const k=MAP3D[id];return k&&OK3D.has(k)&&has3D()?`<button class="fig3d" data-f3back="${id}" aria-label="Ver en 3D">3D</button>`:''}
 let Y3V=null;
 function y3Modal(){let m=document.getElementById('y3m');if(m)return m;m=document.createElement('div');m.id='y3m';m.className='y3m';m.hidden=true;
   m.innerHTML=`<div class="y3-top"><div><b data-y3n></b><small data-y3s></small></div><button class="y3x" data-y3close aria-label="Cerrar">✕</button></div>
@@ -16659,6 +16669,30 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-y3d],[da
   if(d.y3c==='back'){S.back=!S.back;b.classList.toggle('on',S.back)}
   if(d.y3c==='joints'){S.joints=!S.joints;b.classList.toggle('on',S.joints)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('y3open'))close3D()});
+
+/* --- 3D primero en las tarjetas: un solo motor WebGL pinta todas las tarjetas visibles --- */
+let F3V=null,F3io=null,F3raf=0,F3last=0;const F3vis=new Set();
+function fig3On(id){const k=MAP3D[id];return !!(k&&OK3D.has(k)&&has3D()&&!((st.f2d||{})[id]))}
+function fig3Html(id,badge){const e=EX[id];return `<div class="fig fig3" data-f3="${id}" data-badge="${esc(badge||'')}"><canvas class="f3c" aria-label="${esc(e.n)} en 3D"></canvas><div class="fig-top"><span class="fig-badge">${esc(badge||e.eq)}</span><button class="fig3sw" data-f2d="${id}">Ver dibujo 2D</button><button class="fig-ctrl" data-y3d="${id}">Ampliar</button></div><div class="f3-ph"><i></i><span data-f3ph></span><b>3D revisado</b></div></div>`}
+function f3Watch(){if(!has3D())return;if(!F3io)F3io=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting)F3vis.add(en.target);else F3vis.delete(en.target)}if(F3vis.size&&!F3raf)F3raf=requestAnimationFrame(f3Loop)},{rootMargin:'120px'});
+  for(const el of document.querySelectorAll('[data-f3]:not([data-f3w])')){el.dataset.f3w='1';F3io.observe(el)}}
+function f3Loop(now){F3raf=0;if(!F3vis.size)return;
+  if(!document.hidden&&!document.body.classList.contains('y3open')&&now-F3last>=33){F3last=now;
+    if(!F3V){F3V=Y3D.viewer(document.createElement('canvas'),{keep:1});if(!F3V){HAS3D=false;return}}
+    const dpr=Math.min(2,devicePixelRatio||1);
+    for(const el of [...F3vis]){if(!el.isConnected){F3vis.delete(el);continue}const cv=el.querySelector('canvas.f3c'),w=el.clientWidth,h=el.clientHeight;if(!cv||!w||!h)continue;
+      const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
+      const ex=Y3D.EXS.find(z=>z.id===MAP3D[el.dataset.f3]);if(!ex)continue;if(!el._t0)el._t0=now;const t=(now-el._t0)/1000;
+      const lab=F3V.renderAt({cur:ex,time:t*(st.slow?.5:1),yaw:(ex.yaw??-.75)+Math.sin(t/4)*.35,zoom:.84},w,h,pw,ph);
+      const g=cv.getContext('2d');g.clearRect(0,0,pw,ph);g.drawImage(F3V.canvas,0,0);const p=el.querySelector('[data-f3ph]');if(p&&p.textContent!==lab)p.textContent=lab}}
+  F3raf=requestAnimationFrame(f3Loop)}
+if(typeof MutationObserver!=='undefined'){let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(f3Watch,80)}).observe(document.documentElement,{childList:true,subtree:true})}
+setTimeout(f3Watch,300);
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-f2d],[data-f3back],canvas.f3c');if(!b)return;ev.preventDefault();ev.stopPropagation();
+  if(b.matches('canvas.f3c'))return open3D(b.closest('[data-f3]').dataset.f3);
+  st.f2d=st.f2d||{};
+  if(b.dataset.f2d){st.f2d[b.dataset.f2d]=1;save();render(1);return}
+  if(b.dataset.f3back){delete st.f2d[b.dataset.f3back];save();render(1);setTimeout(f3Watch,50)}},true);
 
 /* ===== EVENTOS YUNQUE 3 ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cr],[data-crmake],[data-crsave],[data-crgo],[data-crdel],[data-pg],[data-skw],[data-ktool],[data-ntab],[data-nday],[data-mswap],[data-eat],[data-fdel],[data-scan],[data-fpick],[data-foodadd],[data-foodback],[data-bcgo],[data-codeadd],[data-aiadd],[data-aidel],[data-aifac],[data-rec],[data-rf],[data-shopreset]');if(!b)return;const d=b.dataset;
