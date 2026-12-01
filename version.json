@@ -1,9 +1,9 @@
 {
- "web": 202612010,
+ "web": 202612011,
  "apk": {
-  "code": 4,
-  "name": "1.3",
+  "code": 5,
+  "name": "1.4",
   "url": "https://brulioreadyy.github.io/yunque/yunque.apk",
-  "notas": "Versión 1.3: se actualiza sola al abrirla, clínica de técnica con dibujos y kine con plan por fases."
+  "notas": "Versión 1.4: menús laterales nuevos (toca el logo o Más) y preparación del día con los datos de tu reloj."
  }
 }
