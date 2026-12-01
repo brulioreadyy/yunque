@@ -1,9 +1,9 @@
 {
- "web": 202612011,
+ "web": 202612013,
  "apk": {
-  "code": 5,
-  "name": "1.4",
-  "url": "https://brulioreadyy.github.io/yunque/yunque.apk",
-  "notas": "Versión 1.4: menús laterales nuevos (toca el logo o Más) y preparación del día con los datos de tu reloj."
+  "code": 6,
+  "name": "1.5",
+  "url": "https://yunquefit.github.io/yunque.apk",
+  "notas": "Versión 1.5: nueva dirección yunquefit.github.io, calculadora de discos en kg y lb, dibujos de técnica más claros, varios gimnasios y acceso de administrador con huella."
  }
 }
