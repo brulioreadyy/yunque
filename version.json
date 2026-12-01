@@ -1,9 +1,9 @@
 {
- "web": 202612013,
+ "web": 202612014,
  "apk": {
-  "code": 6,
-  "name": "1.5",
+  "code": 7,
+  "name": "1.6",
   "url": "https://yunquefit.github.io/yunque.apk",
-  "notas": "Versión 1.5: nueva dirección yunquefit.github.io, calculadora de discos en kg y lb, dibujos de técnica más claros, varios gimnasios y acceso de administrador con huella."
+  "notas": "Versión 1.6: compartes con un enlace o un QR, sin códigos largos, y los enlaces de YUNQUE se abren directo en la app."
  }
 }

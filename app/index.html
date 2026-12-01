@@ -497,6 +497,17 @@ button.rdyc{font:inherit;cursor:pointer}
 .gyml-i img{width:100%;height:100%;object-fit:contain;background:#fff}
 .gymc.add{border-style:dashed}.gymc.add .gyml-i{background:var(--card2);color:var(--ink)}
 .gdel{margin-top:16px}.go.danger{background:var(--acc)}
+/* enlaces cortos */
+.shbox{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.shcode{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:1px dashed color-mix(in srgb,var(--acc) 50%,var(--line))}
+.shcode small{font-size:12px;color:var(--mut);font-weight:700}
+.shcode b{font:800 40px/1.05 'Big Shoulders Display',sans-serif;letter-spacing:.08em}
+.shcode span{font-size:11.5px;color:var(--mut)}
+.shqr{background:#fff;border-radius:14px;padding:12px;text-align:center}
+.shqr svg{width:min(240px,70vw);height:auto;display:block;margin:0 auto}
+.shqr .meta{color:#333;margin:6px 0 0}
+.shin{display:flex;flex-direction:column;gap:8px}
+.shin input{font-size:16px;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -14694,12 +14705,11 @@ function drawCoach(){const c=st.coach,t=CD.tab;let b='';
     <fieldset class="cdf"><legend>Mi profesional</legend><label class="fl1">Nombre<input id="cdName" maxlength="30" value="${esc(c.name)}" placeholder="Ej: Klgo. Pedro Soto"></label>
     <label class="fl1">Es mi<select id="cdKind"><option value="kine"${c.kind==='kine'?' selected':''}>Kinesiólogo</option><option value="pf"${c.kind==='pf'?' selected':''}>Preparador físico</option><option value="nutri"${c.kind==='nutri'?' selected':''}>Nutricionista</option></select></label>
     <label class="fl1">Teléfono o correo<input id="cdContact" maxlength="60" value="${esc(c.contact)}" placeholder="Ej: +56 9 1234 5678"></label><button class="ghost" data-cdsave>Guardar</button></fieldset>
-    <fieldset class="cdf"><legend>Enviar mi informe</legend><p class="meta">Incluye entrenamientos, mejores marcas, molestias y recuperación. No incluye lo que comes.</p><textarea readonly class="cdcode" id="cdOut">${esc(txt)}\nCódigo: ${esc(code)}</textarea>
-    <div class="row2"><button class="ghost" data-cdcopy="cdOut">Copiar</button><a class="go sm" href="https://wa.me/?text=${encodeURIComponent(txt+'\nCódigo: '+code)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></fieldset>
-    <fieldset class="cdf"><legend>Recibir rutina de mi profesional</legend><textarea class="cdcode" id="cdIn" placeholder="Pega aquí el código YQC-…"></textarea><button class="go sm" data-cdimport>Agregar a mis rutinas</button></fieldset>`}
+    <fieldset class="cdf"><legend>Enviar mi informe</legend><p class="meta">Incluye entrenamientos, mejores marcas, molestias y recuperación. No incluye lo que comes.</p>${R?shareBox('R',R,{intro:'Te mando mi informe de entrenamiento de YUNQUE'}):''}</fieldset>
+    <fieldset class="cdf"><legend>Recibir rutina de mi profesional</legend>${importBox('C','Pega el enlace o escribe el código de tu rutina')}</fieldset>`}
   else{const r=st.proR,q=norm(CD.q),hits=q.length<2?[]:Object.keys(EX).filter(id=>norm(EX[id].n).includes(q)).slice(0,8);
     b=`<p class="meta">Para kinesiólogos y preparadores. Lee el informe de tu paciente o atleta y envíale una rutina hecha por ti.</p>
-    <fieldset class="cdf"><legend>Leer informe de un atleta</legend><textarea class="cdcode" id="cdRep" placeholder="Pega aquí el código YQR-…"></textarea><button class="go sm" data-cdread>Ver informe</button>
+    <fieldset class="cdf"><legend>Leer informe de un atleta</legend>${importBox('R','Pega el enlace o escribe el código del informe')}
     ${CD.rep?`<div class="rep"><b>${esc(CD.rep.n)}</b><pre>${esc(reportText(CD.rep))}</pre>${CD.rep.last.length?`<p class="tl">Últimas sesiones</p><ul class="hist">${CD.rep.last.map(x=>`<li>${esc(x[0])} · ${esc(x[1])} · ${x[2]} min · ${x[3].toLocaleString('es-CL')} kg</li>`).join('')}</ul>`:''}</div>`:''}
     ${st.clients.length?`<p class="tl">Mis atletas</p><ul class="hist">${st.clients.map((x,i)=>`<li>${esc(x.n)} · último informe ${esc(x.d)} <button class="link" data-cdcli="${i}">ver</button></li>`).join('')}</ul>`:''}</fieldset>
     <fieldset class="cdf"><legend>Crear rutina para un atleta</legend><label class="fl1">Tu nombre profesional<input id="cdMe" maxlength="30" value="${esc(c.me)}" placeholder="Ej: Klgo. Pedro Soto"></label><label class="fl1">Para<input id="cdWho" maxlength="30" value="${esc(r.who)}" placeholder="Nombre del atleta"></label>
@@ -14707,10 +14717,10 @@ function drawCoach(){const c=st.coach,t=CD.tab;let b='';
     <input id="cdQ" class="search" placeholder="Busca un ejercicio para agregar" value="${esc(CD.q)}" aria-label="Buscar ejercicio"><ul class="flist pick">${hits.map(id=>`<li><button data-cdadd="${id}"><b>${esc(EX[id].n)}</b><small>${esc(catOf(EX[id]))} · ${esc(EX[id].eq||'')}</small></button></li>`).join('')}</ul>
     ${r.items.length?`<ol class="cdl">${r.items.map((x,i)=>`<li><b>${esc(EX[x.ex].n)}</b><div class="cdr"><label>Series<input inputmode="numeric" data-cdf="${i}|s" value="${x.s}"></label><label>Reps/seg<input data-cdf="${i}|lo" value="${x.lo}"></label><label>a<input data-cdf="${i}|hi" value="${x.hi}"></label><label>Desc. s<input data-cdf="${i}|rest" value="${x.rest}"></label></div><input class="note-in" data-cdf="${i}|note" value="${esc(x.note)}" placeholder="Indicación para este ejercicio"><button class="link" data-cdrm="${i}">Quitar</button></li>`).join('')}</ol>
     <button class="go sm" data-cdgen>Generar código para enviar</button>`:'<p class="meta">Agrega ejercicios con el buscador.</p>'}
-    ${CD.code?`<textarea readonly class="cdcode" id="cdGen">${esc(CD.code)}</textarea><div class="row2"><button class="ghost" data-cdcopy="cdGen">Copiar</button><a class="go sm" href="https://wa.me/?text=${encodeURIComponent('Tu rutina YUNQUE'+(r.who?' para '+r.who:'')+'. Pégala en el panel Profesional de la app: '+CD.code)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`:''}</fieldset>`}
+    ${CD.code?shareBox('C',dec(CD.code.slice(4)),{intro:'Te mando tu rutina de YUNQUE',who:r.who?'para '+r.who:''}):''}</fieldset>`}
   document.getElementById('coachB').innerHTML=`<div class="m-h"><h3>Profesional</h3><button class="ghost" data-cdclose aria-label="Cerrar panel">Cerrar</button></div>
   <div class="ntabs sm"><button class="${t==='atleta'?'on':''}" data-cdtab="atleta">Soy atleta</button><button class="${t==='pro'?'on':''}" data-cdtab="pro">Soy profesional</button></div>${CD.msg?`<div class="alert warn">${esc(CD.msg)}</div>`:''}${b}
-  <p class="small">Los datos viajan solo dentro del código que tú copias y envías: no pasan por nuestros servidores. Compártelo solo con profesionales de confianza. Para ver tu progreso en tiempo real, la próxima versión necesitará cuentas en la nube.</p>`;
+  <p class="small">Los datos viajan dentro del enlace que tú envías. Si usas el código corto, se guardan cifrados por 30 días y solo los abre quien tenga el código. Compártelo solo con profesionales de confianza. Para ver tu progreso en tiempo real, la próxima versión necesitará cuentas en la nube.</p>`;
   const q=document.getElementById('cdQ');if(q&&CD.q&&CD.focus){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}CD.focus=0}}
 const coachD=document.getElementById('coachD');
 function openCoach(){if(!st.p)return;drawCoach();coachD.classList.add('open');coachD.setAttribute('aria-hidden','false')}
@@ -14746,7 +14756,7 @@ function legalHtml(){const mail=LEGAL.email?`<b>${esc(LEGAL.email)}</b>`:'el cor
   <h2 class="h">Aviso de salud</h2><p>YUNQUE no es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna enfermedad. La kinesiología y la nutrición de la app son guías generales de prevención. Ante dolor, lesión, embarazo o cualquier condición de salud, consulta con un médico, kinesiólogo o nutricionista antes de entrenar o cambiar tu alimentación.</p>
   <h2 class="h">Términos de la suscripción</h2><p>Los primeros 30 días incluyen YUNQUE PRO gratis. Después, PRO cuesta ${esc(PAGO.precio)} al mes y se renueva cada mes hasta que la canceles; puedes cancelar cuando quieras y mantienes PRO hasta el fin del período pagado. El plan gratis siempre incluye la rutina, el registro de series, el temporizador y la biblioteca de ejercicios.</p>`}
 function vLegal(){return `<h1 class="hi">Privacidad y seguridad</h1><p class="lead">Cómo cuidamos tus datos, explicado en simple.</p>${legalHtml()}
-  ${st.p?`<h2 class="h">Tu respaldo de datos</h2><div class="box"><p class="meta">Copia este código y guárdalo. Contiene tu plan y tu historial completo.</p><textarea readonly class="cdcode" id="bkOut">${esc('YQB-'+enc({p:st.p,log:st.log,nut:st.nut,joints:st.joints,custom:st.custom,prog:st.prog}))}</textarea><button class="ghost" data-cdcopy="bkOut">Copiar mi respaldo</button></div>`:''}
+  ${st.p?`<h2 class="h">Tu respaldo de datos</h2><div class="box"><p class="meta">Guárdate este enlace (por ejemplo, mándatelo por WhatsApp). Contiene tu plan y tu historial completo, y sirve para pasarlos a otro teléfono.</p>${shareBox('B',{p:st.p,log:st.log,nut:st.nut,joints:st.joints,custom:st.custom,prog:st.prog},{intro:'Mi respaldo de YUNQUE'})}<p class="tl">Restaurar un respaldo</p>${importBox('B','Pega el enlace o escribe el código del respaldo')}</div>`:''}
   <p class="small">${st.consent?'Diste tu consentimiento el '+esc(st.consent)+'.':''}</p>`}
 /* ===== ALTERNATIVAS: cuando tu gym no tiene la máquina ===== */
 const MISS=[['smith','Máquina Smith',/Smith/],['maq','Máquinas de palanca o selectoras',/^Máquina$|Máquina y|Máquina o/],['polea','Poleas',/Polea/],['cardio','Bici de aire, remo o SkiErg',/aire|Remo indoor|SkiErg/],['trineo','Trineo',/Trineo/],['kb','Kettlebell',/Kettlebell/],['mb','Balón medicinal',/Balón/],['fit','Fitball',/Fitball/],['trx','TRX o anillas',/TRX|Anillas/],['bosu','Bosu',/Bosu/],['dom','Barra de dominadas',/dominadas/],['par','Paralelas',/Paralelas/],['landmine','Landmine',/landmine|Barra T/i],['cuerdas','Cuerdas de batalla',/Cuerdas de batalla/]];
@@ -14871,7 +14881,7 @@ function vGym(){const g=st.gym;
   <div class="row2"><button class="go sm" data-madd>Agregar</button>${sampleFn?'<label class="ghost upl">Identificar con foto<input type="file" accept="image/*" capture="environment" id="mPhoto" hidden></label>':''}</div><p class="meta" id="mAI"></p></div></div>
   <h2 class="h">Máquinas y etiquetas</h2>${g.machines.length?`<div class="labels">${g.machines.map((m,i)=>`<figure class="lab"><canvas data-lab="${i}" width="600" height="840" aria-label="Etiqueta ${esc(m.name)}"></canvas><figcaption><b>${esc(m.name)}</b><span>${esc(mqCode(m.t,m.n))} · ${esc(MTYPES[m.t][0])}</span><span class="row2"><button class="ghost" data-labdl="${i}">Descargar</button><button class="ghost" data-mtest="${i}">Probar</button><button class="link" data-mdel="${i}">Quitar</button></span></figcaption></figure>`).join('')}</div>
   <div class="row2"><button class="go big" data-labsheet>Descargar hoja para imprimir (4 por hoja)</button></div><p class="meta">Imprime en papel adhesivo o plastifica la hoja. Pega cada QR a la altura de los ojos, en un lugar sin reflejos.</p>`:'<p class="meta">Agrega tu primera máquina arriba.</p>'}
-  <h2 class="h">Respaldo del gimnasio</h2><div class="box"><p class="meta">Copia este código para pasar tu gimnasio a otro teléfono .</p><textarea readonly class="cdcode" id="gymOut">${esc('YQG-'+enc(g))}</textarea><div class="row2"><button class="ghost" data-cdcopy="gymOut">Copiar</button></div><div class="row2"><input id="gymIn" placeholder="Pega un código YQG-…" aria-label="Importar gimnasio"><button class="ghost" data-gimport>Importar</button></div></div>`}
+  <h2 class="h">Respaldo del gimnasio</h2><div class="box"><p class="meta">Manda este enlace para pasar el gimnasio a otro teléfono de administrador.</p>${shareBox('G',{id:g.id,name:g.name,color:g.color,logo:g.logo,machines:g.machines},{intro:'Gimnasio '+g.name+' para YUNQUE'})}<p class="tl">Agregar un gimnasio desde otro teléfono</p>${importBox('G','Pega el enlace o escribe el código del gimnasio')}</div>`}
 /* --- etiqueta: logo, nombre, QR y código --- */
 function drawLabel(cv,g,m){const x=cv.getContext('2d'),W=cv.width,H=cv.height,col=g.color||'#ff4f2e';x.fillStyle='#fff';x.fillRect(0,0,W,H);
   x.fillStyle=col;x.fillRect(0,0,W,150);x.fillStyle='#fff';x.font='800 40px "Big Shoulders Display", Impact, sans-serif';x.textBaseline='middle';
@@ -14909,7 +14919,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-qrgo
   if(d.gimport!==undefined){try{const o=dec(document.getElementById('gymIn').value.trim().replace(/^YQG-/,''));if(!o.name||!Array.isArray(o.machines))throw 0;
     addGym({id:String(o.id||gymId(o.name)).slice(0,6),name:String(o.name).slice(0,40),color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#ff4f2e',logo:/^data:image\/(png|jpeg|webp);base64,/.test(o.logo||'')?o.logo:'',machines:o.machines.filter(m=>MTYPES[m.t]).map(m=>({t:m.t,n:+m.n||1,name:String(m.name||MTYPES[m.t][0]).slice(0,40)}))});save();toast('Gimnasio importado');return render()}catch(x){return toast('Código de gimnasio no válido')}}});
 document.addEventListener('change',async e=>{const t=e.target;
-  if(t.id==='qrPhoto'&&t.files[0]){toast('Leyendo el QR…');const txt=await readQR(t.files[0]),q=parseMq(txt);t.value='';if(!q)return toast(txt?'Ese QR no es de una máquina YUNQUE':'No se ve el QR. Acércate y que salga nítido');return openMq(q)}
+  if(t.id==='qrPhoto'&&t.files[0]){toast('Leyendo el QR…');const txt=await readQR(t.files[0]),q=parseMq(txt);t.value='';if(!q&&txt&&/#(y|k)=/.test(txt))return handleShare(txt);if(!q)return toast(txt?'Ese QR no es de una máquina YUNQUE':'No se ve el QR. Acércate y que salga nítido');return openMq(q)}
   if(t.id==='gLogo'&&t.files[0]){try{const bm=await createImageBitmap(t.files[0]),k=Math.min(1,256/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);delete st.gym.logoImg;st.gym.logo=c.toDataURL('image/png');save();toast('Logo guardado');render(1)}catch(x){toast('No pudimos leer esa imagen')}return}
   if(t.id==='gColor'){st.gym.color=t.value;save();return paintLabels()}
   if(t.id==='mPhoto'&&t.files[0]){const out=document.getElementById('mAI');out.textContent='Identificando la máquina…';try{const img=await shrink(t.files[0]);const r=await sampleFn.json('Mira la foto de una máquina o equipo de gimnasio y elige el tipo que mejor calza de esta lista de claves: '+Object.entries(MTYPES).map(([k,v])=>k+' ('+v[0]+')').join(', ')+'. Responde solo JSON: {"tipo":"clave","nombre":"nombre corto y la marca si se ve","seguro":true o false}.',{images:[img],modelTier:'default'});
@@ -14987,8 +14997,8 @@ function vGuia(){return `<h1 class="hi">Cómo funciona YUNQUE</h1><p class="lead
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gjump]');if(!a)return;e.preventDefault();const t=document.getElementById('g-'+a.dataset.gjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 /* ===== ACTUALIZACIÓN AUTOMÁTICA Y IA GRATUITA PARA LA FOTO DEL PLATO ===== */
 const SITE='https://yunquefit.github.io/';
-const WEBV=202612013; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
-if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: calculadora de discos en kg y lb, dibujos más claros y varios gimnasios'),1200);st.webV=WEBV;
+const WEBV=202612014; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
+if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: ahora compartes con un enlace o un QR, sin códigos largos'),1200);st.webV=WEBV;
 const IA_URL=''; /* URL del servidor de Google Apps Script con Gemini (ver yunque-ia.gs). Vacío = foto con IA desactivada fuera de Claude */
 const apkCode=()=>{const m=navigator.userAgent.match(/YunqueApp\/(\d+)/);return m?+m[1]:0};
 async function checkUpdate(){const cur=apkCode();if(!cur||!navigator.onLine)return;
@@ -15277,7 +15287,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='eva'&&st.selJ
   if(t.dataset&&t.dataset.kflag){st.kFlags[t.dataset.kflag]=t.checked;save();render(1)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kam]');if(!b)return;(st.kAm[TODAY]=st.kAm[TODAY]||{})[st.selJoint]=b.dataset.kam;const ks=Object.keys(st.kAm).sort();while(ks.length>60)delete st.kAm[ks.shift()];save();render(1)});
 /* ===== MENÚS LATERALES: logo = entrenar (izquierda) · Más = cuenta y ajustes (derecha) ===== */
-const APPV='1.5';
+const APPV='1.6';
 const ICO={
  crear:'M12 5v14M5 12h14',maq:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z',wod:'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
  tec:'M4 20l6-6M14 4l6 6-8 8-6-6zM14 4l2-2 6 6-2 2',anat:'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 9h12M12 9v6M9 21l3-6 3 6',skills:'M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z',
@@ -15454,6 +15464,72 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bioo
   if(d.admpw!==undefined){const a=document.getElementById('npw1').value,c=document.getElementById('npw2').value;if(a.length<6)return toast('Usa al menos 6 caracteres');if(a!==c)return toast('Las contraseñas no coinciden');st.admH=fnv('adm|'+a);save();toast('Contraseña cambiada en este teléfono');return render(1)}});
 function admSecBox(){return `<div class="box"><b>Acceso de administrador</b><ul class="hist"><li>Se entra tocando <b>7 veces seguidas el logo</b> de arriba a la izquierda.</li><li>Huella: <b>${st.admBio?'activa':'no activada'}</b></li></ul><div class="row2">${st.admBio?'<button class="ghost" data-biooff>Quitar huella</button>':'<button class="go sm" data-bioon>Activar huella</button>'}</div>
   <details class="pdet"><summary>Cambiar contraseña</summary><div class="g2"><label class="fl1">Nueva contraseña<input id="npw1" type="password" autocomplete="new-password"></label><label class="fl1">Repítela<input id="npw2" type="password" autocomplete="new-password"></label></div><button class="ghost" data-admpw>Guardar contraseña</button><p class="meta">La nueva contraseña queda guardada solo en este teléfono.</p></details></div>`}
+/* ===== ENLACES CORTOS: enlace que se toca, QR que se escanea y código de 6 letras (cifrado) ===== */
+const SHT={R:'informe',C:'rutina',G:'gimnasio',B:'respaldo'};
+const b64uB=b=>{let s='';const a=new Uint8Array(b);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64B=s=>Uint8Array.from(atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function packObj(o){const raw=new TextEncoder().encode(JSON.stringify(o));
+  try{const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'));return 'z'+b64uB(await new Response(cs).arrayBuffer())}catch(x){return 'j'+b64uB(raw)}}
+async function unpackObj(s){const k=s[0],b=ub64B(s.slice(1));let bytes=b;
+  if(k==='z'){const ds=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'));bytes=new Uint8Array(await new Response(ds).arrayBuffer())}else if(k!=='j')throw 0;
+  return JSON.parse(new TextDecoder().decode(bytes))}
+const shLink=(T,p)=>SITE+'app/#y='+T+p;
+/* código corto: 6 letras sin confusiones (sin 0/O, 1/I/L). El servidor guarda solo datos cifrados con una llave que sale del código. */
+const SHA='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const shFmt=c=>c.slice(0,3)+'-'+c.slice(3);
+async function shKeys(code){const e=new TextEncoder(),h=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',e.encode(s)));
+  const id=[...(await h('yq-id|'+code))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const key=await crypto.subtle.importKey('raw',await h('yq-key|'+code),'AES-GCM',false,['encrypt','decrypt']);return {id,key}}
+const srvOn=()=>!!IA_URL&&!!(window.crypto&&crypto.subtle);
+async function srv(body){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);try{const r=await fetch(IA_URL,{method:'POST',body:JSON.stringify({...body,dev:st.dev}),signal:ctl.signal});return await r.json()}finally{clearTimeout(t)}}
+async function shortSave(text){for(let n=0;n<3;n++){const code=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>SHA[x%SHA.length]).join('');const {id,key}=await shKeys(code);
+  const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text))),blob=new Uint8Array(12+ct.length);blob.set(iv);blob.set(ct,12);
+  const j=await srv({accion:'guardar',codigo:id,datos:b64uB(blob)});if(j&&j.ok)return code;if(!j||j.error!=='existe')return null}return null}
+async function shortLoad(code){const {id,key}=await shKeys(code),j=await srv({accion:'leer',codigo:id});if(!j||!j.ok)throw {msg:j&&j.error==='vencido'?'Ese código ya venció (duran 30 días)':j&&j.error==='limite'?'Demasiados intentos hoy. Prueba mañana':'No encontramos ese código. Revisa las letras'};
+  const b=ub64B(j.datos),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));return new TextDecoder().decode(pt)}
+/* caja para compartir: se dibuja vacía y se completa sola */
+const SHQ={};let shN=0;st.shc=st.shc||{};
+function shareBox(T,obj,ctx){const k='s'+(++shN);SHQ[k]={T,obj,ctx:ctx||{}};return `<div class="shbox" data-shk="${k}"><p class="meta">Preparando enlace…</p></div>`}
+async function fillShare(el){const k=el.dataset.shk,q=SHQ[k];if(!q||el.dataset.done)return;el.dataset.done='1';
+  try{const p=await packObj(q.obj),link=shLink(q.T,p),h=fnv(q.T+p);let code=null;const c=st.shc[h];
+    if(c&&c.exp>Date.now())code=c.c;else if(srvOn()&&navigator.onLine){try{code=await shortSave(q.T+p);if(code){st.shc[h]={c:code,exp:Date.now()+29*864e5};const ks=Object.keys(st.shc);if(ks.length>40)delete st.shc[ks[0]];save()}}catch(x){}}
+    q.link=link;q.code=code;const what=SHT[q.T],who=q.ctx.who?' '+q.ctx.who:'';
+    const msg=`${q.ctx.intro||'Te mando mi '+what+' de YUNQUE'}${who}.\nÁbrelo aquí: ${link}${code?`\nO escribe este código en YUNQUE: ${shFmt(code)}`:''}`;
+    let qr='';if(link.length<=1600){try{const g=qrcode(0,'L');g.addData(code&&srvOn()?SITE+'app/#k='+code:link);g.make();qr=g.createSvgTag(4,2)}catch(x){}}
+    el.innerHTML=`${code?`<div class="shcode"><small>Código para escribir</small><b>${shFmt(code)}</b><span>Vale 30 días · los datos van cifrados</span></div>`:''}
+    <div class="row2 wrapc"><a class="go sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="ghost" data-shcopy="${k}">Copiar ${code?'código':'enlace'}</button>${qr?`<button class="ghost" data-shqr="${k}">Mostrar QR</button>`:''}</div>
+    ${qr?`<div class="shqr" hidden>${qr}<p class="meta">Que la otra persona lo escanee con YUNQUE: botón «Escanear QR».</p></div>`:''}
+    <p class="meta">${code?'Se puede tocar el enlace, escanear el QR o escribir el código.':'La otra persona solo toca el enlace y YUNQUE lo abre solo.'}</p>`}
+  catch(x){el.innerHTML='<p class="meta">No se pudo preparar el enlace en este teléfono.</p>'}}
+new MutationObserver(()=>document.querySelectorAll('.shbox[data-shk]:not([data-done])').forEach(fillShare)).observe(document.body,{childList:true,subtree:true});
+/* caja para recibir */
+function importBox(T,ph){return `<div class="shin"><input id="shin${T}" autocapitalize="characters" autocomplete="off" placeholder="${esc(ph||'Pega el enlace o escribe el código (ej: K7P-4QX)')}" aria-label="Enlace o código"><div class="row2"><button class="go sm" data-shimp="${T}">Abrir</button><label class="ghost upl">Escanear QR<input type="file" accept="image/*" capture="environment" data-shscan="${T}" hidden></label></div></div>`}
+async function handleShare(text,expect){text=String(text||'').trim();if(!text)return toast('Pega el enlace o escribe el código');let T,obj;
+  try{let m=text.match(/#y=([RCGB])([zj][A-Za-z0-9_-]+)/);
+    if(m){T=m[1];obj=await unpackObj(m[2])}
+    else if((m=text.match(/YQ([RCGB])-([A-Za-z0-9+/=]{8,})/))){T=m[1];obj=dec(m[2])}
+    else{const k=text.match(/#k=([2-9A-Z]{6})/i),s=k?k[1].toUpperCase():text.toUpperCase().replace(/[^0-9A-Z]/g,'');
+      if(!/^[2-9A-HJ-NP-Z]{6}$/.test(s))return toast('Eso no parece un enlace ni un código de YUNQUE');
+      if(!srvOn())return toast('Los códigos cortos aún no están activos. Pide que te manden el enlace');
+      toast('Buscando el código…');const t=await shortLoad(s);T=t[0];obj=await unpackObj(t.slice(1))}}
+  catch(x){return toast(x&&x.msg||'No pudimos abrirlo. Pide que te lo manden de nuevo')}
+  if(expect&&T!==expect)toast('Ese enlace es un '+SHT[T]+', lo abrimos igual');return applyShare(T,obj)}
+function applyShare(T,o){try{
+  if(T==='C'){const r=importRoutine('YQC-'+enc(o));toast(r.title+' agregada a tus rutinas');sel=100;closeCoach();return go('plan')}
+  if(T==='R'){const rep=cleanReport(o);CD.rep=rep;CD.tab='pro';CD.msg='';const i=st.clients.findIndex(x=>x.n===rep.n),rec={n:rep.n,d:rep.d,o:rep};if(i>=0)st.clients[i]=rec;else st.clients.unshift(rec);st.clients=st.clients.slice(0,30);save();openCoach();return toast('Informe de '+rep.n)}
+  if(T==='G'){if(!adminOpen)return toast('Para agregar un gimnasio entra al modo administrador (7 toques en el logo)');if(!o.name||!Array.isArray(o.machines))throw 0;
+    addGym({id:String(o.id||gymId(o.name)).slice(0,6),name:String(o.name).slice(0,40),color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#ff4f2e',logo:/^data:image\/(png|jpeg|webp);base64,/.test(o.logo||'')?o.logo:'',machines:o.machines.filter(m=>MTYPES[m.t]).map(m=>({t:m.t,n:+m.n||1,name:String(m.name||MTYPES[m.t][0]).slice(0,40)}))});save();toast('Gimnasio agregado');return go('admin')}
+  if(T==='B'){if(!o.p||!Array.isArray(o.log))throw 0;window.__bk=o;return gm(`<div class="m-h"><h3>¿Restaurar respaldo?</h3><button class="ghost" data-close>Cancelar</button></div><p>Se reemplazan tu plan y tu historial de este teléfono por los del respaldo (${o.log.length} entrenamientos).</p><div class="row2"><button class="go" data-bkok>Sí, restaurar</button><button class="ghost" data-close>No</button></div>`)}
+  }catch(x){toast('El contenido no es válido')}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-shcopy],[data-shqr],[data-shimp],[data-bkok]');if(!b)return;const d=b.dataset;
+  if(d.shcopy){const q=SHQ[d.shcopy];if(!q)return;const v=q.code?shFmt(q.code):q.link;try{await navigator.clipboard.writeText(v);toast('Copiado')}catch(x){toast(v.length<20?'Código: '+v:'Mantén presionado el botón de WhatsApp para copiar')}return}
+  if(d.shqr){const w=b.closest('.shbox').querySelector('.shqr');if(w){w.hidden=!w.hidden;b.textContent=w.hidden?'Mostrar QR':'Ocultar QR'}return}
+  if(d.shimp){const i=document.getElementById('shin'+d.shimp);return handleShare(i&&i.value,d.shimp)}
+  if(d.bkok!==undefined){const o=window.__bk;if(!o)return;Object.assign(st,{p:o.p,log:o.log,nut:o.nut||st.nut,joints:o.joints||st.joints,custom:o.custom||st.custom,prog:o.prog||st.prog});save();closeModals();toast('Respaldo restaurado');return go('hoy')}});
+document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset||!t.dataset.shscan||!t.files[0])return;toast('Leyendo el QR…');const txt=await readQR(t.files[0]);t.value='';if(!txt)return toast('No se ve el QR. Acércate y que salga nítido');const q=parseMq(txt);if(q)return openMq(q);handleShare(txt,t.dataset.shscan)});
+window.yqOpen=h=>handleShare(String(h||''));
+/* al abrir la app desde un enlace */
+(function(){const h=location.hash;if(/^#(y|k)=/.test(h)){history.replaceState(null,'','#hoy');setTimeout(()=>{if(st.p)handleShare(h);else toast('Primero termina tu registro y vuelve a tocar el enlace')},900)}})();
 
 /* ===== EVENTOS YUNQUE 3 ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cr],[data-crmake],[data-crsave],[data-crgo],[data-crdel],[data-pg],[data-skw],[data-ktool],[data-ntab],[data-nday],[data-mswap],[data-eat],[data-fdel],[data-scan],[data-fpick],[data-foodadd],[data-foodback],[data-bcgo],[data-codeadd],[data-aiadd],[data-aidel],[data-aifac],[data-rec],[data-rf],[data-shopreset]');if(!b)return;const d=b.dataset;
