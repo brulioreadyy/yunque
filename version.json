@@ -1,9 +1,9 @@
 {
- "web": 202612021,
+ "web": 202612022,
  "apk": {
   "code": 8,
   "name": "1.7",
   "url": "https://yunquefit.github.io/yunque.apk",
-  "notas": "Contenido 1.9.1: 40 ejercicios de la máquina funcional en 3D; 57 ejercicios con modelo 3D revisado en 72 posiciones."
+  "notas": "Contenido 1.9.2: la máquina funcional completa en 3D (42 de 42 ejercicios), 55 modelos revisados en 72 posiciones."
  }
 }
