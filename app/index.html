@@ -13244,7 +13244,7 @@ function lerpQ(a,b,u){const q={};for(const k in a)q[k]=a[k]+((b[k]??a[k])-a[k])*
 function drawEx(id,u,glowOn){
   const e=EX[id];let q;
   if(e.F_){const n=e.F_.length,x=((u%1)+1)%1*n,i=Math.floor(x),fr=x-i,s=fr*fr*(3-2*fr);q=lerpQ(e.F_[i],e.F_[(i+1)%n],s)}else q=lerpQ(e.A_,e.B_,u);
-  const S0=fixInfo(e),J=fixPose(e,pose(q)),pr=(e.p||[]).map(n=>P[n]?P[n](J,S0.A,S0.B):['','']);
+  const S0=fixInfo(e),J=e.JA?jLerp(e,u):fixPose(e,pose(q)),pr=(e.p||[]).map(n=>P[n]?P[n](J,S0.A,S0.B):['','']);
   const pri=new Set(e.pri||[]),sec=new Set(e.sec||[]),pulse=.35+.5*u;
   const g=ks=>!glowOn?null:ks.some(k=>pri.has(k))?`rgba(230,57,70,${pulse.toFixed(2)})`:ks.some(k=>sec.has(k))?`rgba(245,158,11,${(pulse*.7).toFixed(2)})`:null;
   const thighG=g(['cuad','isquios','gluteo','aductores']),calfG=g(['gemelos']),torsoG=g(['pec_sup','pec_med','dorsal','esp_alta','lumbar','core','trapecio']),armG=g(['biceps','triceps']),delG=g(['delt_ant','delt_lat','delt_post']),foreG=g(['antebrazo']);
@@ -13256,7 +13256,7 @@ function drawEx(id,u,glowOn){
     torso=`<path d="M${f1(h[0])} ${f1(h[1])}Q${f1(m[0])} ${f1(m[1])} ${f1(s[0])} ${f1(s[1])}" fill="none" stroke="${SUIT}" stroke-width="17" stroke-linecap="round"/>`+(torsoG?`<path d="M${f1(h[0])} ${f1(h[1])}Q${f1(m[0])} ${f1(m[1])} ${f1(s[0])} ${f1(s[1])}" fill="none" stroke="${torsoG}" stroke-width="9" stroke-linecap="round"/>`:'')}
   else torso=limb(J.hip,J.sh,7.5,9.5,SUIT,torsoG);
   const delt=`<circle cx="${f1(J.sh[0])}" cy="${f1(J.sh[1])}" r="6" fill="${delG||SUIT}"/>`;
-  let traj='';if(glowOn&&typeof e.k==='number'){const a=pose(e.A_).w1,b=pose(e.B_).w1;if(Math.hypot(b[0]-a[0],b[1]-a[1])>10)traj=`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="traj"/>`}
+  let traj='';if(glowOn&&typeof e.k==='number'&&!e.JA){const a=pose(e.A_).w1,b=pose(e.B_).w1;if(Math.hypot(b[0]-a[0],b[1]-a[1])>10)traj=`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="traj"/>`}
   const lowY=Math.max(J.an1[1],J.an2[1],J.w1[1],J.w2[1],J.hip[1]),shw=lowY>128?`<ellipse cx="${f1((Math.min(J.an1[0],J.an2[0],J.hip[0])+Math.max(J.an1[0],J.an2[0],J.hip[0],J.w1[0]))/2)}" cy="148" rx="${f1(Math.max(18,(Math.max(J.an1[0],J.an2[0],J.hip[0],J.w1[0])-Math.min(J.an1[0],J.an2[0],J.hip[0]))/2+10))}" ry="3.2" fill="rgba(0,0,0,.28)"/>`:'';return `<line class="fl" x1="0" y1="148" x2="200" y2="148"/>`+shw+traj+pr.map(x=>x[0]).join('')+leg(2,1)+arm(2,1)+torso+delt+headSvg(J)+leg(1)+arm(1)+pr.map(x=>x[1]).join('');
 }
 
@@ -15027,7 +15027,7 @@ function vGuia(){return `<h1 class="hi">Cómo funciona YUNQUE</h1><p class="lead
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gjump]');if(!a)return;e.preventDefault();const t=document.getElementById('g-'+a.dataset.gjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 /* ===== ACTUALIZACIÓN AUTOMÁTICA Y IA GRATUITA PARA LA FOTO DEL PLATO ===== */
 const SITE='https://yunquefit.github.io/';
-const WEBV=202612018; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
+const WEBV=202612019; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
 if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: dibujos corregidos, 126 ejercicios de kine y programas por lesión'),1200);st.webV=WEBV;
 const IA_URL=''; /* URL del servidor de Google Apps Script con Gemini (ver yunque-ia.gs). Vacío = foto con IA desactivada fuera de Claude */
 const apkCode=()=>{const m=navigator.userAgent.match(/YunqueApp\/(\d+)/);return m?+m[1]:0};
@@ -15879,6 +15879,88 @@ function vFunc(){const tot=FUNC.reduce((a,g)=>a+g[1].filter(x=>EX[x[0]]).length,
   ${FUNC.filter(g=>f==='all'||g[0]===f).map(([g,L])=>`<h2 class="h">${esc(g)}</h2><div class="grid">${L.filter(x=>EX[x[0]]).map(([id,a,h])=>{const e=EX[id];return `<article class="card sm">${figure(id,'Polea '+h.toLowerCase())}<div class="body"><h3>${esc(e.n)}</h3><div class="fchips"><span>Accesorio: <b>${esc(accN(a))}</b></span><span>Polea: <b>${esc(h)}</b></span></div><p class="dose sm">${esc(e.d||'3 × 12')}</p><ul class="fsteps">${e.c.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><a class="yt" href="${yt(e.q||e.n)}" target="_blank" rel="noopener">Ver video ↗</a></div></article>`}).join('')}</div>`).join('')}
   <p class="small">¿Tu gimnasio tiene esta máquina? El administrador puede agregarla en «Gimnasios y QR» como «Máquina funcional» y pegarle su QR: al escanearla aparece esta lista.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ff]');if(!b)return;st.fF=b.dataset.ff;save();render(1)});
+/* ===== DIBUJOS DE KINE CORREGIDOS: cada ejercicio con su postura real ===== */
+/* accesorios nuevos */
+const arcArrow=(c,r,col)=>{const a0=-40*R,a1=230*R,p=a=>[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r],s=p(a0),e=p(a1),t=[e[0]+Math.cos(a1+Math.PI/2)*-4,e[1]+Math.sin(a1+Math.PI/2)*-4];
+  return `<path d="M${f1(s[0])} ${f1(s[1])}A${r} ${r} 0 1 1 ${f1(e[0])} ${f1(e[1])}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="3 2"/><path d="M${f1(e[0]-3)} ${f1(e[1]-2)}L${f1(e[0])} ${f1(e[1])}L${f1(e[0]+1)} ${f1(e[1]-4)}" fill="none" stroke="${col}" stroke-width="2"/>`};
+Object.assign(P,{
+  rotArrow:J=>['',arcArrow(J.w1,10,'var(--warm)')],
+  rotHead:J=>['',arcArrow(J.head,14,'var(--warm)')],
+  rotFoot:J=>['',arcArrow(J.an1,11,'var(--warm)')],
+  ballHip:J=>['',circ([J.hip[0]-13,J.hip[1]+1],6.5,'ballc')],
+  wallFront:(J,A)=>[rect(A.sh[0]+17,10,10,138,'wl'),''],
+  ballChest:(J,A)=>['',circ([A.sh[0]+11,J.sh[1]+9],6.5,'ballc')],
+  table:(J,A)=>[rect(A.e1[0]-8,A.w1[1]+9,66,5,'pad')+Lc([A.e1[0]+52,A.w1[1]+14],[A.e1[0]+52,148],3,'m'),''],
+  ballFore:J=>['',circ([(J.e1[0]+J.w1[0])/2,(J.e1[1]+J.w1[1])/2+5],5,'ballc')],
+  towelFoot:J=>['',Lc([J.an1[0]-7,146],[J.an1[0]+16,146],3,'twl')],
+  towelKnee:J=>[Lc([J.k1[0]-7,J.k1[1]+7],[J.k1[0]+7,J.k1[1]+7],7,'twl'),''],
+  bandKnee:(J,A)=>[rect(180,10,9,138,'wl'),Lc(J.k1,[180,A.k1[1]],2,'acc')],
+  bandFoot:(J,A)=>[rect(178,96,9,52,'wl'),Lc(J.an1,[178,A.an1[1]],2,'acc')],
+  bandFingers:J=>['',`<circle cx="${f1(J.w1[0]+3)}" cy="${f1(J.w1[1])}" r="5" fill="none" stroke="var(--acc)" stroke-width="2"/>`],
+  handTop:J=>['',`<circle cx="${f1(J.w1[0])}" cy="${f1(J.w1[1]-6)}" r="3.6" fill="${SK}" opacity=".85"/>`],
+  miniBand:J=>['',`<ellipse cx="${f1((J.k1[0]+J.k2[0])/2)}" cy="${f1((J.k1[1]+J.k2[1])/2)}" rx="9" ry="${f1(Math.max(5,Math.abs(J.k1[1]-J.k2[1])/2+4))}" fill="none" stroke="var(--acc)" stroke-width="2"/>`],
+  miniBandK:J=>['',Lc([J.k1[0]-6,J.k1[1]],[J.k1[0]+6,J.k1[1]],3,'acc')],
+  boxHip:(J,A,B)=>[rect(B.hip[0]-16,B.hip[1]+8,30,140-B.hip[1],'pad'),''],
+  ballAnk:J=>['',circ([J.an1[0]+5,J.an1[1]+3],8,'ballc')],
+  bucket:J=>[`<path d="M${f1(J.w1[0]-11)} ${f1(J.w1[1]-6)}h22l-3 24h-16z" class="pad"/>`,`<path d="M${f1(J.w1[0]-11)} ${f1(J.w1[1]-6)}h22l-1 8h-20z" fill="#d9c79a" opacity=".9"/>`],
+  stickBack:J=>{const h=J.hip,s=J.head,v=[s[0]-h[0],s[1]-h[1]],n=Math.hypot(v[0],v[1])||1,o=[-v[1]/n*-8,v[0]/n*-8];return['',Lc([h[0]+o[0]-v[0]/n*6,h[1]+o[1]-v[1]/n*6],[s[0]+o[0]+v[0]/n*4,s[1]+o[1]+v[1]/n*4],3,'m')]},
+  wallUp:(J,A)=>[rect(A.an1[0]+5,10,9,134,'wl'),''],
+  benchLow:()=>[rect(18,107,82,6,'pad')+Lc([30,113],[30,148],4,'m')+Lc([88,113],[88,148],4,'m'),''],
+  matTop:()=>[rect(18,44,164,98,'pad')+'',''],
+  tableHand:(J,A)=>[rect(A.w1[0]-34,A.w1[1]+4,64,5,'pad')+Lc([A.w1[0]+24,A.w1[1]+9],[A.w1[0]+24,148],3,'m')+Lc([A.w1[0]-28,A.w1[1]+9],[A.w1[0]-28,148],3,'m'),''],
+  matF:()=>[rect(14,144,172,4,'pad'),'']
+});
+/* poses hechas a mano (vista de frente o desde arriba) para lo que no se ve de lado */
+const JX=(o)=>{const r={};for(const k in o)r[k]=o[k];return r};
+function jLerp(e,u){const A=e.JA,B=e.JB||{},J={};const k=Math.max(0,Math.min(1,u));for(const n in A){const a=A[n],b=B[n]||a;J[n]=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}J.q=full({});return J}
+const SEAT={g:0,x:84,y:118,t:-172,l1:90,s1:0,a1:35,f1:62};
+const SUPK={g:0,x:100,y:140,t:-90,l1:140,s1:20,a1:90,f1:90};
+function FX(id,A,B,p,extra){const e=EX[id];if(!e)return;e.A=A;e.B=B||{};e.p=p||[];delete e.noAnim;delete e.F;delete e.F_;delete e.JA;delete e.JB;Object.assign(e,extra||{});e.A_=full(e.A);e.B_=full({...e.A,...e.B});delete e._S}
+function FP(id,p){const e=EX[id];if(!e)return;e.p=p;delete e._S}
+function FJ(id,JA,JB,p){const e=EX[id];if(!e)return;FX(id,{g:0,x:100,y:130,t:-90,l1:90,s1:90},{},p);e.JA=JA;e.JB=JB||{}}
+/* --- lo que estaba mal o sin dibujo --- */
+FX('pelotaGluteo',{a1:4,f1:10},{y:91},['wallBack','ballHip']);
+FX('pelotaPecho',{a1:6,f1:12},{t:177},['wallFront','ballChest']);
+FX('pelotaAntebrazo',{...SEAT,a1:28,f1:88},{f1:92},['seat','table','ballFore']);
+for(const id of['toallaPie','rTobToalla'])FX(id,{...SEAT,a1:12,f1:24},{s1:-6},['seat','towelFoot']);
+FX('tke',{l1:14,s1:-12},{},['bandKnee']);
+FX('isoCuad',{g:0,x:78,y:134,t:-168,l1:90,s1:93,a1:-28,f1:-12},{s1:89},['towelKnee']);
+FX('deslizTalon',{g:0,x:100,y:140,t:-90,l1:92,s1:90,a1:90,f1:90},{l1:140,s1:30},['mat']);
+for(const id of['transverso','rLumRespira'])FX(id,{...SUPK,a1:128,f1:62},{y:139.3},['mat']);
+FX('rLumBasculacion',{...SUPK},{t:-93,y:141},['mat']);
+FX('rLumRodillasPecho',{...SUPK,l1:172,s1:78,a1:152,f1:196},{l1:206,s1:112,a1:168,f1:212},['mat']);
+FX('rLumRotacion',{...SUPK,a1:186,f1:186},{l1:118,s1:42},['mat']);
+FX('rLumCobra',{g:0,x:88,y:137,t:92,l1:-90,s1:-90,a1:-150,f1:26},{t:113,a1:5,f1:8,hd:-10},['mat']);
+FX('rRodTalonDeslizPared',{g:0,x:100,y:140,t:-90,l1:178,s1:178,a1:90,f1:90},{l1:215,s1:141},['mat','wallUp']);
+FX('rRodBandaLateral',{t:170,l1:28,s1:-24,l2:24,s2:-24,a1:40,f1:70},{l1:22,s1:-20},['miniBandK']);
+FX('rRodCurlFemoralBalon',{g:0,x:100,y:132,t:-90,l1:92,s1:90,a1:90,f1:90},{y:126,l1:128,s1:48},['mat','ballAnk']);
+for(const id of['rCodIsoMuneca'])FX(id,{...SEAT,a1:30,f1:86},{},['seat','handTop']);
+FX('rCodAgarreBanda',{...SEAT,a1:30,f1:86},{f1:84},['seat','bandFingers']);
+for(const id of['rCodFlexbar','flexbar'])FX(id,{a1:62,f1:95,a2:62,f2:95},{f1:88},['stick','rotArrow']);
+FX('rMunCirculos',{...SEAT,a1:68,f1:90},{f1:86},['seat','rotArrow']);
+FX('rMunArrozCubo',{a1:18,f1:12},{f1:6},['bucket']);
+for(const id of['eversion','rTobEversionBanda','rTobInversionBanda'])FX(id,{...SEAT,a1:12,f1:24,l1:84,s1:62},{},['seat','bandFoot','rotFoot']);
+FX('rTobGemeloSentado',{...SEAT,a1:22,f1:78},{s1:-10},['seat']);
+FX('rTobSaltosCuerda',{g:0,x:100,y:86,a1:20,f1:60},{y:80},['rope']);
+FX('neuralCiatico',{...SEAT,a1:20,f1:80,hd:18},{l1:82,s1:76,hd:-14},['seat']);
+FX('rCueIsoFlex',{a1:95,f1:235},{},[]);
+FX('rCueIsoLat',{a1:140,f1:-75},{},[]);
+FX('rCueRotSuave',{},{hd:0},['rotHead']);
+FX('rCueTrapEst',{a1:165,f1:-85,hd:4},{hd:24},[]);
+FX('rCueToracica',{...SEAT,t:-178,a1:160,f1:-63},{t:-158,a1:150,f1:-70,hd:-15},['seat']);
+FX('rCueRemoProno',{g:0,x:66,y:101,t:91,l1:-91,s1:-91,a1:0,f1:0,hd:6},{a1:-128,f1:8},['benchLow']);
+FP('rLumBisagraPalo',['stickBack']);
+FP('rRodSentadillaCaja',[...((EX.rRodSentadillaCaja||{}).p||[]),'boxHip']);
+FP('propioPelota',[...((EX.propioPelota||{}).p||[]).filter(x=>x!=='ballH'),'ballH']);
+/* acostado de lado: vista de frente */
+for(const id of['clamshell','rCadAlmeja'])FJ(id,{hip:[122,128],sh:[80,126],head:[67,122],k2:[143,136],an2:[124,141],k1:[144,131],an1:[126,137],e2:[70,135],w2:[57,128],e1:[100,129],w1:[118,124]},{k1:[138,107],an1:[126,135],e1:[100,124],w1:[116,113]},id==='rCadAlmeja'?['matF','miniBand']:['matF']);
+FJ('rCadAbdLado',{hip:[116,130],sh:[74,128],head:[61,124],k2:[144,135],an2:[171,139],k1:[144,130],an1:[171,132],e2:[64,137],w2:[52,129],e1:[94,125],w1:[92,140]},{k1:[142,117],an1:[166,104]},['matF']);
+FJ('sleeperE',{hip:[132,130],sh:[90,128],head:[76,123],k1:[152,132],an1:[138,140],k2:[154,136],an2:[140,141],e1:[96,139],w1:[97,117],e2:[106,123],w2:[99,118]},{w1:[115,133],w2:[112,128]},['matF']);
+FJ('rHomRotExtLado',{hip:[124,130],sh:[82,127],head:[68,123],k1:[150,133],an1:[175,137],k2:[150,137],an2:[175,140],e1:[104,123],w1:[104,140],e2:[72,137],w2:[60,129]},{w1:[107,102]},['matF','dbs']);
+FJ('rCueLibro',{hip:[124,94],sh:[82,94],head:[68,94],k1:[140,120],an1:[118,132],k2:[143,123],an2:[121,135],e1:[86,116],w1:[88,138],e2:[80,117],w2:[82,139]},{e1:[80,73],w1:[84,52]},['matTop']);
+FJ('rCad9090',{hip:[100,134],sh:[100,94],head:[100,81],k1:[128,140],an1:[86,144],k2:[72,139],an2:[62,127],e1:[114,113],w1:[124,132],e2:[86,113],w2:[78,133]},{sh:[110,99],head:[117,88],e1:[122,118],w1:[130,134],e2:[96,118],w2:[90,136]},['matF']);
+FX('rHomYTWBanco',{g:0,x:66,y:101,t:91,l1:-91,s1:-91,a1:0,f1:0,hd:6},{a1:118,f1:118},['benchLow']);
+FP('rHomDeslizToalla',[...((EX.rHomDeslizToalla||{}).p||[]).filter(x=>x!=='tableHand'),'tableHand']);
 
 /* ===== EVENTOS YUNQUE 3 ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cr],[data-crmake],[data-crsave],[data-crgo],[data-crdel],[data-pg],[data-skw],[data-ktool],[data-ntab],[data-nday],[data-mswap],[data-eat],[data-fdel],[data-scan],[data-fpick],[data-foodadd],[data-foodback],[data-bcgo],[data-codeadd],[data-aiadd],[data-aidel],[data-aifac],[data-rec],[data-rf],[data-shopreset]');if(!b)return;const d=b.dataset;
