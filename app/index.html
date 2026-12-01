@@ -508,6 +508,36 @@ button.rdyc{font:inherit;cursor:pointer}
 .shqr .meta{color:#333;margin:6px 0 0}
 .shin{display:flex;flex-direction:column;gap:8px}
 .shin input{font-size:16px;letter-spacing:.02em}
+/* kine 3 */
+.kdone.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.kdol{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.kdol button{padding:8px 0;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:13px;color:var(--ink);min-width:0}
+.kdol button.on.s0{background:var(--ok);color:#04130d}.kdol button.on.s1{background:var(--warm);color:#1a1200}.kdol button.on.s3{background:var(--acc);color:#fff}
+.kprog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;margin-bottom:10px}
+.kpc{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpc b{font-size:13.5px;line-height:1.25}.kpc small{font-size:11.5px;color:var(--mut)}
+.kpc.on{border-color:var(--kine);box-shadow:inset 0 0 0 1px var(--kine)}.kpc.act small{color:var(--kine);font-weight:700}
+.kpro-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}.kpro-h small{display:block;color:var(--mut);font-size:12px}
+.kpro .kph{cursor:pointer;text-align:left}.kph-t{margin:14px 0 6px;font-size:16px}
+.hide{display:none!important}
+.cta-cr.rhb{border-color:var(--kine);background:color-mix(in srgb,var(--kine) 10%,var(--card))}
+.lkhow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.lkhow p{margin:0 0 6px;font-size:13.5px;line-height:1.45}
+.lkfig{display:block;width:100%;height:auto;margin:6px 0}
+.lksteps{margin:6px 0;padding-left:20px;font-size:13.5px;line-height:1.45}.lksteps li{margin:4px 0}
+/* fase 1 */
+.rep-y{width:100%;margin:6px 0}
+.wc-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}.wc-h span{font-size:13px;color:var(--mut)}
+.wbar{height:10px;border-radius:99px;background:var(--card2);overflow:hidden;margin:8px 0}.wbar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#0ea5e9);border-radius:99px}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+.bdg{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;opacity:.5}
+.bdg.on{opacity:1;border-color:color-mix(in srgb,var(--warm) 50%,var(--line))}.bdg i{font-style:normal;font-size:20px;color:var(--warm)}.bdg b{font-size:12.5px}.bdg small{font-size:11px;color:var(--mut)}
+.p90-steps{display:flex;align-items:center;margin:10px 0}.p90-steps span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--card2);flex:none}.p90-steps span.on{background:var(--ok);color:#04130d}.p90-steps i{flex:1;height:3px;background:var(--card2)}
+.faena{border-color:color-mix(in srgb,var(--warm) 45%,var(--line))}.fae{padding-left:20px;margin:6px 0}.fae li{margin:4px 0}.fae small{display:block;color:var(--mut);font-size:12px}
+.ffig{width:100%;max-width:420px;display:block;margin:0 auto 6px}
+.fbox{padding:12px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.fchips span{background:var(--card2);border-radius:8px;padding:4px 8px;font-size:12.5px;color:var(--mut)}.fchips b{color:var(--ink)}
+.ntabs.wrapc{flex-wrap:wrap}.ntabs.wrapc button{flex:1 0 auto}
 </style>
 </head>
 <body>
@@ -13214,7 +13244,7 @@ function lerpQ(a,b,u){const q={};for(const k in a)q[k]=a[k]+((b[k]??a[k])-a[k])*
 function drawEx(id,u,glowOn){
   const e=EX[id];let q;
   if(e.F_){const n=e.F_.length,x=((u%1)+1)%1*n,i=Math.floor(x),fr=x-i,s=fr*fr*(3-2*fr);q=lerpQ(e.F_[i],e.F_[(i+1)%n],s)}else q=lerpQ(e.A_,e.B_,u);
-  const J=pose(q),pr=(e.p||[]).map(n=>P[n]?P[n](J):['','']);
+  const S0=fixInfo(e),J=fixPose(e,pose(q)),pr=(e.p||[]).map(n=>P[n]?P[n](J,S0.A,S0.B):['','']);
   const pri=new Set(e.pri||[]),sec=new Set(e.sec||[]),pulse=.35+.5*u;
   const g=ks=>!glowOn?null:ks.some(k=>pri.has(k))?`rgba(230,57,70,${pulse.toFixed(2)})`:ks.some(k=>sec.has(k))?`rgba(245,158,11,${(pulse*.7).toFixed(2)})`:null;
   const thighG=g(['cuad','isquios','gluteo','aductores']),calfG=g(['gemelos']),torsoG=g(['pec_sup','pec_med','dorsal','esp_alta','lumbar','core','trapecio']),armG=g(['biceps','triceps']),delG=g(['delt_ant','delt_lat','delt_post']),foreG=g(['antebrazo']);
@@ -13227,7 +13257,7 @@ function drawEx(id,u,glowOn){
   else torso=limb(J.hip,J.sh,7.5,9.5,SUIT,torsoG);
   const delt=`<circle cx="${f1(J.sh[0])}" cy="${f1(J.sh[1])}" r="6" fill="${delG||SUIT}"/>`;
   let traj='';if(glowOn&&typeof e.k==='number'){const a=pose(e.A_).w1,b=pose(e.B_).w1;if(Math.hypot(b[0]-a[0],b[1]-a[1])>10)traj=`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="traj"/>`}
-  return `<line class="fl" x1="0" y1="148" x2="200" y2="148"/>`+traj+pr.map(x=>x[0]).join('')+leg(2,1)+arm(2,1)+torso+delt+headSvg(J)+leg(1)+arm(1)+pr.map(x=>x[1]).join('');
+  const lowY=Math.max(J.an1[1],J.an2[1],J.w1[1],J.w2[1],J.hip[1]),shw=lowY>128?`<ellipse cx="${f1((Math.min(J.an1[0],J.an2[0],J.hip[0])+Math.max(J.an1[0],J.an2[0],J.hip[0],J.w1[0]))/2)}" cy="148" rx="${f1(Math.max(18,(Math.max(J.an1[0],J.an2[0],J.hip[0],J.w1[0])-Math.min(J.an1[0],J.an2[0],J.hip[0]))/2+10))}" ry="3.2" fill="rgba(0,0,0,.28)"/>`:'';return `<line class="fl" x1="0" y1="148" x2="200" y2="148"/>`+shw+traj+pr.map(x=>x[0]).join('')+leg(2,1)+arm(2,1)+torso+delt+headSvg(J)+leg(1)+arm(1)+pr.map(x=>x[1]).join('');
 }
 
 /* ===== MODOS: CROSSFIT, CALISTENIA Y DEPORTES ===== */
@@ -13848,7 +13878,7 @@ function vHoy(){
   const extra=`<h2 class="h">Tu día</h2><div class="g2">`+`<div class="box tile"><div class="rk-h"><b>Kine</b><button class="ghost" data-view="kine">Abrir</button></div><p class="meta">${kin.length?kin.map(([k,v])=>`${esc(JOINTS[k].n)} ${v}/10`).join(' · ')+' — tu rutina ya está adaptada':'Sin molestias reportadas. Si algo duele, márcalo y la rutina se adapta sola.'}</p></div>`
    +(p.sportOn?`<div class="box tile"><div class="rk-h"><b>${esc(SPORTS[p.sport].n)}</b><button class="ghost" data-view="set">Cambiar</button></div><p class="meta">${nextSp?'Próxima práctica: '+fmt(nextSp.d,{weekday:'long',day:'numeric'}):'Marca tus días de deporte en Ajustes.'} El día anterior no hay pierna pesada ni saltos.</p><label class="tog"><input type="checkbox" id="hard"${st.hard[TODAY]?' checked':''}> Hoy tuve una sesión dura</label></div>`:'')
    +`</div>`+(p.mode==='cali'?`<div class="box"><div class="rk-h"><b>Árbol de habilidades</b><button class="ghost" data-view="skills">Ver todo</button></div><div class="macros">${Object.entries(SKILLS).map(([k,S])=>`<div><span>${esc(S.n)}</span><b>${Math.min(st.skills[k]||0,S.lv.length-1)+1}/${S.lv.length}</b></div>`).join('')}</div></div>`:'')+(p.mode==='cf'&&next?`<div class="box"><div class="rk-h"><b>Próximo WOD</b><button class="ghost" data-act="wodfree">Reloj libre</button></div><p class="meta">${esc(plan[next.s].wod?plan[next.s].wod.label:'')}</p></div>`:'')+nutriCard();
-  return `<h1 class="hi">Hola${p.name?', '+esc(p.name):''}</h1><p class="lead">Modo <b class="accb">${esc(MODES[p.mode].n)}</b>${p.sportOn?' + '+esc(SPORTS[p.sport].n):''} · cambia de modo con el botón de arriba</p>${hero}${guideCard()}${creatorCta()}${readyCard()}${maqCta()}${tecCta()}${alerts(A)}${rd}${gtgBox(p,today)}${extra}
+  return `<h1 class="hi">Hola${p.name?', '+esc(p.name):''}</h1><p class="lead">Modo <b class="accb">${esc(MODES[p.mode].n)}</b>${p.sportOn?' + '+esc(SPORTS[p.sport].n):''} · cambia de modo con el botón de arriba</p>${hero}${guideCard()}${creatorCta()}${faenaCard()}${plan90()}${rehabCard()}${readyCard()}${waterCard()}${maqCta()}${tecCta()}${alerts(A)}${rd}${gtgBox(p,today)}${extra}
   <h2 class="h">Próximos 7 días</h2><div class="strip">${cal.slice(0,7).map(c=>dayCell(c,plan)).join('')}</div>
   <div class="stats"><div><b>${st.log.length}</b>entrenamientos</div><div><b>${(A.vol/1000).toFixed(1)} t</b>tonelaje total</div><div><b>${A.sets}</b>series efectivas</div></div>
   <div class="box rank"><div class="rk-h"><span class="rk-t">${rk.t}</span><span class="meta">${rk.s} · ${Math.round(A.vol).toLocaleString('es-CL')} / ${rk.next.toLocaleString('es-CL')} kg</span></div><div class="prog-bar"><i style="width:${rk.pct}%"></i></div></div>`;
@@ -13921,7 +13951,7 @@ function vProg(){
   const A=analytics(),rk=rankOf(A.vol);
   if(!st.log.length)return `<h1 class="hi">Progreso</h1><div class="empty"><h2>Aún no hay entrenamientos guardados</h2><p>Marca tus series con ✓ y toca «Terminar entrenamiento». Aquí verás tu 1RM estimado, la proyección de fuerza y tu volumen por músculo.</p></div>`;
   const base=`<h1 class="hi">Progreso</h1><div class="stats"><div><b>${st.log.length}</b>entrenamientos</div><div><b>${(A.vol/1000).toFixed(1)} t</b>tonelaje</div><div><b>${rk.t}</b>${rk.s}</div></div>`;
-  const hist=`<h2 class="h">Últimos entrenamientos</h2><ul class="hist">${st.log.slice(-6).reverse().map(l=>`<li><b>${fmt(fromIso(l.d))}</b> · ${esc(l.day)} · ${l.min} min · ${Math.round(l.vol).toLocaleString('es-CL')} kg${l.wod?' · '+esc(l.wod):''}</li>`).join('')}</ul>`;
+  const hist=badgesBox()+`<h2 class="h">Últimos entrenamientos</h2><ul class="hist">${st.log.slice(-6).reverse().map(l=>`<li><b>${fmt(fromIso(l.d))}</b> · ${esc(l.day)} · ${l.min} min · ${Math.round(l.vol).toLocaleString('es-CL')} kg${l.wod?' · '+esc(l.wod):''}</li>`).join('')}</ul>`;
   if(!isPro())return base+lock('Analítica predictiva')+hist;
   const push=A.m28.pec_sup+A.m28.pec_med+A.m28.delt_ant,pull=A.m28.dorsal+A.m28.esp_alta+A.m28.delt_post,q=A.m28.cuad,po=A.m28.isquios+A.m28.gluteo;
   const ratio=(a,b)=>b?Math.round(a/b*100)/100:a?'∞':'—';
@@ -14612,7 +14642,7 @@ function vNutri(){const p=st.p,T=kcalTarget(),tab=st.nTab,tabs=[['hoy','Hoy'],['
   let body='';
   if(tab==='hoy'){const F=dayFood(),eat=F.reduce((a,x)=>({kcal:a.kcal+x.kcal,p:a.p+x.p,c:a.c+x.c,f:a.f+x.f}),{kcal:0,p:0,c:0,f:0}),N=nutri();
     const tg=T?{kcal:T.kcal,p:T.pro,c:T.carb,f:T.fat}:N?{kcal:0,p:N.pro[1],c:N.carb[1],f:N.fat[1]}:null;
-    body=`<div class="box diary"><div class="rk-h"><b>Lo que comiste hoy</b><button class="go sm" data-scan="foto">Escanear comida</button></div>
+    body=`<div class="box diary"><div class="rk-h"><b>Lo que comiste hoy</b><button class="go sm" data-scan="foto">Escanear comida</button></div>${repeatYesterday()}
     ${tg?`<div class="dmac">${[['Calorías',eat.kcal,tg.kcal,'kcal','var(--acc)'],['Proteína',eat.p,tg.p,'g','var(--ok)'],['Carbohidratos',eat.c,tg.c,'g','var(--warm)'],['Grasas',eat.f,tg.f,'g','var(--kine)']].filter(x=>x[2]).map(([l,v,t,u,c])=>`<div><span>${l}</span><b>${v}<small> / ${t} ${u}</small></b>${bar(v,t,c)}</div>`).join('')}</div>`:''}
     ${F.length?`<ul class="flist">${F.map((x,i)=>`<li><span><b>${esc(x.n)}</b><small>${x.kcal} kcal · P ${x.p} · C ${x.c} · G ${x.f}${x.src?' · '+esc(x.src):''}</small></span><button class="del-set" data-fdel="${i}" aria-label="Quitar">×</button></li>`).join('')}</ul>`:'<p class="meta">Aún no registras comidas. Escanea un plato o un código de barras, busca un alimento o toca «Comí esto» en tu menú.</p>'}
     <div class="row2"><button class="ghost big" data-scan="code">Código de barras</button><button class="ghost big" data-scan="buscar">Buscar alimento</button></div></div>
@@ -14701,25 +14731,25 @@ function importRoutine(code){const o=dec(String(code).trim().replace(/^YQC-/,'')
   st.custom.unshift(r);st.custom=st.custom.slice(0,6);save();return r}
 function drawCoach(){const c=st.coach,t=CD.tab;let b='';
   if(t==='atleta'){const R=st.p?reportObj():null,code=R?'YQR-'+enc(R):'',txt=R?reportText(R):'';
-    b=`<p class="meta">Conecta tu entrenamiento con tu kinesiólogo o preparador físico. Tú decides qué compartir y cuándo.</p>
-    <fieldset class="cdf"><legend>Mi profesional</legend><label class="fl1">Nombre<input id="cdName" maxlength="30" value="${esc(c.name)}" placeholder="Ej: Klgo. Pedro Soto"></label>
+    b=`${linkHowTo('atleta')}
+    <fieldset class="cdf"><legend>1 · Tu kine o coach</legend><label class="fl1">Nombre<input id="cdName" maxlength="30" value="${esc(c.name)}" placeholder="Ej: Klgo. Pedro Soto"></label>
     <label class="fl1">Es mi<select id="cdKind"><option value="kine"${c.kind==='kine'?' selected':''}>Kinesiólogo</option><option value="pf"${c.kind==='pf'?' selected':''}>Preparador físico</option><option value="nutri"${c.kind==='nutri'?' selected':''}>Nutricionista</option></select></label>
     <label class="fl1">Teléfono o correo<input id="cdContact" maxlength="60" value="${esc(c.contact)}" placeholder="Ej: +56 9 1234 5678"></label><button class="ghost" data-cdsave>Guardar</button></fieldset>
-    <fieldset class="cdf"><legend>Enviar mi informe</legend><p class="meta">Incluye entrenamientos, mejores marcas, molestias y recuperación. No incluye lo que comes.</p>${R?shareBox('R',R,{intro:'Te mando mi informe de entrenamiento de YUNQUE'}):''}</fieldset>
-    <fieldset class="cdf"><legend>Recibir rutina de mi profesional</legend>${importBox('C','Pega el enlace o escribe el código de tu rutina')}</fieldset>`}
+    <fieldset class="cdf"><legend>2 · Enviar mi informe</legend><p class="meta">Incluye entrenamientos, mejores marcas, molestias y recuperación. No incluye lo que comes.</p>${R?shareBox('R',R,{intro:'Te mando mi informe de entrenamiento de YUNQUE'}):''}</fieldset>
+    <fieldset class="cdf"><legend>3 · Recibir mi rutina</legend>${importBox('C','Pega el enlace o escribe el código de tu rutina')}</fieldset>`}
   else{const r=st.proR,q=norm(CD.q),hits=q.length<2?[]:Object.keys(EX).filter(id=>norm(EX[id].n).includes(q)).slice(0,8);
-    b=`<p class="meta">Para kinesiólogos y preparadores. Lee el informe de tu paciente o atleta y envíale una rutina hecha por ti.</p>
-    <fieldset class="cdf"><legend>Leer informe de un atleta</legend>${importBox('R','Pega el enlace o escribe el código del informe')}
+    b=`${linkHowTo('pro')}
+    <fieldset class="cdf"><legend>1 · Abrir el informe de un alumno</legend>${importBox('R','Pega el enlace o escribe el código del informe')}
     ${CD.rep?`<div class="rep"><b>${esc(CD.rep.n)}</b><pre>${esc(reportText(CD.rep))}</pre>${CD.rep.last.length?`<p class="tl">Últimas sesiones</p><ul class="hist">${CD.rep.last.map(x=>`<li>${esc(x[0])} · ${esc(x[1])} · ${x[2]} min · ${x[3].toLocaleString('es-CL')} kg</li>`).join('')}</ul>`:''}</div>`:''}
-    ${st.clients.length?`<p class="tl">Mis atletas</p><ul class="hist">${st.clients.map((x,i)=>`<li>${esc(x.n)} · último informe ${esc(x.d)} <button class="link" data-cdcli="${i}">ver</button></li>`).join('')}</ul>`:''}</fieldset>
-    <fieldset class="cdf"><legend>Crear rutina para un atleta</legend><label class="fl1">Tu nombre profesional<input id="cdMe" maxlength="30" value="${esc(c.me)}" placeholder="Ej: Klgo. Pedro Soto"></label><label class="fl1">Para<input id="cdWho" maxlength="30" value="${esc(r.who)}" placeholder="Nombre del atleta"></label>
+    ${st.clients.length?`<p class="tl">Mis alumnos</p><ul class="hist">${st.clients.map((x,i)=>`<li>${esc(x.n)} · último informe ${esc(x.d)} <button class="link" data-cdcli="${i}">ver</button></li>`).join('')}</ul>`:''}</fieldset>
+    <fieldset class="cdf"><legend>2 · Crear y enviar su rutina</legend><label class="fl1">Tu nombre profesional<input id="cdMe" maxlength="30" value="${esc(c.me)}" placeholder="Ej: Klgo. Pedro Soto"></label><label class="fl1">Para<input id="cdWho" maxlength="30" value="${esc(r.who)}" placeholder="Nombre del atleta"></label>
     <label class="fl1">Indicaciones generales<input id="cdNote" maxlength="200" value="${esc(r.note)}" placeholder="Ej: sin impacto 3 semanas, hielo post sesión"></label>
     <input id="cdQ" class="search" placeholder="Busca un ejercicio para agregar" value="${esc(CD.q)}" aria-label="Buscar ejercicio"><ul class="flist pick">${hits.map(id=>`<li><button data-cdadd="${id}"><b>${esc(EX[id].n)}</b><small>${esc(catOf(EX[id]))} · ${esc(EX[id].eq||'')}</small></button></li>`).join('')}</ul>
     ${r.items.length?`<ol class="cdl">${r.items.map((x,i)=>`<li><b>${esc(EX[x.ex].n)}</b><div class="cdr"><label>Series<input inputmode="numeric" data-cdf="${i}|s" value="${x.s}"></label><label>Reps/seg<input data-cdf="${i}|lo" value="${x.lo}"></label><label>a<input data-cdf="${i}|hi" value="${x.hi}"></label><label>Desc. s<input data-cdf="${i}|rest" value="${x.rest}"></label></div><input class="note-in" data-cdf="${i}|note" value="${esc(x.note)}" placeholder="Indicación para este ejercicio"><button class="link" data-cdrm="${i}">Quitar</button></li>`).join('')}</ol>
     <button class="go sm" data-cdgen>Generar código para enviar</button>`:'<p class="meta">Agrega ejercicios con el buscador.</p>'}
     ${CD.code?shareBox('C',dec(CD.code.slice(4)),{intro:'Te mando tu rutina de YUNQUE',who:r.who?'para '+r.who:''}):''}</fieldset>`}
-  document.getElementById('coachB').innerHTML=`<div class="m-h"><h3>Profesional</h3><button class="ghost" data-cdclose aria-label="Cerrar panel">Cerrar</button></div>
-  <div class="ntabs sm"><button class="${t==='atleta'?'on':''}" data-cdtab="atleta">Soy atleta</button><button class="${t==='pro'?'on':''}" data-cdtab="pro">Soy profesional</button></div>${CD.msg?`<div class="alert warn">${esc(CD.msg)}</div>`:''}${b}
+  document.getElementById('coachB').innerHTML=`<div class="m-h"><h3>Enlace con tu kine o coach</h3><button class="ghost" data-cdclose aria-label="Cerrar panel">Cerrar</button></div>
+  <div class="ntabs sm"><button class="${t==='atleta'?'on':''}" data-cdtab="atleta">Soy alumno</button><button class="${t==='pro'?'on':''}" data-cdtab="pro">Soy kine o coach</button></div>${CD.msg?`<div class="alert warn">${esc(CD.msg)}</div>`:''}${b}
   <p class="small">Los datos viajan dentro del enlace que tú envías. Si usas el código corto, se guardan cifrados por 30 días y solo los abre quien tenga el código. Compártelo solo con profesionales de confianza. Para ver tu progreso en tiempo real, la próxima versión necesitará cuentas en la nube.</p>`;
   const q=document.getElementById('cdQ');if(q&&CD.q&&CD.focus){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}CD.focus=0}}
 const coachD=document.getElementById('coachD');
@@ -14997,8 +15027,8 @@ function vGuia(){return `<h1 class="hi">Cómo funciona YUNQUE</h1><p class="lead
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gjump]');if(!a)return;e.preventDefault();const t=document.getElementById('g-'+a.dataset.gjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 /* ===== ACTUALIZACIÓN AUTOMÁTICA Y IA GRATUITA PARA LA FOTO DEL PLATO ===== */
 const SITE='https://yunquefit.github.io/';
-const WEBV=202612014; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
-if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: ahora compartes con un enlace o un QR, sin códigos largos'),1200);st.webV=WEBV;
+const WEBV=202612018; /* versión del contenido: la APK baja el contenido nuevo sola, sin reinstalar */
+if(st.webV&&st.webV<WEBV)setTimeout(()=>toast('YUNQUE se actualizó: dibujos corregidos, 126 ejercicios de kine y programas por lesión'),1200);st.webV=WEBV;
 const IA_URL=''; /* URL del servidor de Google Apps Script con Gemini (ver yunque-ia.gs). Vacío = foto con IA desactivada fuera de Claude */
 const apkCode=()=>{const m=navigator.userAgent.match(/YunqueApp\/(\d+)/);return m?+m[1]:0};
 async function checkUpdate(){const cur=apkCode();if(!cur||!navigator.onLine)return;
@@ -15268,12 +15298,14 @@ function vKine(){
   <p class="tl">¿Cómo amaneció hoy comparado con ayer?</p><div class="row2 kam">${[['mejor','Mejor'],['igual','Igual'],['peor','Peor']].map(([k,n])=>`<button class="${am===k?'go':'ghost'} sm" data-kam="${k}">${n}</button>`).join('')}</div>
   ${am==='peor'?`<div class="alert kine"><b>Amaneció peor: baja un paso</b>Hoy haz la fase anterior o reduce series y peso a la mitad. Si se repite 2 días, consulta.</div>`:''}</div>
   ${flags||lvl===3?`<div class="alert red"><b>${lumb&&st.kFlags.horm?'Consulta pronto con un profesional':'Necesitas una evaluación presencial'}</b>${lvl===3?'Con dolor de 7 o más no cargues esta zona. ':''}${flags?'Marcaste señales que un kinesiólogo o médico debe revisar antes de seguir entrenando esta zona. ':''}${lumb?'Si además pierdes el control de la orina o sientes adormecida la zona genital, ve a urgencias hoy mismo.':''}</div>`:''}
+  ${kDoneBox()}
   <h2 class="h">Evolución del dolor</h2><div class="box">${kChart(j)}</div>
   ${lvl===3?'':`<h2 class="h">${ph==null?'Prevención':'Tu plan por fases'}: ${esc(J.n.toLowerCase())}</h2>
   ${ph==null?`<p class="lead">Sin molestias. Estos ejercicios mantienen la zona fuerte; hazlos 2 veces por semana.</p><div class="grid">${(P[0].length?P[0]:J.rehab.filter(id=>EX[id])).slice(0,4).map(kCard).join('')}</div>`:
   `<div class="kphases">${KPN.map(([t,r,d,c],i)=>`<div class="kph${i===ph?' on':i<ph?' done':''}"><b>${t}</b><small>${r}</small>${i===ph?'<span class="kp-now">Estás aquí</span>':''}</div>`).join('')}</div>
    <div class="box kph-b"><p><b>${esc(KPN[ph][0])}.</b> ${esc(KPN[ph][2])}</p><p class="meta">${esc(KPN[ph][3])}</p></div>
    <div class="grid">${(P[ph].length?P[ph]:P.flat()).map(kCard).join('')||'<p class="meta">Esta fase no tiene ejercicios todavía.</p>'}</div>`}`}
+  ${kProgBox()}
   <h2 class="h">Semáforo del dolor al entrenar</h2><div class="ksem"><div class="ok"><b>0 a 2</b>Sigue normal</div><div class="warn"><b>3 a 5</b>Aceptable si al día siguiente vuelve a como estaba</div><div class="bad"><b>Más de 5</b>Para, o si al otro día está peor: baja una fase</div></div>
   <p class="small">Basado en el modelo de monitoreo del dolor que usan los kinesiólogos en lesiones de tendón.</p>
   <h2 class="h">Señales de alerta</h2><p class="lead">Marca si te pasa alguna. Con cualquiera de ellas conviene una evaluación presencial.</p>
@@ -15286,8 +15318,174 @@ function vKine(){
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='eva'&&st.selJoint){(st.kLog[TODAY]=st.kLog[TODAY]||{})[st.selJoint]=+t.value;const ks=Object.keys(st.kLog).sort();while(ks.length>120)delete st.kLog[ks.shift()];save();return}
   if(t.dataset&&t.dataset.kflag){st.kFlags[t.dataset.kflag]=t.checked;save();render(1)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kam]');if(!b)return;(st.kAm[TODAY]=st.kAm[TODAY]||{})[st.selJoint]=b.dataset.kam;const ks=Object.keys(st.kAm).sort();while(ks.length>60)delete st.kAm[ks.shift()];save();render(1)});
+/* ===== BIBLIOTECA DE REHABILITACIÓN: ejercicios por zona y fase + programas por lesión ===== */
+const K='Kinesiología',KM='kine';
+const RH=[
+/* ---------- ZONA LUMBAR ---------- */
+['rLumRespira','Respiración diafragmática acostado',K,KM,'Sin equipo','transverso','core','','Acostado con rodillas dobladas, una mano en el pecho y otra en el abdomen|Inhala por la nariz inflando el abdomen, el pecho casi no se mueve|Bota el aire lento por la boca, como apagando una vela','respiracion diafragmatica dolor lumbar','Bajar la tensión de la espalda y activar el abdomen profundo',{k:'mov',d:'2 × 10 respiraciones'}],
+['rLumBasculacion','Basculación pélvica acostado',K,KM,'Sin equipo','transverso','core','gluteo','Acostado, rodillas dobladas y pies en el suelo|Aplana la zona lumbar contra el suelo metiendo la pelvis|Vuelve suave a la curva normal, sin dolor','basculacion pelvica dolor lumbar','Mover la zona lumbar sin carga cuando está muy rígida',{k:'mov',d:'2 × 12 lentas'}],
+['rLumRodillasPecho','Rodillas al pecho',K,KM,'Sin equipo','transverso','lumbar','gluteo','Acostado boca arriba, abraza una rodilla y luego la otra|Lleva ambas al pecho sin despegar la cabeza|Quédate respirando, sin rebotes','rodillas al pecho estiramiento lumbar','Aliviar la presión de la zona lumbar baja',{k:'iso',d:'3 × 20–30 seg'}],
+['rLumRotacion','Rotación lumbar acostado',K,KM,'Sin equipo','transverso','lumbar','core','Acostado, rodillas juntas y dobladas, brazos en cruz|Deja caer las rodillas hacia un lado sin despegar los hombros|Vuelve al centro y cambia de lado','rotacion lumbar acostado movilidad','Movilizar la columna con suavidad',{k:'mov',d:'2 × 10 por lado'}],
+['rLumCobra','Extensión en prono (cobra suave)',K,KM,'Sin equipo','gato','lumbar','core','Boca abajo, manos bajo los hombros|Empuja suave el tronco hacia arriba dejando la pelvis en el suelo|Sube solo hasta donde no duela y baja lento','extension en prono mckenzie lumbar','Aliviar dolor lumbar que mejora al estar de pie',{k:'mov',d:'2 × 10'}],
+['rLumMcGill','Abdominal McGill (curl-up)',K,KM,'Sin equipo','kineDeadBug','core','','Una pierna estirada y la otra doblada, manos bajo la zona lumbar|Levanta apenas cabeza y hombros como un bloque, sin doblar el cuello|Mantén 8–10 seg respirando','mcgill curl up tecnica','Fortalecer el abdomen sin flexionar la columna',{k:'iso',d:'3 × 6 de 8 seg'}],
+['rLumPlanchaLat','Plancha lateral con rodillas',K,KM,'Sin equipo','plancha','core','gluteo','Apoyado en el antebrazo y las rodillas dobladas|Levanta la cadera hasta formar una línea|Codo bajo el hombro, sin hundirte','plancha lateral rodillas mcgill','Fortalecer los laterales del tronco que protegen la columna',{k:'iso',d:'3 × 15–20 seg por lado'}],
+['rLumPerroPajaroPausa','Bird dog con pausa',K,KM,'Sin equipo','kineBirdDog','core','gluteo,lumbar','En cuatro apoyos, estira brazo y pierna contrarios|Pausa 5 seg sin girar la cadera|Imagina un vaso de agua sobre la zona lumbar','bird dog mcgill pausa','Estabilidad de la columna con control',{k:'mov',d:'3 × 6 por lado'}],
+['rLumPuenteMarcha','Puente con marcha',K,KM,'Sin equipo','puente','gluteo','isquios,core','Sube la cadera en puente|Levanta un pie y luego el otro sin que la cadera se caiga|Abdomen firme todo el tiempo','puente gluteo con marcha','Glúteo y tronco fuertes para descargar la zona lumbar',{k:'mov',d:'3 × 8 por lado'}],
+['rLumBisagraPalo','Bisagra de cadera con palo',K,KM,'Palo o escoba','rdl','gluteo,isquios','lumbar','Palo en la espalda tocando cabeza, espalda alta y sacro|Lleva la cadera atrás sin perder ningún contacto|Vuelve apretando glúteos','bisagra de cadera con palo tecnica','Aprender a agacharse sin doblar la espalda',{k:'mov',d:'3 × 10'}],
+['rLumPesoMuertoKB','Peso muerto con kettlebell liviana',K,KM,'Kettlebell','rdl','gluteo,isquios','lumbar,core','Pesa entre los pies, cadera atrás y espalda recta|Empuja el suelo y termina de pie con glúteos firmes|Empieza con 8–12 kg','peso muerto kettlebell principiante','Volver a levantar peso del suelo de forma segura',{k:'mov',d:'3 × 10'}],
+['rLumCargaMaleta','Caminata con peso a un lado (maleta)',K,KM,'Mancuerna','maleta','core','antebrazo','Pesa en una mano, brazo relajado|Camina derecho sin inclinarte hacia la pesa|20–30 pasos y cambia de mano','farmer walk una mano suitcase carry','Tronco firme para la vida diaria y la faena',{k:'mov',d:'3 × 30 pasos por lado'}],
+/* ---------- RODILLA ---------- */
+['rRodIsoPared','Isométrico en pared corto',K,KM,'Pared','kineWallSit','cuad','gluteo','Espalda en la pared, rodillas a 45° (no 90°)|Peso en los talones, rodillas sobre los pies|Mantén con dolor de 3/10 o menos','isometrico cuadriceps pared tendinopatia rotuliana','Calmar el dolor del tendón rotuliano',{k:'iso',d:'5 × 45 seg'}],
+['rRodExtSentado','Extensión de rodilla sentado',K,KM,'Silla','isoCuad','cuad','','Sentado, estira la rodilla del todo|Aprieta el muslo arriba 3 seg|Baja lento','extension de rodilla sentado rehabilitacion','Recuperar fuerza del cuádriceps sin carga',{k:'mov',d:'3 × 12'}],
+['rRodTalonDeslizPared','Deslizamiento de talón en pared',K,KM,'Pared','deslizTalon','cuad','isquios','Acostado, pie apoyado en la pared|Deja que el pie baje por la pared doblando la rodilla|Sube con ayuda de la otra pierna si duele','deslizamiento talon pared rodilla flexion','Recuperar cuánto se dobla la rodilla',{k:'mov',d:'2 × 15'}],
+['rRodPuenteUna','Puente a una pierna',K,KM,'Sin equipo','puente','gluteo','isquios','Un pie apoyado y la otra pierna estirada|Sube la cadera sin girarla|Baja lento','puente gluteo una pierna','Glúteo fuerte para que la rodilla no se vaya hacia adentro',{k:'mov',d:'3 × 10 por lado'}],
+['rRodBandaLateral','Pasos laterales con banda',K,KM,'Banda elástica','clamshell','gluteo','','Banda sobre las rodillas o tobillos, semi agachado|Pasos cortos hacia el lado sin juntar los pies|Rodillas siempre sobre los pies','monster walk banda lateral gluteo medio','Activar el glúteo medio que controla la rodilla',{k:'mov',d:'3 × 12 pasos por lado'}],
+['rRodStepBajo','Step down bajo (bajar del escalón)',K,KM,'Escalón','stepUp','cuad','gluteo','De pie en un escalón bajo|Baja el talón de la otra pierna hasta tocar el suelo, lento|Rodilla sobre el pie, sin que se vaya adentro','step down excentrico rodilla','Control de la rodilla al bajar escaleras',{k:'mov',d:'3 × 8 por lado'}],
+['rRodSentadillaCaja','Sentadilla a la caja',K,KM,'Banco o silla','goblet','cuad,gluteo','','Siéntate atrás hasta tocar el banco|Levántate empujando con todo el pie|Sube la altura si molesta','box squat rehabilitacion rodilla','Volver a agacharse con un tope seguro',{k:'mov',d:'3 × 10'}],
+['rRodSpanishIso','Sentadilla española isométrica',K,KM,'Banda gruesa','spanishSquat','cuad','','Banda detrás de las rodillas atada a algo firme|Siéntate atrás con las tibias verticales|Mantén con dolor de 3/10 o menos','spanish squat tendinopatia rotuliana','Cargar el tendón rotuliano sin dolor',{k:'iso',d:'4 × 30–45 seg'}],
+['rRodExcPrensa','Prensa a una pierna lenta',K,KM,'Máquina de prensa','prensa','cuad','gluteo','Sube con las dos piernas|Baja con una sola en 4 segundos|Rango sin dolor','prensa una pierna excentrica tendon','Fortalecer el tendón con bajadas lentas',{k:'mov',d:'3 × 8 por lado'}],
+['rRodBulgaraCorta','Búlgara con rango corto',K,KM,'Banco','bulgara','cuad,gluteo','','Pie de atrás en el banco|Baja solo la mitad del recorrido|Aumenta el rango semana a semana','bulgara rehabilitacion rodilla','Volver a la fuerza de una pierna',{k:'mov',d:'3 × 8 por lado'}],
+['rRodSaltoAterrizaje','Aterrizaje de salto suave',K,KM,'Sin equipo','sentadillaM','cuad,gluteo','gemelos','Salto pequeño en el lugar|Aterriza en las puntas y baja a media sentadilla|Rodillas sobre los pies, sin ruido','landing mechanics salto aterrizaje rodilla','Volver al deporte con aterrizajes seguros',{k:'mov',d:'3 × 6'}],
+['rRodCurlFemoralBalon','Curl femoral con pelota',K,KM,'Balón suizo','femoral','isquios','gluteo','Acostado, talones sobre el balón|Sube la cadera y trae el balón con los talones|Vuelve lento','curl femoral fitball','Isquiotibiales fuertes para proteger la rodilla',{k:'mov',d:'3 × 10'}],
+/* ---------- HOMBRO ---------- */
+['rHomIsoExt','Isométrico de rotación externa en pared',K,KM,'Pared','isoRotExt','delt_post','','Codo pegado al cuerpo a 90°|Empuja el dorso de la mano contra la pared|Fuerza al 50%, sin dolor','isometrico rotacion externa hombro pared','Activar el manguito rotador sin mover el hombro',{k:'iso',d:'5 × 30 seg'}],
+['rHomIsoAbd','Isométrico de abducción en pared',K,KM,'Pared','isoRotExt','delt_lat','','De lado a la pared, codo doblado|Empuja el codo hacia la pared como abriendo el brazo|Fuerza al 50%','isometrico abduccion hombro','Mantener fuerza del deltoides con el hombro irritado',{k:'iso',d:'5 × 30 seg'}],
+['rHomEscapulaPared','Flexiones escapulares en pared',K,KM,'Pared','wallSlide','pec_med','delt_ant','Manos en la pared, brazos estirados|Junta y separa los omóplatos sin doblar los codos|Movimiento corto y controlado','push up escapular pared serrato','Activar el serrato que estabiliza el omóplato',{k:'mov',d:'3 × 12'}],
+['rHomDeslizToalla','Deslizamiento de brazo en mesa',K,KM,'Toalla y mesa','pendulo','delt_ant','','Sentado, mano sobre una toalla en la mesa|Desliza la mano hacia adelante inclinando el tronco|Vuelve lento','table slide hombro movilidad rehabilitacion','Recuperar la elevación del brazo sin esfuerzo',{k:'mov',d:'2 × 12'}],
+['rHomBastonFlex','Elevación asistida con bastón',K,KM,'Palo o escoba','wallSlide','delt_ant','','Acostado, toma el palo con ambas manos|El brazo sano lleva al lesionado hacia arriba|Hasta donde no duela','elevacion asistida baston hombro','Ganar movilidad con ayuda del otro brazo',{k:'mov',d:'2 × 10'}],
+['rHomRotExtLado','Rotación externa de lado con mancuerna',K,KM,'Mancuerna liviana','rotIntBanda','delt_post','','Acostado de lado, toalla bajo el codo|Gira el antebrazo hacia arriba sin despegar el codo|Peso de 1–3 kg','rotacion externa acostado mancuerna manguito','Fortalecer el infraespinoso, clave del manguito',{k:'mov',d:'3 × 12'}],
+['rHomRemoBanda','Remo con banda',K,KM,'Banda elástica','remoBanda','dorsal','delt_post','Banda en una puerta a la altura del pecho|Tira los codos atrás juntando los omóplatos|Hombros lejos de las orejas','remo con banda escapulas','Espalda alta fuerte para un hombro estable',{k:'mov',d:'3 × 15'}],
+['rHomPullApart','Separación de banda (pull apart)',K,KM,'Banda elástica','facePull','delt_post','trapecio','Banda al frente con brazos estirados|Ábrela hasta el pecho juntando omóplatos|Vuelve lento','band pull apart tecnica','Equilibrar el pecho y la espalda alta',{k:'mov',d:'3 × 15'}],
+['rHomYTWBanco','Y-T-W boca abajo en banco',K,KM,'Banco inclinado','kineYTW','delt_post','trapecio','Pecho apoyado en banco inclinado|Sube los brazos en Y, luego T, luego W|Sin peso o 1 kg','ytw banco inclinado hombro','Músculos pequeños que sostienen el omóplato',{k:'mov',d:'2 × 8 de cada letra'}],
+['rHomFlexInclinada','Flexión inclinada en banco',K,KM,'Banco','flex','pec_med','triceps,delt_ant','Manos en un banco o mesón|Baja el pecho con los codos a 45°|Empuja y separa los omóplatos arriba','flexion inclinada rehabilitacion hombro','Volver a empujar con poco peso',{k:'mov',d:'3 × 10'}],
+['rHomLandmine','Press landmine a un brazo',K,KM,'Barra en esquina','pressLandmine','delt_ant','pec_sup,triceps','Barra apoyada en una esquina|Empuja hacia arriba y adelante|Más amable que el press militar para el hombro','landmine press un brazo','Volver a empujar sobre la cabeza sin pinzamiento',{k:'mov',d:'3 × 10 por lado'}],
+['rHomColgado','Colgarse de la barra (pasivo)',K,KM,'Barra de dominadas','dominada','dorsal','antebrazo','Agarre cómodo, pies apoyados si hace falta|Deja que los hombros suban suave|10–30 seg según tolerancia','dead hang hombro rehabilitacion','Descomprimir y ganar movilidad del hombro',{k:'iso',d:'3 × 20 seg'}],
+/* ---------- CODO ---------- */
+['rCodIsoMuneca','Isométrico de muñeca hacia arriba',K,KM,'Mesa','apretarPelota','antebrazo','','Antebrazo en la mesa, palma abajo|La otra mano frena mientras intentas subir la muñeca|Fuerza moderada, sin dolor','isometrico extensores muneca epicondilitis','Calmar el dolor del codo de tenista',{k:'iso',d:'5 × 45 seg'}],
+['rCodExcExtensor','Bajada lenta de muñeca (excéntrico)',K,KM,'Mancuerna 1–3 kg','kineCodoExc','antebrazo','','Antebrazo apoyado, palma abajo|Sube la muñeca con la otra mano|Baja sola en 4 segundos','excentrico extensores muneca epicondilitis tyler','El ejercicio con más respaldo para el codo de tenista',{k:'mov',d:'3 × 15'}],
+['rCodExcFlexor','Bajada lenta de muñeca palma arriba',K,KM,'Mancuerna 1–3 kg','munecaFlex','antebrazo','','Antebrazo apoyado, palma arriba|Sube con ayuda y baja lento|4 segundos de bajada','excentrico flexores muneca epitrocleitis','Para el codo de golfista (lado interno)',{k:'mov',d:'3 × 15'}],
+['rCodPronoSup','Pronación y supinación con martillo',K,KM,'Martillo o mancuerna','kineCodoProno','antebrazo','biceps','Codo a 90° pegado al cuerpo|Gira la palma arriba y abajo lento|Toma el martillo más lejos para más carga','pronacion supinacion martillo codo','Recuperar fuerza de giro del antebrazo',{k:'mov',d:'3 × 12'}],
+['rCodFlexbar','Torsión con barra flexible',K,KM,'Flexbar o toalla','flexbar','antebrazo','','Toma la barra con las dos manos|Tuerce y suelta lento con la mano afectada|Si no hay flexbar, usa una toalla enrollada','flexbar tyler twist epicondilitis','Excéntrico clásico de los kinesiólogos para el codo',{k:'mov',d:'3 × 15'}],
+['rCodAgarreBanda','Abrir dedos contra banda',K,KM,'Elástico','apretarPelota','antebrazo','','Elástico alrededor de los dedos|Abre la mano contra el elástico|Vuelve lento','extension dedos banda elastica','Equilibrar los músculos que abren y cierran la mano',{k:'mov',d:'3 × 20'}],
+['rCodCurlMartilloLento','Curl martillo lento',K,KM,'Mancuernas','curlMartillo','biceps','antebrazo','Palmas enfrentadas|Sube en 2 seg y baja en 3|Peso liviano','curl martillo tecnica','Volver a cargar el codo sin irritarlo',{k:'mov',d:'3 × 12'}],
+['rCodTricepsBanda','Extensión de tríceps con banda',K,KM,'Banda elástica','triceps','triceps','','Codos pegados al cuerpo|Estira los brazos hacia abajo|Vuelve controlado','extension triceps banda','Fortalecer el codo con poca carga',{k:'mov',d:'3 × 15'}],
+/* ---------- MUÑECA Y MANO ---------- */
+['rMunCirculos','Círculos de muñeca',K,KM,'Sin equipo','munecaFlex','antebrazo','','Puños suaves, brazos al frente|Haz círculos lentos hacia un lado y al otro|Sin forzar el final','circulos muneca movilidad','Movilidad antes de apoyar las manos',{k:'mov',d:'2 × 10 por lado'}],
+['rMunApoyoCuadrupedo','Balanceo en cuatro apoyos',K,KM,'Sin equipo','gato','antebrazo','','En cuatro apoyos, manos bajo los hombros|Lleva el peso adelante y atrás suave|Gira los dedos hacia afuera para variar','wrist warm up quadruped yoga','Preparar la muñeca para flexiones y planchas',{k:'mov',d:'2 × 10'}],
+['rMunPelotaApretar','Apretar pelota de tenis',K,KM,'Pelota de tenis','apretarPelota','antebrazo','','Aprieta la pelota 3–5 seg|Suelta lento|Sin dolor en la muñeca','apretar pelota fuerza agarre rehabilitacion','Recuperar la fuerza de agarre',{k:'mov',d:'3 × 15'}],
+['rMunExtMancuerna','Extensión de muñeca con mancuerna',K,KM,'Mancuerna liviana','kineCodoExc','antebrazo','','Antebrazo apoyado, palma abajo|Sube y baja la muñeca en todo el rango|1–2 kg','extension de muneca mancuerna','Muñeca fuerte para apoyos y press',{k:'mov',d:'3 × 15'}],
+['rMunDesvRadial','Desviación con martillo',K,KM,'Martillo','kineCodoProno','antebrazo','','Antebrazo apoyado de lado, pulgar arriba|Sube y baja la cabeza del martillo|Solo mueve la muñeca','desviacion radial cubital martillo','Fortalecer los lados de la muñeca',{k:'mov',d:'3 × 12'}],
+['rMunArrozCubo','Mano en cubo de arroz',K,KM,'Cubo con arroz','apretarPelota','antebrazo','','Mete la mano en un recipiente con arroz|Abre, cierra y gira la mano dentro|Sigue hasta sentir el antebrazo trabajando','rice bucket mano antebrazo rehabilitacion','Rehabilitación completa de mano y antebrazo',{k:'mov',d:'2 min'}],
+['rMunFlexionPuños','Plancha sobre puños o mancuernas',K,KM,'Mancuernas','plancha','core','antebrazo','Apóyate sobre mancuernas con la muñeca recta|Mantén la plancha sin doblar la muñeca|Así entrenas sin dolor de muñeca','flexiones con mancuernas muneca recta','Seguir entrenando el tronco sin cargar la muñeca doblada',{k:'iso',d:'3 × 20–30 seg'}],
+/* ---------- TOBILLO Y PIE ---------- */
+['rTobAlfabeto','Alfabeto con el pie',K,KM,'Sin equipo','alfabetoTobillo','gemelos','','Sentado, pie en el aire|Dibuja las letras con el dedo gordo|Movimiento del tobillo, no de la rodilla','alfabeto tobillo esguince','Primera movilidad después de un esguince',{k:'mov',d:'2 vueltas al abecedario'}],
+['rTobToalla','Recoger toalla con los dedos',K,KM,'Toalla','toallaPie','gemelos','','Sentado, pie descalzo sobre una toalla|Arrúgala con los dedos hacia ti|Talón quieto en el suelo','towel scrunch pie rehabilitacion','Fortalecer los músculos del arco del pie',{k:'mov',d:'3 × 1 min'}],
+['rTobPieCorto','Pie corto (arco activo)',K,KM,'Sin equipo','pelotaPie','gemelos','','De pie o sentado, acerca la base del dedo gordo al talón|Sin encoger los dedos|Mantén 5 seg','short foot exercise arco pie','Arco del pie activo contra la fascitis y el pie plano',{k:'iso',d:'3 × 10 de 5 seg'}],
+['rTobInversionBanda','Inversión con banda',K,KM,'Banda elástica','eversion','gemelos','','Banda en el antepié atada hacia afuera|Gira la planta hacia adentro contra la banda|Vuelve lento','inversion tobillo banda tibial posterior','Fortalecer el tibial posterior',{k:'mov',d:'3 × 15'}],
+['rTobEversionBanda','Eversión con banda',K,KM,'Banda elástica','eversion','gemelos','','Banda en el antepié atada hacia adentro|Gira la planta hacia afuera|El movimiento que protege del esguince','eversion tobillo banda peroneos esguince','Peroneos fuertes: la defensa contra el esguince',{k:'mov',d:'3 × 15'}],
+['rTobDorsiPared','Dorsiflexión en pared (rodilla a la pared)',K,KM,'Pared','kineDorsi','gemelos','','Pie a 10 cm de la pared|Lleva la rodilla a tocar la pared sin despegar el talón|Aleja el pie a medida que mejores','knee to wall dorsiflexion test','Medir y ganar movilidad de tobillo (meta: 10 cm o más)',{k:'mov',d:'3 × 10 por lado'}],
+['rTobEquilibrio1','Equilibrio en un pie',K,KM,'Sin equipo','kineEquilibrio','gemelos','gluteo','En un pie, rodilla suave|Mira un punto fijo|Más difícil: ojos cerrados o sobre cojín','equilibrio una pierna propiocepcion tobillo','Recuperar el control del tobillo después del esguince',{k:'iso',d:'3 × 30 seg por lado'}],
+['rTobEquilibrioReloj','Reloj en un pie',K,KM,'Sin equipo','kineEquilibrio','gluteo','gemelos','En un pie, toca con el otro las horas de un reloj en el suelo|Adelante, al lado y atrás|Sin apoyar el pie que toca','star excursion balance tobillo','Control del tobillo en todas las direcciones',{k:'mov',d:'3 vueltas por lado'}],
+['rTobTalonesExc','Bajada lenta de talones en escalón',K,KM,'Escalón','soleoExc','gemelos','','Sube en puntas con los dos pies|Baja solo con uno, lento, bajo el nivel del escalón|Rodilla estirada y luego doblada','alfredson heel drop tendon aquiles','Protocolo clásico para el tendón de Aquiles',{k:'mov',d:'3 × 15 (rodilla recta y doblada)'}],
+['rTobGemeloSentado','Elevación de talones sentado',K,KM,'Mancuerna o mochila','gemeloIso','gemelos','','Sentado, peso sobre las rodillas|Sube los talones lo más alto posible|Baja lento','seated calf raise soleo','Fortalecer el sóleo que absorbe el impacto al correr',{k:'mov',d:'3 × 15'}],
+['rTobSaltosCuerda','Saltos suaves en el lugar',K,KM,'Sin equipo','talones','gemelos','','Saltos pequeños en las puntas|Rápido y silencioso|Solo si caminar y trotar ya no duelen','pogo jumps tobillo retorno deporte','Último paso antes de volver a correr o saltar',{k:'mov',d:'3 × 20'}],
+['rTobFasciaEstira','Estiramiento de fascia plantar',K,KM,'Sin equipo','pelotaPie','gemelos','','Sentado, pie sobre la otra rodilla|Tira los dedos hacia atrás|Siente el estiramiento en la planta','estiramiento fascia plantar dedos','Aliviar el dolor de talón de la mañana',{k:'iso',d:'3 × 30 seg'}],
+/* ---------- CADERA ---------- */
+['rCadAlmeja','Almeja con banda',K,KM,'Banda elástica','clamshell','gluteo','','De lado, rodillas dobladas, banda sobre las rodillas|Abre la rodilla de arriba sin girar la pelvis|Vuelve lento','clamshell banda gluteo medio','Activar el glúteo medio',{k:'mov',d:'3 × 15 por lado'}],
+['rCadAbdLado','Abducción de cadera de lado',K,KM,'Sin equipo','clamshell','gluteo','','De lado, pierna de arriba estirada y un poco atrás|Sube el talón hacia el techo sin girar la punta|Baja lento','abduccion cadera acostado gluteo medio','Glúteo medio fuerte para la cadera y la rodilla',{k:'mov',d:'3 × 12 por lado'}],
+['rCadFlexorEst','Estiramiento de flexor de cadera',K,KM,'Sin equipo','zancada','cuad','','Una rodilla en el suelo, la otra adelante|Aprieta el glúteo de atrás y lleva la pelvis adelante|Sin arquear la zona lumbar','estiramiento psoas flexor cadera rodilla','Soltar la cadera rígida por estar mucho sentado',{k:'iso',d:'3 × 30 seg por lado'}],
+['rCad9090','Rotación de cadera 90/90',K,KM,'Sin equipo','gato','gluteo','','Sentado con ambas rodillas a 90°|Gira las rodillas de un lado al otro|Tronco erguido','90 90 hip switch movilidad','Movilidad de rotación de la cadera',{k:'mov',d:'2 × 10'}],
+['rCadPuenteBanda','Puente con banda en rodillas',K,KM,'Banda elástica','puente','gluteo','isquios','Banda sobre las rodillas|Sube la cadera empujando las rodillas hacia afuera|Pausa 2 seg arriba','puente gluteo con banda','Glúteo mayor y medio juntos',{k:'mov',d:'3 × 12'}],
+['rCadCopenhague','Plancha Copenhague corta',K,KM,'Banco','plancha','aductores','core','De lado, rodilla de arriba sobre el banco|Sube la cadera y mantén|Versión corta: rodilla apoyada, no el pie','copenhagen plank aductores ingle','Prevenir lesiones de ingle (aductores)',{k:'iso',d:'3 × 15–20 seg por lado'}],
+['rCadZancadaLateral','Zancada lateral asistida',K,KM,'Sin equipo','zancada','aductores','gluteo,cuad','Paso largo al lado, cadera atrás|Pierna contraria estirada|Afírmate de algo si hace falta','zancada lateral tecnica','Fuerza y movilidad de la cadera hacia el lado',{k:'mov',d:'3 × 8 por lado'}],
+['rCadStepUpLat','Subida lateral al escalón',K,KM,'Escalón','stepUp','gluteo','cuad','De lado al escalón|Sube con la pierna de arriba sin impulsarte|Baja lento','lateral step up gluteo medio','Glúteo medio en un gesto de la vida diaria',{k:'mov',d:'3 × 10 por lado'}],
+/* ---------- CUELLO Y ESPALDA ALTA ---------- */
+['rCueRetraccion','Retracción del mentón (papada)',K,KM,'Sin equipo','chinTuck','trapecio','','Sentado derecho, mira al frente|Lleva la cabeza atrás haciendo papada, sin bajarla|Mantén 3–5 seg','chin tuck cervical postura','Corregir la cabeza adelantada por el celular',{k:'mov',d:'3 × 10'}],
+['rCueIsoFlex','Isométrico de cuello hacia adelante',K,KM,'Sin equipo','chinTuck','trapecio','','Mano en la frente|Empuja la cabeza contra la mano sin moverla|Fuerza suave, 30%','isometrico cervical flexion','Fortalecer el cuello sin moverlo',{k:'iso',d:'5 × 10 seg'}],
+['rCueIsoLat','Isométrico de cuello hacia el lado',K,KM,'Sin equipo','chinTuck','trapecio','','Mano sobre la oreja|Empuja la cabeza hacia la mano sin moverla|Fuerza suave, ambos lados','isometrico cervical lateral','Estabilidad del cuello',{k:'iso',d:'5 × 10 seg por lado'}],
+['rCueRotSuave','Giros de cuello suaves',K,KM,'Sin equipo','chinTuck','trapecio','','Hombros relajados|Gira la cabeza a un lado hasta sentir un estiramiento|Vuelve lento y cambia','rotacion cervical movilidad','Movilidad sin forzar',{k:'mov',d:'2 × 8 por lado'}],
+['rCueTrapEst','Estiramiento de trapecio',K,KM,'Sin equipo','chinTuck','trapecio','','Inclina la oreja hacia el hombro|La mano del mismo lado ayuda apenas|El otro hombro abajo','estiramiento trapecio superior','Soltar la tensión de cuello y hombros',{k:'iso',d:'3 × 30 seg por lado'}],
+['rCueToracica','Extensión de espalda alta en silla',K,KM,'Silla','retraccion','trapecio','dorsal','Sentado, manos detrás de la cabeza|Arquea la espalda alta sobre el respaldo|Mira un poco hacia arriba','extension toracica silla movilidad','Movilidad de la espalda alta que descarga el cuello',{k:'mov',d:'2 × 10'}],
+['rCueLibro','Rotación torácica (libro abierto)',K,KM,'Sin equipo','gato','dorsal','pec_med','De lado, rodillas dobladas, brazos juntos al frente|Abre el brazo de arriba siguiéndolo con la mirada|Rodillas pegadas al suelo','open book thoracic rotation','Rotar la espalda alta para hombro y cuello',{k:'mov',d:'2 × 8 por lado'}],
+['rCueRemoProno','Remo boca abajo sin peso',K,KM,'Sin equipo','retraccion','trapecio','delt_post','Boca abajo, frente apoyada en una toalla|Sube los codos juntando los omóplatos|Mentón metido','prone row escapular','Espalda alta fuerte contra la mala postura',{k:'mov',d:'3 × 12'}]
+];
+for(const r of RH){const [id,n,g,mod,eq,like,pri,sec,c,q,u,o]=r;if(EX[id])continue;const b=like?EX[like]:null,e={n,g,mod,eq,pri:pri?pri.split(','):[],sec:sec?sec.split(','):[],c:c.split('|'),q,u};
+  if(b)for(const f of['A','B','F','k','tempo','p','legHeavy','d','noAnim'])if(b[f]!==undefined)e[f]=b[f];if(b&&b.bar&&/Barra/.test(eq))e.bar=1;Object.assign(e,o||{});if(e.k===undefined)e.k='mov';if(!e.A&&!e.F&&!e.noAnim)e.noAnim=1;
+  e.id=id;EX[id]=e;if(e.F){let acc={};e.F_=e.F.map(f=>{acc={...acc,...f};return full(acc)});e.A_=e.F_[0];e.B_=e.F_[e.F_.length-1]}else if(e.A&&!(b&&e.A===b.A&&e.B===b.B&&b.A_)){e.A_=full(e.A);e.B_=full({...e.A,...e.B})}else if(b){e.A_=b.A_;e.B_=b.B_}}
+/* --- fases por zona: varios ejercicios en cada fase --- */
+const KPH2={
+ lumbar:[['rLumRespira','rLumBasculacion','rLumRodillasPecho','rLumRotacion','rLumCobra','transverso','puenteIso','neuralCiatico','gato'],['rLumMcGill','rLumPlanchaLat','rLumPerroPajaroPausa','kineBirdDog','kineDeadBug','rLumPuenteMarcha','pallof','rLumBisagraPalo'],['rLumPesoMuertoKB','rLumCargaMaleta','goblet','rdl','femoral','remo1','plancha']],
+ rodilla:[['rRodIsoPared','isoCuad','rRodExtSentado','elevPiernaRecta','deslizTalon','rRodTalonDeslizPared','rRodSpanishIso'],['spanishSquat','tke','rRodPuenteUna','rRodBandaLateral','clamshell','rRodStepBajo','rRodSentadillaCaja','rRodCurlFemoralBalon'],['rRodExcPrensa','rRodBulgaraCorta','goblet','stepUp','bulgara','prensa','rRodSaltoAterrizaje']],
+ hombro:[['pendulo','rHomIsoExt','rHomIsoAbd','isoRotExt','rHomDeslizToalla','rHomBastonFlex','chinTuck','wallSlide'],['rHomEscapulaPared','rHomRotExtLado','extHombroBanda','rotIntBanda','rHomRemoBanda','rHomPullApart','kineYTW','rHomYTWBanco','facePull'],['rHomFlexInclinada','rHomLandmine','rHomColgado','bancoDB','remo1','elevLat']],
+ codo:[['rCodIsoMuneca','apretarPelota','pelotaAntebrazo','rCodAgarreBanda','kineCodoProno'],['rCodExcExtensor','kineCodoExc','rCodExcFlexor','rCodFlexbar','flexbar','rCodPronoSup','munecaFlex'],['rCodCurlMartilloLento','rCodTricepsBanda','curlMartillo','triceps']],
+ tobillo:[['rTobAlfabeto','alfabetoTobillo','rTobToalla','rTobPieCorto','toallaPie','pelotaPie','rTobFasciaEstira','kineDorsi'],['rTobInversionBanda','rTobEversionBanda','eversion','rTobDorsiPared','rTobEquilibrio1','kineEquilibrio','gemeloIso','rTobGemeloSentado'],['rTobTalonesExc','soleoExc','rTobEquilibrioReloj','bosuEq','talones','rTobSaltosCuerda']],
+ cadera:[['rCadAlmeja','rCadAbdLado','rCadFlexorEst','rCad9090','puenteIso'],['rCadPuenteBanda','rRodBandaLateral','rCadCopenhague','clamshell','rLumPuenteMarcha'],['rCadZancadaLateral','rCadStepUpLat','bulgara','goblet','rdl']],
+ cuello:[['rCueRetraccion','rCueRotSuave','rCueTrapEst','rCueToracica','chinTuck'],['rCueIsoFlex','rCueIsoLat','rCueLibro','rCueRemoProno','retraccion'],['rHomRemoBanda','rHomPullApart','facePull','remo1']],
+ muneca:[['rMunCirculos','rMunApoyoCuadrupedo','rMunPelotaApretar','apretarPelota'],['rMunExtMancuerna','rMunDesvRadial','rMunArrozCubo','rCodExcFlexor'],['rMunFlexionPuños','rHomFlexInclinada','rCodCurlMartilloLento']]
+};
+for(const j in KPH2){const z=KPH2[j];if(JOINTS[j]){KPH[j]=z;const all=[...new Set(z.flat())];JOINTS[j].rehab=[...new Set([...(JOINTS[j].rehab||[]),...all])]}}
+/* --- programas por lesión --- */
+const PROTO=[
+ {id:'esguince',n:'Esguince de tobillo',z:'tobillo',sem:'4–6 semanas',f:[['rTobAlfabeto','rTobToalla','rTobPieCorto'],['rTobEversionBanda','rTobInversionBanda','rTobEquilibrio1','rTobDorsiPared'],['rTobEquilibrioReloj','rTobTalonesExc','rTobSaltosCuerda']],ojo:'Si no puedes dar 4 pasos apoyando el pie o duele mucho el hueso del tobillo, ve a urgencias: puede ser una fractura.'},
+ {id:'fascitis',n:'Fascitis plantar (dolor de talón)',z:'tobillo',sem:'6–12 semanas',f:[['rTobFasciaEstira','pelotaPie','rTobPieCorto'],['rTobToalla','rTobGemeloSentado','rTobDorsiPared'],['rTobTalonesExc','gemeloIso','rTobEquilibrio1']],ojo:'Usa zapatos con buen apoyo y no camines descalzo mientras duela.'},
+ {id:'aquiles',n:'Tendón de Aquiles',z:'tobillo',sem:'8–12 semanas',f:[['gemeloIso','rTobGemeloSentado'],['rTobTalonesExc','soleoExc'],['rTobSaltosCuerda','rTobEquilibrioReloj']],ojo:'Si sentiste un golpe en la pantorrilla y no puedes ponerte en puntas, consulta hoy: puede ser una rotura.'},
+ {id:'rotuliano',n:'Tendinopatía rotuliana (rodilla de saltador)',z:'rodilla',sem:'8–12 semanas',f:[['rRodIsoPared','rRodSpanishIso','isoCuad'],['rRodExcPrensa','rRodStepBajo','rRodPuenteUna'],['rRodBulgaraCorta','rRodSentadillaCaja','rRodSaltoAterrizaje']],ojo:'El dolor de 3/10 durante el ejercicio está permitido si al día siguiente no está peor.'},
+ {id:'femoropatelar',n:'Dolor alrededor de la rótula',z:'rodilla',sem:'6–8 semanas',f:[['rRodExtSentado','elevPiernaRecta','rCadAlmeja'],['rRodBandaLateral','rRodPuenteUna','rRodSentadillaCaja','rCadAbdLado'],['rRodStepBajo','rRodBulgaraCorta','rCadStepUpLat']],ojo:'Si la rodilla se hincha, se bloquea o falla, consulta con un kinesiólogo o traumatólogo.'},
+ {id:'lumbago',n:'Lumbago (dolor lumbar mecánico)',z:'lumbar',sem:'2–6 semanas',f:[['rLumRespira','rLumBasculacion','rLumRotacion','rLumRodillasPecho'],['rLumMcGill','rLumPlanchaLat','rLumPerroPajaroPausa','rLumPuenteMarcha'],['rLumBisagraPalo','rLumPesoMuertoKB','rLumCargaMaleta']],ojo:'Caminar ayuda más que el reposo. Consulta hoy si pierdes fuerza en una pierna, se adormece la zona genital o pierdes el control de la orina.'},
+ {id:'hombro',n:'Pinzamiento o dolor del manguito',z:'hombro',sem:'6–12 semanas',f:[['rHomIsoExt','rHomIsoAbd','pendulo','rHomDeslizToalla'],['rHomRotExtLado','rHomRemoBanda','rHomPullApart','rHomEscapulaPared'],['rHomYTWBanco','rHomFlexInclinada','rHomLandmine']],ojo:'Si no puedes levantar el brazo después de una caída, consulta: puede ser una rotura del manguito.'},
+ {id:'tenista',n:'Codo de tenista (epicondilitis)',z:'codo',sem:'8–12 semanas',f:[['rCodIsoMuneca','rCodAgarreBanda'],['rCodExcExtensor','rCodFlexbar','rCodPronoSup'],['rCodCurlMartilloLento','rCodTricepsBanda']],ojo:'Evita tomar la barra con agarre muy apretado; usa agarre neutro mientras duela.'},
+ {id:'golfista',n:'Codo de golfista (lado interno)',z:'codo',sem:'8–12 semanas',f:[['rCodIsoMuneca','apretarPelota'],['rCodExcFlexor','rCodPronoSup'],['rCodCurlMartilloLento','rMunArrozCubo']],ojo:'Si hay hormigueo en el dedo meñique, consulta: puede estar irritado el nervio.'},
+ {id:'cervical',n:'Dolor de cuello por postura',z:'cuello',sem:'4–6 semanas',f:[['rCueRetraccion','rCueRotSuave','rCueTrapEst'],['rCueIsoFlex','rCueIsoLat','rCueToracica','rCueLibro'],['rCueRemoProno','rHomRemoBanda','rHomPullApart']],ojo:'Consulta si el dolor baja por el brazo con hormigueo o pérdida de fuerza.'},
+ {id:'muneca',n:'Dolor de muñeca al apoyar',z:'muneca',sem:'4–6 semanas',f:[['rMunCirculos','rMunApoyoCuadrupedo'],['rMunExtMancuerna','rMunDesvRadial','rMunPelotaApretar'],['rMunArrozCubo','rMunFlexionPuños']],ojo:'Si la muñeca está hinchada después de una caída sobre la mano, consulta: el escafoides se fractura sin mucho dolor.'},
+ {id:'gluteo',n:'Cadera y glúteo medio débil',z:'cadera',sem:'6–8 semanas',f:[['rCadAlmeja','rCadAbdLado','rCad9090'],['rCadPuenteBanda','rRodBandaLateral','rCadCopenhague'],['rCadStepUpLat','rCadZancadaLateral','bulgara']],ojo:'El dolor en la ingle que no mejora en 3 semanas debe evaluarlo un profesional.'}
+];
+/* ===== KINE 3: programas por lesión, sesión de rehab con dolor y dificultad, racha y recordatorio ===== */
+st.kDone=st.kDone||{};st.kProg=st.kProg||null;
+const protoById=id=>PROTO.find(p=>p.id===id);
+function kStreak(){let n=0;const d=new Date();if(!st.kDone[TODAY])d.setDate(d.getDate()-1);for(;;){const k=iso(d);if(st.kDone[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
+function kWeek(){const p=st.kProg;return p?Math.floor(daysBetween(p.start,TODAY)/7)+1:0}
+function kProgPhase(P){const v=st.joints[P.z]||0;if(v>=4)return 0;const w=kWeek();const byTime=w<=2?0:w<=4?1:2;return v>=1?Math.min(1,byTime):byTime}
+function kDoneBox(){const d=st.kDone[TODAY],s=kStreak();
+  if(d)return `<div class="box kdone ok"><b>Rehabilitación de hoy: hecha</b><p class="meta">Dolor durante: ${d.dol}/10 · ${esc(d.dif)}${s>1?` · <b>${s} días seguidos</b>`:''}</p>${d.dol>5||d.dif==='Muy difícil'?'<p class="meta">Fue exigente: mañana repite la misma fase con menos series.</p>':''}</div>`;
+  return `<div class="box kdone"><b>¿Hiciste tu rehabilitación hoy?</b><p class="meta">Anótalo al terminar: tu kine ve si los ejercicios ayudan o molestan.${s?` Llevas ${s} ${s===1?'día':'días'} seguidos.`:''}</p>
+  <p class="tl">Dolor durante los ejercicios</p><div class="kdol">${[0,1,2,3,4,5,6,7,8,9,10].map(v=>`<button class="${(st.kTmp||{}).dol===v?'on':''} s${v<3?0:v<6?1:3}" data-kdol="${v}">${v}</button>`).join('')}</div>
+  <p class="tl">¿Cómo te resultaron?</p><div class="row2">${['Fáciles','Justos','Muy difícil'].map(x=>`<button class="${(st.kTmp||{}).dif===x?'go':'ghost'} sm" data-kdif="${x}">${x}</button>`).join('')}</div>
+  <button class="go" data-ksave style="margin-top:10px">Guardar mi sesión de rehab</button></div>`}
+function kProgBox(){const cur=st.kProg&&protoById(st.kProg.id),openId=st.kOpen||(cur&&cur.id);
+  const P=openId&&protoById(openId);
+  let det='';if(P){const ph=cur&&cur.id===P.id?kProgPhase(P):0;
+    det=`<div class="box kpro"><div class="kpro-h"><div><b>${esc(P.n)}</b><small>${esc(JOINTS[P.z]?JOINTS[P.z].n:'')} · ${esc(P.sem)}${cur&&cur.id===P.id?` · semana ${kWeek()}`:''}</small></div>${cur&&cur.id===P.id?'<button class="ghost sm" data-kpstop>Dejar el programa</button>':`<button class="go sm" data-kpgo="${P.id}">Empezar este programa</button>`}</div>
+    <div class="kphases">${KPN.map(([t,r],i)=>`<button class="kph${i===ph&&cur&&cur.id===P.id?' on':''}" data-kpph="${i}"><b>${t}</b><small>${P.f[i].filter(id=>EX[id]).length} ejercicios</small></button>`).join('')}</div>
+    <div class="alert"><b>Cuándo consultar</b>${esc(P.ojo)}</div>
+    ${P.f.map((ids,i)=>`<h3 class="kph-t${(st.kPh??ph)===i?'':' hide'}" data-kpsec="${i}">${esc(KPN[i][0])}</h3><div class="grid${(st.kPh??ph)===i?'':' hide'}" data-kpsec="${i}">${ids.filter(id=>EX[id]).map(kCard).join('')}</div>`).join('')}</div>`}
+  return `<h2 class="h">Programas por lesión</h2><p class="lead">Elige tu molestia y sigue un plan de 3 fases con ejercicios distintos en cada una.</p>
+  <div class="kprog">${PROTO.map(p=>`<button class="kpc${openId===p.id?' on':''}${cur&&cur.id===p.id?' act':''}" data-kpopen="${p.id}"><b>${esc(p.n)}</b><small>${esc(p.sem)}${cur&&cur.id===p.id?' · en curso':''}</small></button>`).join('')}</div>${det}`}
+function rehabCard(){const pain=Math.max(0,...Object.values(st.joints||{}));if(!st.p||st.kDone[TODAY]||(!st.kProg&&pain<1))return '';const P=st.kProg&&protoById(st.kProg.id),s=kStreak();
+  return `<button class="cta-cr rhb" data-view="kine"><b>${P?'Tu rehabilitación de hoy: '+esc(P.n):'Haz tu rehabilitación de hoy'}</b><span>${s?`Llevas ${s} ${s===1?'día':'días'} seguidos. No cortes la racha.`:'10 a 15 minutos y anota cómo te fue.'}</span></button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kdol],[data-kdif],[data-ksave],[data-kpopen],[data-kpgo],[data-kpstop],[data-kpph]');if(!b)return;const d=b.dataset;st.kTmp=st.kTmp||{};
+  if(d.kdol){st.kTmp.dol=+d.kdol;return render(1)}if(d.kdif){st.kTmp.dif=d.kdif;return render(1)}
+  if(d.ksave!==undefined){if(st.kTmp.dol===undefined)return toast('Marca el dolor de 0 a 10');if(!st.kTmp.dif)return toast('Marca cómo te resultaron');st.kDone[TODAY]={dol:st.kTmp.dol,dif:st.kTmp.dif,z:st.selJoint,p:st.kProg&&st.kProg.id};st.kTmp={};
+    const ks=Object.keys(st.kDone).sort();while(ks.length>120)delete st.kDone[ks.shift()];save();const s=kStreak();toast(s>1?`¡${s} días seguidos de rehabilitación!`:'Sesión de rehab guardada');return render(1)}
+  if(d.kpopen){st.kOpen=st.kOpen===d.kpopen?null:d.kpopen;st.kPh=undefined;return render(1)}
+  if(d.kpgo){const P=protoById(d.kpgo);st.kProg={id:P.id,start:TODAY};st.selJoint=P.z;st.kPh=undefined;save();toast('Programa iniciado: '+P.n);return render(1)}
+  if(d.kpstop!==undefined){st.kProg=null;save();return render(1)}
+  if(d.kpph!==undefined){st.kPh=+d.kpph;return render(1)}});
+/* informe para el kine: suma las sesiones de rehab */
+const _kReport=kReport;kReport=function(){const ks=Object.keys(st.kDone).sort().slice(-14);let t=_kReport();
+  if(st.kProg){const P=protoById(st.kProg.id);if(P)t+=`\nPrograma: ${P.n}, semana ${kWeek()}`}
+  if(ks.length)t+='\nSesiones de rehab: '+ks.map(k=>`${k.slice(8)}/${k.slice(5,7)} dolor ${st.kDone[k].dol} (${st.kDone[k].dif})`).join(', ');return t};
+/* ===== ENLACE ALUMNO ↔ KINE O COACH: explicado paso a paso ===== */
+function linkHowTo(t){const fig=`<svg viewBox="0 0 340 128" class="lkfig" role="img" aria-label="El alumno manda su informe al profesional y el profesional le manda una rutina">
+  <g><rect x="14" y="20" width="62" height="96" rx="12" fill="var(--card2)" stroke="var(--line)"/><circle cx="45" cy="56" r="14" fill="var(--acc)"/><path d="M27 96c2-14 34-14 36 0" fill="var(--acc)"/><text x="45" y="13" fill="var(--ink)" font-size="11" font-weight="700" text-anchor="middle">Alumno</text></g>
+  <g><rect x="264" y="20" width="62" height="96" rx="12" fill="var(--card2)" stroke="var(--line)"/><circle cx="295" cy="56" r="14" fill="var(--kine)"/><path d="M277 96c2-14 34-14 36 0" fill="var(--kine)"/><text x="295" y="13" fill="var(--ink)" font-size="11" font-weight="700" text-anchor="middle">Kine o coach</text></g>
+  <path d="M84 48H252" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#lka)"/><path d="M256 92H88" stroke="var(--kine)" stroke-width="2.5" marker-end="url(#lkb)"/>
+  <defs><marker id="lka" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker><marker id="lkb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--kine)"/></marker></defs>
+  <text x="170" y="40" fill="var(--ink)" font-size="11" text-anchor="middle">1 · Su informe: pesos, dolor, recuperación</text><text x="170" y="110" fill="var(--ink)" font-size="11" text-anchor="middle">2 · Una rutina hecha para él</text></svg>`;
+  return `<div class="lkhow"><p><b>¿Para qué sirve?</b> Para que tu ${t==='pro'?'alumno o paciente':'kinesiólogo o coach'} ${t==='pro'?'te muestre cómo entrena (pesos, dolor y recuperación) sin tener que contártelo, y tú le mandes ejercicios que le aparecen en su YUNQUE con video y técnica':'vea cómo entrenas (pesos, dolor y recuperación) sin que tengas que contarle todo, y te mande ejercicios que aparecen en tu YUNQUE con video y técnica'}. No se necesita cuenta: todo va por WhatsApp con un enlace.</p>${fig}
+  <ol class="lksteps">${t==='pro'?`<li>Tu alumno toca <b>Enviar mi informe</b> en su YUNQUE y te manda el enlace por WhatsApp.</li><li>Tú tocas ese enlace: se abre aquí, en <b>Soy kine o coach</b>, y queda guardado en «Mis alumnos».</li><li>Armas su rutina abajo y la envías: a él le llega un enlace y la rutina aparece en su app.</li>`:`<li>Anota abajo a tu kinesiólogo o coach (opcional).</li><li>Toca <b>Enviar por WhatsApp</b> en «Enviar mi informe»: le llega un enlace con tu avance.</li><li>Cuando él te mande tu rutina, toca el enlace que te llega o pégalo en «Recibir mi rutina».</li>`}</ol>
+  <p class="meta">¿Tu ${t==='pro'?'alumno':'profesional'} no tiene YUNQUE? Igual puede abrir el enlace desde el navegador: yunquefit.github.io</p></div>`}
 /* ===== MENÚS LATERALES: logo = entrenar (izquierda) · Más = cuenta y ajustes (derecha) ===== */
-const APPV='1.6';
+const APPV='1.8';
 const ICO={
  crear:'M12 5v14M5 12h14',maq:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z',wod:'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
  tec:'M4 20l6-6M14 4l6 6-8 8-6-6zM14 4l2-2 6 6-2 2',anat:'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 9h12M12 9v6M9 21l3-6 3 6',skills:'M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z',
@@ -15307,7 +15505,7 @@ function drawLeft(){const name=(st.reg&&st.reg.name)||(st.p&&st.p.name)||'Atleta
   return `<div class="dhead"><div class="dav">${esc(ini)}</div><div class="dwho"><b>${esc(name)}</b><small>${esc(gym||'Sin gimnasio vinculado')}${mode?' · '+esc(mode.n):''}</small></div><button class="dx" data-close aria-label="Cerrar">✕</button></div>
   <div class="dstats"><div><b>${(st.log||[]).length}</b><small>sesiones</small></div><div><b>${weekCount()}</b><small>esta semana</small></div><div><b>${(st.mlog||[]).length}</b><small>registros QR</small></div></div>
   <div class="dtiles">${dTile('crear','Crear rutina','--acc')}${dTile('maq','Escanear máquina','--warm')}${dTile('tec','Clínica de técnica','--ok')}${dTile('wod','Reloj WOD','--kine')}</div>
-  ${dGroup('Entrenamiento',dItem('anat','Ejercicios y mapa anatómico','453 ejercicios con técnica y video','--acc')+dItem('skills','Árbol de habilidades','Front lever, planche, pino y bandera','--acc')+dItem('plates','Calculadora de discos','Qué discos van a cada lado','--acc')+dItem('mode','Cambiar modo','Gym, CrossFit, calistenia y más','--acc'))}
+  ${dGroup('Entrenamiento',dItem('anat','Ejercicios y mapa anatómico','453 ejercicios con técnica y video','--acc')+dItem('skills','Árbol de habilidades','Front lever, planche, pino y bandera','--acc')+dItem('func','Máquina funcional','Poleas, accesorios y sus 40 ejercicios','--acc')+dItem('plates','Calculadora de discos','Qué discos van a cada lado','--acc')+dItem('mode','Cambiar modo','Gym, CrossFit, calistenia y más','--acc'))}
   ${dGroup('Tu cuerpo',dItem('kine','Kine y prevención','Plan por fases y evolución del dolor','--kine')+dItem('nutri','Nutrición','Menús, recetas y escáner','--ok')+dItem('reloj','Reloj y recuperación','Sueño y pulso para ajustar tu día','--ok')+dItem('prog','Progreso','Marcas, volumen y rangos','--warm')+dItem('turnos','Calendario','Tus días y turnos','--warm'))}`}
 function drawRight(){const st0=proLine();
   return `<div class="dhead"><div class="dwho"><b>Cuenta y ajustes</b><small>YUNQUE ${APPV}</small></div><button class="dx" data-close aria-label="Cerrar">✕</button></div>
@@ -15359,6 +15557,96 @@ document.addEventListener('submit',e=>{if(e.target.id!=='recF')return;e.preventD
   const rng=(k,a,b)=>{const v=parseFloat(String(f.get(k)||'').replace(',','.'));return v>=a&&v<=b?Math.round(v*10)/10:0};
   o.sue=rng('sue',0.5,14);o.fc=Math.round(rng('fc',30,120));o.hrv=Math.round(rng('hrv',5,250));o.en=+f.get('en')||0;
   if(!o.sue&&!o.fc&&!o.hrv&&!o.en)return toast('Anota al menos un dato');st.rec[TODAY]=o;const ks=Object.keys(st.rec).sort();while(ks.length>90)delete st.rec[ks.shift()];save();toast('Guardado');render(1)});
+/* ===== FASE 1: agua, «lo mismo que ayer», insignias, plan de 90 días y modo faena ===== */
+const yday=()=>{const d=fromIso(TODAY);d.setDate(d.getDate()-1);return iso(d)};
+/* --- lo mismo que ayer --- */
+function repeatYesterday(){const Y=st.food[yday()]||[];if(!Y.length)return '';const kc=Y.reduce((a,x)=>a+(+x.kcal||0),0);
+  return `<button class="ghost sm rep-y" data-repy>Repetir lo de ayer · ${Y.length} ${Y.length===1?'alimento':'alimentos'}, ${kc.toLocaleString('es-CL')} kcal</button>`}
+/* --- agua --- */
+st.water=st.water||{};
+const todayKind=()=>{try{return st.p?calBase(st.p,1)[0].kind:'libre'}catch(x){return 'libre'}};
+function waterGoal(){const bw=+((st.p&&st.p.bw)||0)||70;let ml=Math.round(bw*35/250)*250;if(todayKind()==='gym')ml+=500;if(todayKind()==='turno')ml+=500;return ml}
+function waterCard(){if(!st.p)return '';const g=waterGoal(),v=st.water[TODAY]||0,p=Math.min(100,Math.round(v/g*100));
+  return `<div class="box wcard"><div class="wc-h"><b>Agua de hoy</b><span>${(v/1000).toLocaleString('es-CL',{maximumFractionDigits:2})} de ${(g/1000).toLocaleString('es-CL',{maximumFractionDigits:2})} litros</span></div><div class="wbar"><i style="width:${p}%"></i></div>
+  <div class="row2"><button class="ghost sm" data-wadd="250">+ 1 vaso</button><button class="ghost sm" data-wadd="500">+ 1 botella</button>${v?'<button class="link" data-wadd="-250">Quitar vaso</button>':''}</div>${todayKind()==='turno'?'<p class="meta">En faena con calor, suma un vaso cada hora aunque no tengas sed.</p>':''}</div>`}
+/* --- insignias --- */
+const BADGES=[['s1','Primer entrenamiento',()=>st.log.length>=1],['s10','10 entrenamientos',()=>st.log.length>=10],['s25','25 entrenamientos',()=>st.log.length>=25],['s50','50 entrenamientos',()=>st.log.length>=50],['s100','100 entrenamientos',()=>st.log.length>=100],['s200','200 entrenamientos',()=>st.log.length>=200],
+ ['wk3','3 veces en una semana',()=>weekCount()>=3],['qr10','10 registros con QR',()=>(st.mlog||[]).length>=10],['rh7','7 días seguidos de rehab',()=>kStreak()>=7],['rh30','30 días seguidos de rehab',()=>kStreak()>=30],['aq7','Agua al día 7 veces',()=>Object.values(st.water).filter(v=>v>=2000).length>=7],['rec7','7 días anotando tu sueño',()=>Object.keys(st.rec||{}).length>=7]];
+st.bdg=st.bdg||{};
+function checkBadges(){let nw=null;for(const [k,n,f] of BADGES){try{if(!st.bdg[k]&&f()){st.bdg[k]=TODAY;nw=n}}catch(x){}}if(nw){save();setTimeout(()=>toast('Nueva insignia: '+nw),900)}}
+function badgesBox(){const got=BADGES.filter(([k])=>st.bdg[k]).length;return `<h2 class="h">Insignias · ${got} de ${BADGES.length}</h2><div class="bdgs">${BADGES.map(([k,n])=>`<div class="bdg${st.bdg[k]?' on':''}"><i>${st.bdg[k]?'★':'☆'}</i><b>${esc(n)}</b>${st.bdg[k]?`<small>${esc(st.bdg[k].slice(8)+'/'+st.bdg[k].slice(5,7))}</small>`:''}</div>`).join('')}</div>`}
+/* --- plan de los primeros 90 días --- */
+function plan90(){const t0=(st.reg&&st.reg.d)||st.t0;if(!t0||!st.p)return '';const dd=daysBetween(t0,TODAY);if(dd>90)return '';const n=st.log.length,goals=[[1,'Tu primer entrenamiento'],[5,'5 entrenamientos: aquí se forma el hábito'],[12,'12 entrenamientos: ya eres parte del gimnasio'],[24,'24 entrenamientos: superaste los 90 días']];
+  const nx=goals.find(g=>n<g[0])||goals.at(-1),prev=goals.filter(g=>n>=g[0]).length,pct=Math.min(100,Math.round(n/nx[0]*100));
+  return `<div class="box p90"><div class="wc-h"><b>Tus primeros 90 días · día ${dd+1}</b><span>${n} entrenamientos</span></div><div class="p90-steps">${goals.map((g,i)=>`<span class="${n>=g[0]?'on':''}">${g[0]}</span>`).join('<i></i>')}</div>
+  <p class="meta">${n>=24?'¡Lo lograste! Quien llega aquí casi nunca deja el gimnasio.':`Próxima meta: <b>${esc(nx[1])}</b> · te ${nx[0]-n===1?'falta 1':'faltan '+(nx[0]-n)}.`}</p></div>`}
+/* --- modo faena (turnos) --- */
+const CAMP=['sentadillaM','flex','zancada','puente','plancha','kineBirdDog','rHomRemoBanda','rLumPlanchaLat'];
+function faenaCard(){if(!st.p||todayKind()!=='turno')return '';const ids=CAMP.filter(id=>EX[id]).slice(0,6);
+  return `<div class="box faena"><b>Hoy estás en faena</b><p class="meta">Si te da el cuerpo, haz esta rutina corta de campamento (20–25 minutos, sin máquinas). Si vienes de turno de noche, prioriza dormir: el descanso también es entrenamiento.</p>
+  <ol class="fae">${ids.map(id=>`<li><b>${esc(EX[id].n)}</b><small>${esc(EX[id].d||'3 × 12')}</small></li>`).join('')}</ol>
+  <details class="pdet"><summary>Consejos de sueño para el cambio de turno</summary><ul class="dl"><li>Cuarto oscuro y fresco; usa antifaz y tapones si duermes de día.</li><li>Nada de cafeína en las 6 horas antes de dormir.</li><li>Una siesta de 20 minutos antes del turno de noche ayuda a estar alerta.</li><li>Al bajar de faena, vuelve de a poco al horario normal: no entrenes pesado el primer día.</li></ul></details></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-repy],[data-wadd]');if(!b)return;const d=b.dataset;
+  if(d.repy!==undefined){for(const x of st.food[yday()]||[])dayFood().push({...x});save();toast('Listo: anotamos lo mismo que ayer');return render(1)}
+  if(d.wadd){st.water[TODAY]=Math.max(0,(st.water[TODAY]||0)+ +d.wadd);const ks=Object.keys(st.water).sort();while(ks.length>60)delete st.water[ks.shift()];save();if(st.water[TODAY]>=waterGoal()&&+d.wadd>0&&st.water[TODAY]-+d.wadd<waterGoal())toast('¡Meta de agua cumplida!');checkBadges();return render(1)}});
+setTimeout(checkBadges,2500);
+/* ===== MOTOR DE DIBUJOS 2: equipos fijos, pies plantados y prensa sobre su riel ===== */
+const dist2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+/* dos huesos: dado el inicio a, el final t y largos L1 y L2, devuelve la articulación del medio más parecida a ref */
+function ik2(a,t,L1,L2,ref){let dx=t[0]-a[0],dy=t[1]-a[1],d=Math.hypot(dx,dy)||1e-6;const dm=Math.max(Math.abs(L1-L2)+.01,Math.min(L1+L2-.01,d));
+  const base=Math.atan2(dy,dx),off=Math.acos(Math.max(-1,Math.min(1,(L1*L1+dm*dm-L2*L2)/(2*L1*dm))));
+  const c1=[a[0]+Math.cos(base+off)*L1,a[1]+Math.sin(base+off)*L1],c2=[a[0]+Math.cos(base-off)*L1,a[1]+Math.sin(base-off)*L1];
+  const m=dist2(c1,ref)<=dist2(c2,ref)?c1:c2;const tt=d>dm?[a[0]+dx/d*dm,a[1]+dy/d*dm]:t;return [m,tt]}
+const NOLOCK=new Set(['deslizTalon','rRodTalonDeslizPared','alfabetoTobillo','rTobAlfabeto','rTobToalla','toallaPie','pelotaPie','rTobEquilibrioReloj','zancadaLateral','rCadZancadaLateral','jumpingJacks','pierna','skater']);
+const HOLDP=new Set(['dipBars','pbars','pullbar','bar40','mubar','lowBar','rings60','ringsDip','ringsLow','wall1','wall2','door']);
+function fixInfo(e){if(e._S)return e._S;const qa=e.F_?e.F_[0]:e.A_,qb=e.F_?e.F_[e.F_.length-1]:e.B_;const A=pose(qa),B=pose(qb);
+  const all=e.F_?e.F_.map(pose):[A,B],lock=[];
+  if(!NOLOCK.has(e.id)){for(const [end,mid,top,L1,L2] of [['an1','k1','hip',28,27],['an2','k2','hip',28,27],['w1','e1','sh',22,20],['w2','e2','sh',22,20]]){
+    const ys=all.map(J=>J[end][1]),xs=all.map(J=>J[end][0]),onFloor=Math.min(...ys)>=135,dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys);
+    const hold=(e.hold||[]).includes(end)||(end[0]==='w'&&(e.p||[]).some(x=>HOLDP.has(x)));if((onFloor&&dx<26&&dy<8)||hold)lock.push([end,mid,top,L1,L2,A[end]])}}
+  const isLP=(e.p||[]).includes('legpress');
+  return e._S={A,B,lock,isLP,all}}
+function fixPose(e,J){const S=fixInfo(e);
+  for(const [end,mid,top,L1,L2,pt] of S.lock){if(S.isLP&&end==='an1')continue;const floorHand=end[0]==='w'&&pt[1]>=135,ref=floorHand?[J.hip[0]*.6+J[mid][0]*.4,J.hip[1]*.6+J[mid][1]*.4]:J[mid];const [m,t]=ik2(J[top],pt,L1,L2,ref);J[mid]=m;J[end]=t}
+  if(S.isLP){/* el pie va sobre la plataforma, que corre por un riel fijo */const h=J.hip,dir=RAIL(S),a0=S.A.an1,d=dist2(h,J.an1);
+    /* punto del riel a distancia d de la cadera: resolver |a0+s*dir-h| = d */
+    const wx=a0[0]-h[0],wy=a0[1]-h[1],bq=2*(wx*dir[0]+wy*dir[1]),cq=wx*wx+wy*wy-d*d,disc=bq*bq-4*cq;let s=0;if(disc>=0){const r1=(-bq+Math.sqrt(disc))/2,r2=(-bq-Math.sqrt(disc))/2;s=Math.abs(r1)<Math.abs(r2)?r1:r2}
+    const t=[a0[0]+dir[0]*s,a0[1]+dir[1]*s];const [k,tt]=ik2(h,t,28,27,J.k1);J.k1=k;J.an1=tt;if(!S.lock.some(l=>l[0]==='an2')){J.k2=k;J.an2=tt}}
+  return J}
+const RAIL=S=>{const h=S.A.hip,a=S.A.an1,v=[a[0]-h[0],a[1]-h[1]],n=Math.hypot(v[0],v[1])||1;return [v[0]/n,v[1]/n]};
+const mxX=(A,B,k)=>Math.max(A[k][0],B[k][0]),mnX=(A,B,k)=>Math.min(A[k][0],B[k][0]);
+/* equipos que no se mueven: se calculan con la pose de inicio (A) y la de fin (B) */
+Object.assign(P,{
+  wall1:(J,A)=>[rect(A.w1[0]+3,10,10,138,'wl'),''],
+  wall2:(J,A)=>[rect(A.w2[0]+3,10,10,138,'wl'),''],
+  wallBack:(J,A,B)=>[rect(mnX(A,B,'hip')-22,10,10,138,'wl'),''],
+  wallR:(J,A,B)=>[rect(mxX(A,B,'hip')+6,4,9,144,'wl'),''],
+  door:(J,A)=>[rect(A.w1[0]-8,8,7,140,'wl'),''],
+  legpress:(J,A)=>{const h=A.hip,dir=RAIL({A}),p=[-dir[1],dir[0]],a=J.an1,c=[a[0]+dir[0]*5,a[1]+dir[1]*5],r0=[A.an1[0]-dir[0]*26+p[0]*14,A.an1[1]-dir[1]*26+p[1]*14],r1=[A.an1[0]+dir[0]*40+p[0]*14,A.an1[1]+dir[1]*40+p[1]*14];
+    const back=Lc([h[0]+6,h[1]+9],[h[0]-30,h[1]-27],10,'padl')+Lc([h[0]-6,h[1]+12],[h[0]-6,148],4,'m')+Lc([h[0]+10,h[1]+12],[h[0]+30,148],4,'m');
+    const rail=Lc(r0,r1,5,'m')+Lc([r1[0],r1[1]],[r1[0],148],4,'m')+Lc([r0[0],r0[1]],[r0[0],148],3,'m');
+    const sled=Lc([c[0]-p[0]*17,c[1]-p[1]*17],[c[0]+p[0]*17,c[1]+p[1]*17],6,'acc')+Lc([c[0]+p[0]*12,c[1]+p[1]*12],[c[0]+p[0]*14+dir[0]*4,c[1]+p[1]*14+dir[1]*4],5,'m');
+    return[back+rail,sled]},
+  benchInc:(J,A)=>{const h=A.hip,s=A.sh;return[Lc([h[0]+4,h[1]+9],[s[0]+4,s[1]+9],9,'padl')+Lc([h[0]-4,h[1]+12],[h[0]-4,148],4,'m')+Lc([s[0]+6,s[1]+14],[s[0]+6,148],4,'m'),'']},
+  seat:(J,A)=>{const h=A.hip,s=A.sh;return[rect(h[0]-16,h[1]+5,34,6,'pad')+Lc([h[0],h[1]+11],[h[0],148],4,'m')+Lc([h[0]-10,h[1]+2],[s[0]-10,s[1]-6],8,'padl'),'']},
+  kneepad:(J,A)=>[rect(A.k1[0]-12,A.k1[1]+5,24,6,'pad')+Lc([A.k1[0],A.k1[1]+11],[A.k1[0]+40,148],3,'m'),''],
+  lowbench:(J,A)=>{const h=A.hip;return[rect(h[0]-24,h[1]+6,42,6,'pad')+Lc([h[0]-14,h[1]+12],[h[0]-14,148],3,'m')+Lc([h[0]+8,h[1]+12],[h[0]+8,148],3,'m'),'']},
+  footplate:(J,A)=>[Lc([A.an1[0]+6,A.an1[1]-12],[A.an1[0]+6,148],5,'m'),''],
+  box:(J,A)=>[rect(A.an1[0]-16,A.an1[1]+5,32,143-A.an1[1],'pad'),''],
+  ankleBox:(J,A)=>[rect(A.an1[0]-16,A.an1[1]+4,34,144-A.an1[1],'pad'),''],
+  chestBench:(J,A)=>{const h=A.hip,s=A.sh;return[Lc([h[0]+6,h[1]+7],[s[0]+6,s[1]+7],9,'padl')+Lc([h[0]+10,h[1]+12],[h[0]+10,148],4,'m')+Lc([s[0]+8,s[1]+14],[s[0]+12,148],4,'m'),'']},
+  preacher:(J,A)=>[Lc([A.sh[0]+6,A.sh[1]+8],[A.e1[0]+4,A.e1[1]+9],8,'padl')+Lc([A.e1[0]+2,A.e1[1]+12],[A.e1[0]+2,148],3,'m'),''],
+  romanChair:(J,A)=>[rect(A.hip[0]-8,A.hip[1]+6,18,7,'pad')+Lc([A.hip[0],A.hip[1]+13],[A.hip[0]-20,148],4,'m')+Lc([A.an1[0],A.an1[1]+5],[A.hip[0]-20,148],3,'m'),circ(A.an1,4.5,'pl')],
+  dipBars:(J,A)=>[Lc([A.w1[0]-14,A.w1[1]+3],[A.w1[0]+22,A.w1[1]+3],5,'m')+Lc([A.w1[0]+18,A.w1[1]+3],[A.w1[0]+18,148],4,'m'),''],
+  pbars:(J,A)=>[rect(A.w1[0]-12,A.w1[1]+1,24,4,'pad')+Lc([A.w1[0]-8,A.w1[1]+5],[A.w1[0]-8,148],3,'m')+Lc([A.w1[0]+8,A.w1[1]+5],[A.w1[0]+8,148],3,'m'),'']
+});
+/* prensa a 45°: el pie recorre una línea recta hacia arriba y adelante */
+for(const id of ['prensa','slLegPress']){const e=EX[id];if(!e)continue;e.A={...(e.A||{}),g:0,x:78,y:112,t:-135,l1:180.5,s1:76.9};e.B={l1:143.2,s1:116.4};e.A_=full(e.A);e.B_=full({...e.A,...e.B});delete e._S}
+/* fondos: piernas dobladas atrás, los pies nunca tocan el suelo */
+for(const id of ['fondos','ringDips']){const e=EX[id];if(!e)continue;Object.assign(e.A,{l1:20,s1:-95});e.A_=full(e.A);e.B_=full({...e.A,...e.B});delete e._S}
+/* máquinas de empuje: poste, palanca que gira y pila de pesas */
+P.handle=(J,A,B)=>{const piv=[A.sh[0]-6,A.sh[1]-26],w=J.w1,base=[A.hip[0]-26,148];
+  return[rect(base[0]-6,A.sh[1]-34,10,148-(A.sh[1]-34),'wl')+rect(base[0]-18,A.hip[1]-6,12,148-(A.hip[1]-6),'pad')+Lc(piv,[w[0],w[1]-10],4,'m')+circ(piv,3.5,'m',' stroke-width="2"'),Lc([w[0],w[1]-8],[w[0],w[1]+8],5,'m')]};
 /* ===== CALCULADORA DE DISCOS 2: kg y lb, discos que tienes, lo más cercano por arriba y por abajo ===== */
 const LBK=0.45359237;
 const PSET={
@@ -15530,6 +15818,67 @@ document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset||!t.
 window.yqOpen=h=>handleShare(String(h||''));
 /* al abrir la app desde un enlace */
 (function(){const h=location.hash;if(/^#(y|k)=/.test(h)){history.replaceState(null,'','#hoy');setTimeout(()=>{if(st.p)handleShare(h);else toast('Primero termina tu registro y vuelve a tocar el enlace')},900)}})();
+/* ===== MÁQUINA FUNCIONAL (dos poleas regulables): accesorios, alturas y todos sus ejercicios ===== */
+const MF='Máquina funcional';
+const RF=[
+/* pecho */
+['rfCruceUno','Cruce a una mano, polea media','Pecho','gym',MF,'cableCross','pec_med','delt_ant','Polea a la altura del pecho, agarre D|Paso al frente, brazo un poco doblado|Lleva la mano cruzando hasta la línea media del cuerpo','single arm cable fly mid','Pecho de un lado a la vez, corrige diferencias',{k:1,d:'3 × 12 por lado'}],
+['rfPressPie','Press de pecho de pie',"Pecho",'gym',MF,'cableCross','pec_med','triceps,delt_ant','Ambas poleas a la altura del pecho, agarres D|Un pie adelante, abdomen firme|Empuja al frente hasta juntar las manos','standing cable chest press','Empujar de pie con el tronco estable',{k:1,d:'3 × 10–12'}],
+['rfPressInc','Press inclinado desde abajo','Pecho','gym',MF,'cruceBajo','pec_sup','delt_ant','Poleas abajo, agarres D|Empuja hacia arriba y adelante, como un press inclinado|Termina con las manos a la altura de los ojos','low to high cable press','Pecho alto sin banco',{k:1,d:'3 × 12'}],
+/* espalda */
+['rfPullover','Jalón con brazos rectos','Espalda','gym',MF,'jalonUnaMano','dorsal','core','Polea alta, barra recta o cuerda|Brazos casi estirados, cadera un poco atrás|Lleva la barra hasta los muslos con los dorsales','straight arm pulldown cable','Aislar el dorsal sin usar bíceps',{k:1,d:'3 × 12–15'}],
+['rfJalonRodilla','Jalón arrodillado a una mano','Espalda','gym',MF,'jalonUnaMano','dorsal','biceps','Polea alta, agarre D, rodilla en el suelo|Tira el codo hacia el bolsillo|Estira completo arriba','kneeling single arm lat pulldown','Dorsal a una mano con más recorrido',{k:1,d:'3 × 10 por lado'}],
+['rfRemoPie','Remo de pie con barra','Espalda','gym',MF,'remoPoleaUno','dorsal','delt_post,biceps','Polea media, barra recta o V|Rodillas suaves, pecho alto|Tira hacia el ombligo juntando omóplatos','standing cable row','Espalda media sin máquina de remo',{k:1,d:'3 × 12'}],
+['rfDominadaSup','Dominadas en la barra superior','Espalda','gym',MF,'dominada','dorsal','biceps','La mayoría de estas máquinas trae barra de dominadas arriba|Agarre ancho, neutro o cerrado en las barras inclinadas|Baja controlado hasta estirar','functional trainer pull up bar grips','Dominadas con varios agarres en la misma máquina',{k:1,d:'3 × máx'}],
+/* hombros */
+['rfFrontal','Elevación frontal','Hombros','gym',MF,'elevLatPolea','delt_ant','','Polea baja, agarre D o cuerda entre las piernas|Sube el brazo al frente hasta la altura del hombro|Baja lento','cable front raise','Deltoides anterior con tensión constante',{k:1,d:'3 × 12'}],
+['rfCruceInv','Cruce invertido (deltoides posterior)','Hombros','gym',MF,'facePull','delt_post','trapecio','Poleas a la altura de los hombros, toma los cables cruzados sin agarre|Abre los brazos hacia atrás en cruz|Brazos casi rectos','reverse cable fly rear delt','La mejor forma de trabajar la parte de atrás del hombro',{k:1,d:'3 × 15'}],
+['rfPressHombro','Press de hombro de pie','Hombros','gym',MF,'hombro','delt_ant','triceps','Poleas bajas, agarres D a la altura de los hombros|Empuja hacia arriba sin arquear la espalda|Glúteos y abdomen firmes','standing cable shoulder press','Hombros de pie, más estable para el hombro',{k:1,d:'3 × 10'}],
+['rfRotExt','Rotación externa de hombro','Hombros','gym',MF,'isoRotExt','delt_post','','Polea a la altura del codo, agarre D|Codo pegado al cuerpo con una toalla|Gira el antebrazo hacia afuera','cable external rotation','Manguito rotador fuerte: prevención de lesiones',{k:'mov',d:'3 × 15 por lado'}],
+['rfYraise','Elevación en Y desde abajo','Hombros','gym',MF,'elevLatPolea','delt_lat','trapecio','Poleas bajas, cables cruzados|Sube los brazos en forma de Y|Pulgares hacia arriba','cable y raise','Hombro y trapecio bajo para una buena postura',{k:1,d:'3 × 12'}],
+/* brazos */
+['rfCurlW','Curl con barra W en polea baja','Brazos','gym',MF,'curlPolea','biceps','antebrazo','Polea baja, barra W (zigzag)|Codos pegados al cuerpo|Sube y baja sin balancearte','cable ez bar curl','Bíceps con la muñeca cómoda',{k:1,d:'3 × 12'}],
+['rfCurlAlto','Curl alto (pose de doble bíceps)','Brazos','gym',MF,'curlBayesiano','biceps','','Poleas altas, agarres D, brazos en cruz|Dobla los codos llevando las manos a la cabeza|Codos quietos a la altura de los hombros','high cable curl double biceps','El pico del bíceps, como en el video de la máquina',{k:1,d:'3 × 12–15'}],
+['rfTriCuerda','Extensión de tríceps con cuerda','Brazos','gym',MF,'triceps','triceps','','Polea alta, cuerda|Codos pegados al cuerpo|Abre la cuerda al final','tricep rope pushdown','El ejercicio de tríceps más usado en polea',{k:1,d:'3 × 12–15'}],
+['rfPatadaTri','Patada de tríceps en polea','Brazos','gym',MF,'tricepsUnaMano','triceps','','Polea baja, cable sin agarre o D|Tronco inclinado, codo pegado al cuerpo|Estira el brazo hacia atrás','cable tricep kickback','Tríceps con tensión al final del movimiento',{k:1,d:'3 × 12 por lado'}],
+['rfTriCruz','Extensión de tríceps cruzada','Brazos','gym',MF,'tricepsV','triceps','','Ambas poleas altas, cables cruzados sin agarre|Estira los brazos hacia abajo y afuera|Codos quietos','cross body cable tricep extension','Variante que muchos sienten más en el tríceps',{k:1,d:'3 × 12'}],
+/* piernas y glúteo */
+['rfPatadaGluteo','Patada de glúteo con tobillera','Piernas','gym',MF,'patadaGluteo','gluteo','isquios','Polea abajo, tobillera en el tobillo|Afírmate de la máquina, tronco un poco inclinado|Lleva la pierna atrás apretando el glúteo','cable glute kickback ankle strap','Glúteo mayor aislado',{k:1,d:'3 × 12 por lado'}],
+['rfAbduccion','Abducción de pie con tobillera','Piernas','gym',MF,'clamshell','gluteo','','Polea abajo, tobillera en la pierna de afuera|Abre la pierna hacia el lado sin inclinarte|Vuelve lento','cable hip abduction standing','Glúteo medio de pie',{k:1,d:'3 × 15 por lado'}],
+['rfAduccion','Aducción de pie con tobillera','Piernas','gym',MF,'zancada','aductores','','Polea abajo, tobillera en la pierna de adentro|Cruza la pierna por delante del cuerpo|Controla la vuelta','cable hip adduction standing','Aductores (cara interna del muslo)',{k:1,d:'3 × 15 por lado'}],
+['rfSentadilla','Sentadilla en polea baja','Piernas','gym',MF,'goblet','cuad,gluteo','core','Polea baja, barra o cuerda al pecho|Inclínate un poco atrás contra el cable|Baja profundo con el tronco recto','cable squat','Sentadilla guiada, buena para aprender',{k:1,d:'3 × 12'}],
+['rfRDL','Peso muerto rumano en polea','Piernas','gym',MF,'rdl','isquios,gluteo','lumbar','Polea baja, barra recta|Cadera atrás con la espalda recta|Sube apretando glúteos','cable romanian deadlift','Isquios y glúteo con carga suave',{k:1,d:'3 × 12'}],
+['rfZancada','Zancada atrás con polea','Piernas','gym',MF,'zancada','cuad,gluteo','','Polea baja, agarre D en la mano contraria|Paso largo atrás y baja la rodilla|Empuja con el pie de adelante','cable reverse lunge','Pierna y equilibrio con carga constante',{k:1,d:'3 × 10 por lado'}],
+['rfFemoral','Curl femoral de pie con tobillera','Piernas','gym',MF,'femoral','isquios','','Polea abajo, tobillera|Afírmate y dobla la rodilla llevando el talón al glúteo|Muslo quieto','standing cable hamstring curl','Isquios cuando no hay máquina de femoral',{k:1,d:'3 × 12 por lado'}],
+/* core */
+['rfLenadorInv','Leñador de abajo hacia arriba','Core','gym',MF,'woodchop','core','delt_ant','Polea baja, agarre D con las dos manos|Gira el tronco llevando las manos arriba al otro lado|Pivota el pie de atrás','low to high cable woodchop','Rotación potente para deportes',{k:1,d:'3 × 10 por lado'}],
+['rfRotacion','Rotación de tronco en polea media','Core','gym',MF,'pallof','core','','Polea a la altura del pecho, brazos estirados|Gira desde el tronco, no desde los brazos|Vuelve lento','cable torso rotation','Oblicuos y control del tronco',{k:1,d:'3 × 12 por lado'}],
+['rfCrunchRodilla','Crunch arrodillado con cuerda','Core','gym',MF,'cableCrunch','core','','Polea alta, cuerda a los lados de la cabeza|De rodillas, enrolla el tronco hacia abajo|La cadera no se mueve','kneeling cable crunch','Abdominales con carga progresiva',{k:1,d:'3 × 15'}]
+];
+for(const r of RF){const [id,n,g,mod,eq,like,pri,sec,c,q,u,o]=r;if(EX[id])continue;const b=like?EX[like]:null,e={n,g,mod,eq,pri:pri?pri.split(','):[],sec:sec?sec.split(','):[],c:c.split('|'),q,u};
+  if(b)for(const f of['A','B','F','k','tempo','p','legHeavy','d','noAnim'])if(b[f]!==undefined)e[f]=b[f];Object.assign(e,o||{});if(e.k===undefined)e.k=1;if(!e.A&&!e.F&&!e.noAnim)e.noAnim=1;
+  e.id=id;EX[id]=e;if(e.F){let acc={};e.F_=e.F.map(f=>{acc={...acc,...f};return full(acc)});e.A_=e.F_[0];e.B_=e.F_[e.F_.length-1]}else if(b){e.A_=b.A_;e.B_=b.B_}}
+/* accesorios y cómo se usa cada ejercicio: [id, accesorio, altura de la polea] */
+const FACC=[['D','Agarre D (manilla)','El más versátil: cruces, press, remos y curl a una mano'],['C','Cuerda','Tríceps, face pull, curl martillo y crunch'],['R','Barra recta','Jalón con brazos rectos, remo, curl y peso muerto'],['V','Barra V (agarre neutro)','Remo y extensión de tríceps'],['W','Barra W o zigzag','Curl y tríceps con la muñeca cómoda'],['T','Tobillera','Patadas de glúteo, abducción, aducción y femoral'],['L','Barra larga de jalón','Jalón al pecho y remo ancho'],['B','Barra de dominadas superior','Dominadas con agarre ancho, neutro o cerrado'],['S','Sin agarre (tomas el cable)','Cruce invertido y tríceps cruzado']];
+const FUNC=[['Pecho',[['cableCross','D','Alta'],['rfCruceUno','D','Media'],['cruceBajo','D','Baja'],['rfPressPie','D','Media'],['rfPressInc','D','Baja']]],
+ ['Espalda',[['rfPullover','R','Alta'],['jalonUnaMano','D','Alta'],['rfJalonRodilla','D','Alta'],['remoPoleaUno','D','Media'],['rfRemoPie','V','Media'],['rfDominadaSup','B','—']]],
+ ['Hombros',[['elevLatPolea','D','Baja'],['rfFrontal','D','Baja'],['facePull','C','Alta'],['rfCruceInv','S','Media'],['rfPressHombro','D','Baja'],['rfYraise','S','Baja'],['rfRotExt','D','Media']]],
+ ['Brazos',[['curlPolea','R','Baja'],['rfCurlW','W','Baja'],['curlCuerda','C','Baja'],['curlBayesiano','D','Baja'],['rfCurlAlto','D','Alta'],['rfTriCuerda','C','Alta'],['tricepsV','V','Alta'],['extPoleaCabeza','C','Baja'],['rfTriCruz','S','Alta'],['rfPatadaTri','D','Baja']]],
+ ['Piernas y glúteo',[['rfSentadilla','R','Baja'],['rfRDL','R','Baja'],['pullThrough','C','Baja'],['rfZancada','D','Baja'],['rfPatadaGluteo','T','Baja'],['rfAbduccion','T','Baja'],['rfAduccion','T','Baja'],['rfFemoral','T','Baja']]],
+ ['Core',[['woodchop','D','Alta'],['rfLenadorInv','D','Baja'],['pallof','D','Media'],['rfRotacion','D','Media'],['cableCrunch','C','Alta'],['rfCrunchRodilla','C','Alta']]]];
+MTYPES.funcional=['Máquina funcional (dos poleas)','MFU',[...new Set(FUNC.flatMap(g=>g[1].map(x=>x[0])).filter(id=>EX[id]))]];
+const accN=k=>(FACC.find(a=>a[0]===k)||[0,k])[1];
+function vFunc(){const tot=FUNC.reduce((a,g)=>a+g[1].filter(x=>EX[x[0]]).length,0),f=st.fF||'all';
+  const svg=`<svg viewBox="0 0 320 170" class="ffig" role="img" aria-label="Máquina funcional con dos poleas regulables"><rect x="40" y="10" width="10" height="150" rx="3" fill="var(--metal)"/><rect x="270" y="10" width="10" height="150" rx="3" fill="var(--metal)"/><rect x="40" y="10" width="240" height="8" rx="3" fill="var(--metal)"/><rect x="128" y="40" width="64" height="120" rx="6" fill="var(--card2)" stroke="var(--line)"/><rect x="138" y="52" width="44" height="70" rx="3" fill="var(--pad)"/>
+   ${[40,95,150].map((y,i)=>`<circle cx="62" cy="${y}" r="7" fill="${i===1?'var(--acc)':'var(--pad)'}"/><circle cx="258" cy="${y}" r="7" fill="${i===1?'var(--acc)':'var(--pad)'}"/><text x="78" y="${y+4}" fill="var(--ink)" font-size="11">${['Alta','Media','Baja'][i]}</text><text x="242" y="${y+4}" fill="var(--ink)" font-size="11" text-anchor="end">${['Alta','Media','Baja'][i]}</text>`).join('')}
+   <rect x="60" y="22" width="4" height="138" fill="var(--line)"/><rect x="256" y="22" width="4" height="138" fill="var(--line)"/><text x="160" y="34" fill="var(--mut)" font-size="10" text-anchor="middle">Barra de dominadas</text><text x="160" y="140" fill="var(--mut)" font-size="10" text-anchor="middle">Pesas</text></svg>`;
+  return `<h1 class="hi">Máquina funcional</h1><p class="lead">La máquina de dos poleas que se suben y bajan permite entrenar todo el cuerpo. Aquí están sus ${tot} ejercicios, con qué accesorio y a qué altura va la polea.</p>
+  <div class="box fbox">${svg}<p class="meta">Cada polea se mueve a cualquier altura con el pasador. Alta = sobre la cabeza, media = altura del pecho, baja = al suelo.</p></div>
+  <h2 class="h">Accesorios</h2><div class="dvars">${FACC.map(([k,n,d])=>`<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div>
+  <div class="ntabs sm wrapc">${[['all','Todo'],...FUNC.map(g=>[g[0],g[0]])].map(([k,n])=>`<button class="${f===k?'on':''}" data-ff="${esc(k)}">${esc(n)}</button>`).join('')}</div>
+  ${FUNC.filter(g=>f==='all'||g[0]===f).map(([g,L])=>`<h2 class="h">${esc(g)}</h2><div class="grid">${L.filter(x=>EX[x[0]]).map(([id,a,h])=>{const e=EX[id];return `<article class="card sm">${figure(id,'Polea '+h.toLowerCase())}<div class="body"><h3>${esc(e.n)}</h3><div class="fchips"><span>Accesorio: <b>${esc(accN(a))}</b></span><span>Polea: <b>${esc(h)}</b></span></div><p class="dose sm">${esc(e.d||'3 × 12')}</p><ul class="fsteps">${e.c.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><a class="yt" href="${yt(e.q||e.n)}" target="_blank" rel="noopener">Ver video ↗</a></div></article>`}).join('')}</div>`).join('')}
+  <p class="small">¿Tu gimnasio tiene esta máquina? El administrador puede agregarla en «Gimnasios y QR» como «Máquina funcional» y pegarle su QR: al escanearla aparece esta lista.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ff]');if(!b)return;st.fF=b.dataset.ff;save();render(1)});
 
 /* ===== EVENTOS YUNQUE 3 ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cr],[data-crmake],[data-crsave],[data-crgo],[data-crdel],[data-pg],[data-skw],[data-ktool],[data-ntab],[data-nday],[data-mswap],[data-eat],[data-fdel],[data-scan],[data-fpick],[data-foodadd],[data-foodback],[data-bcgo],[data-codeadd],[data-aiadd],[data-aidel],[data-aifac],[data-rec],[data-rf],[data-shopreset]');if(!b)return;const d=b.dataset;
@@ -15584,7 +15933,7 @@ const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)vi
 function render(keep){
   const y=window.scrollY,first=!st.p;
   document.body.classList.toggle('first',first||!st.reg);
-  app.innerHTML=!st.reg?vReg():first?vSet(true):view==='hoy'?vHoy():view==='plan'?(focusI>=0?vFocus():vPlan()):view==='turnos'?vTurnos():view==='kine'?vKine():view==='anat'?vAnat():view==='prog'?vProg():view==='skills'?vSkills():view==='nutri'?vNutri():view==='crear'?(isPro()?vCrear():lock('Crear rutina para mí')):view==='legal'?vLegal():view==='pro'?vPro():view==='tec'?vTec():view==='reloj'?vReloj():view==='maq'?vMaq():view==='admin'?vAdmin():view==='guia'?vGuia():vSet(false);
+  app.innerHTML=!st.reg?vReg():first?vSet(true):view==='hoy'?vHoy():view==='plan'?(focusI>=0?vFocus():vPlan()):view==='turnos'?vTurnos():view==='kine'?vKine():view==='anat'?vAnat():view==='prog'?vProg():view==='skills'?vSkills():view==='nutri'?vNutri():view==='crear'?(isPro()?vCrear():lock('Crear rutina para mí')):view==='legal'?vLegal():view==='pro'?vPro():view==='tec'?vTec():view==='func'?vFunc():view==='reloj'?vReloj():view==='maq'?vMaq():view==='admin'?vAdmin():view==='guia'?vGuia():vSet(false);
   document.body.dataset.mode=st.p?st.p.mode:'';document.getElementById('coachTab').hidden=!st.p;nav.innerHTML=NAV.map(([k,t,d])=>[k,k==='plan'&&st.p?({hyp:'Entrenar',cf:'WOD',cali:'Barra'})[st.p.mode]||t:t,d]).map(([k,t,d])=>`<button data-view="${k}" class="${k===view?'on':''}"${k===view?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></button>`).join('');
   if(st.p){const M=MODES[st.p.mode]||MODES.hyp;document.documentElement.style.setProperty('--acc',M.col);const mb=document.getElementById('modeBtn');mb.hidden=false;mb.innerHTML=`<i style="background:${M.col}"></i>${M.n}`}else document.getElementById('modeBtn').hidden=true;
   const pl=document.getElementById('proPill');const tl=trialLeft();pl.textContent=st.pro?'PRO':tl?`PRO ${tl}d`:'Hazte PRO';pl.classList.toggle('off',!isPro());
@@ -15712,8 +16061,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e
   if(p.reg==='0'&&!p.wd.length)return toast('Elige al menos un día de la semana');
   if(!st.p||st.p.eq!==p.eq||st.p.days!==p.days||st.p.reg!==p.reg||String(st.p.wd)!==String(p.wd)||st.p.lvl!==p.lvl||st.p.mode!==p.mode||st.p.sport!==p.sport||st.p.sportOn!==p.sportOn){st.swap={};st.sets={};st.bench={};st.wodRes={}}
   const first=!st.p;st.p=p;if(first||!st.blockStart)st.blockStart=TODAY;save();sel=0;toast(first?'Plan listo. Tienes 30 días de PRO gratis':'Plan actualizado');go('hoy')});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(st.p&&(NAV.some(n=>n[0]===h)||['set','skills','anat','crear','legal','pro','guia','maq','tec','reloj'].includes(h))&&h!==view){view=h;focusI=-1;render()}});
-{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h)||['set','skills','anat','crear','legal','pro','guia','maq','tec','reloj'].includes(h))view=h}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(st.p&&(NAV.some(n=>n[0]===h)||['set','skills','anat','crear','legal','pro','guia','maq','tec','reloj','func'].includes(h))&&h!==view){view=h;focusI=-1;render()}});
+{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h)||['set','skills','anat','crear','legal','pro','guia','maq','tec','reloj','func'].includes(h))view=h}
 render();
 
 /* bucle de animación */

@@ -1,9 +1,9 @@
 {
- "web": 202612014,
+ "web": 202612018,
  "apk": {
-  "code": 7,
-  "name": "1.6",
+  "code": 8,
+  "name": "1.7",
   "url": "https://yunquefit.github.io/yunque.apk",
-  "notas": "Versión 1.6: compartes con un enlace o un QR, sin códigos largos, y los enlaces de YUNQUE se abren directo en la app."
+  "notas": "Versión 1.7 con contenido 1.8: máquina funcional de dos poleas con 40 ejercicios y sus accesorios, dibujos corregidos, 126 ejercicios de kinesiología y 12 programas por lesión."
  }
 }
