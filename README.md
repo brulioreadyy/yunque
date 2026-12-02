@@ -1,2 +1,3 @@
-# yunque
-YUNQUE: descarga de la app y actualizaciones
+# YUNQUE
+
+Esta aplicación ya no está disponible.
