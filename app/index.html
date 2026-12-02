@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; connect-src 'self' https://yunquefit.github.io https://script.google.com https://script.googleusercontent.com https://world.openfoodfacts.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com; base-uri 'none'; form-action 'none'; object-src 'none'"><script>
+/* Seguridad YUNQUE: no correr dentro de un iframe ajeno ni en una copia subida a otro dominio. */
+(function(){try{
+  if(window.top!==window.self){try{window.top.location=location.href}catch(e){}document.documentElement.innerHTML='';return;}
+  var h=location.hostname;
+  if(h&&h!=='localhost'&&h!=='127.0.0.1'&&h!=='app.yunque.cl'&&h!=='yunquefit.github.io'){
+    var tapa=function(){
+      if(document.getElementById('__yqclon'))return;
+      var d=document.createElement('div');d.id='__yqclon';
+      d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0b0d10;color:#f4f6fa;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;font:600 18px/1.6 system-ui,sans-serif';
+      d.textContent='Esta es una copia no autorizada de YUNQUE. La app oficial está en app.yunque.cl';
+      document.documentElement.appendChild(d);
+    };
+    tapa();addEventListener('DOMContentLoaded',tapa);setTimeout(tapa,1500);
+  }
+}catch(e){}})();
+</script>
 <title>YUNQUE</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="YUNQUE: rutinas de gym, CrossFit y calistenia, kinesiología y nutrición en tu bolsillo."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
